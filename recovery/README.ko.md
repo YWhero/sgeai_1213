@@ -4,6 +4,8 @@
 
 ## 새 서버에서 실행
 
+최종 학습 데이터만 필요하면 공개 Hugging Face 데이터셋에서 검증된 `seed_004`(8.10GB)를 바로 내려받을 수 있다. 전체 작업 이력과 실행 환경을 복원하려면 아래 절차를 따른다. [시드 파일과 SHA-256 목록](https://huggingface.co/datasets/HYHero/ecm2027-seed13/tree/2295cbe40d85c39002a7b55d6c6eab0dc03a9c8d)
+
 Linux x86_64, Python 3.12, RTX GPU, 호환 NVIDIA 드라이버가 필요하다. 수집에 사용한 장비는 Ubuntu 24.04와 RTX 5090 32 GB였다. 절대 경로가 기록된 기존 도구는 `/workspace/hero`를 사용한다. 아래 예에서는 다운로드 캐시까지 같은 작업 디스크에 둔다. 전체 이력을 복원할 때는 캐시, HDF5, 재설치된 환경을 함께 담을 여유 공간을 확보한다.
 
 ```bash

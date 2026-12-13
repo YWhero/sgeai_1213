@@ -6,6 +6,8 @@
 
 시연 제어기, 중간 HDF5, 평가 로그, 학습용 시드, 설치 환경을 같은 저장소의 분할 Release 자산으로 보관합니다. 새 서버에서의 복원 명령과 검증 방식은 [서버 복원 안내](recovery/README.ko.md)에 있습니다.
 
+학습에 사용할 `seed_004`는 Hugging Face에서 받을 수 있습니다. 검증된 버전에는 연속 시연, 11개 조작 구간, 데이터 증강용 좌표와 수집 코드 등 23개 파일(8.10GB)이 포함되어 있습니다. 파일별 SHA-256은 `SHA256SUMS`에 있습니다. [검증된 시드 다운로드](https://huggingface.co/datasets/HYHero/ecm2027-seed13/tree/2295cbe40d85c39002a7b55d6c6eab0dc03a9c8d)
+
 공식 Chamber Service 시뮬레이터에서 공개 ACT checkpoint-40000을 실행한다. 테스트에 사용한 호스트는 Ubuntu 24.04 x86_64, Python 3.12, RTX 5090 32 GB, NVIDIA 드라이버 580.178.04다. CPU 물리, 단일 환경, 공식 예제 시드 42를 사용한다.
 
 ## 새 서버로 전송
