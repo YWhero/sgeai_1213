@@ -1,0 +1,221 @@
+{
+  "dt": 0.02,
+  "bounds": "[start,stop)",
+  "skills": [
+    {
+      "name": "open_lid_handoff",
+      "start": 494,
+      "stop": 2200,
+      "ranges": [
+        [
+          494,
+          597
+        ],
+        [
+          597,
+          638
+        ],
+        [
+          638,
+          842
+        ],
+        [
+          842,
+          987
+        ],
+        [
+          987,
+          1203
+        ],
+        [
+          1203,
+          1484
+        ],
+        [
+          1484,
+          1579
+        ],
+        [
+          1579,
+          1621
+        ],
+        [
+          1621,
+          1717
+        ],
+        [
+          1717,
+          1904
+        ],
+        [
+          1904,
+          2152
+        ],
+        [
+          2152,
+          2200
+        ]
+      ],
+      "frames": 1706,
+      "seconds": 34.12
+    },
+    {
+      "name": "extract_old_part",
+      "start": 3227,
+      "stop": 4051,
+      "ranges": [
+        [
+          3227,
+          4051
+        ]
+      ],
+      "frames": 824,
+      "seconds": 16.48
+    },
+    {
+      "name": "place_old_part",
+      "start": 4311,
+      "stop": 4762,
+      "ranges": [
+        [
+          4311,
+          4762
+        ]
+      ],
+      "frames": 451,
+      "seconds": 9.02
+    },
+    {
+      "name": "pick_sponge",
+      "start": 4967,
+      "stop": 5231,
+      "ranges": [
+        [
+          4967,
+          5231
+        ]
+      ],
+      "frames": 264,
+      "seconds": 5.28
+    },
+    {
+      "name": "wipe_floor",
+      "start": 5472,
+      "stop": 5973,
+      "ranges": [
+        [
+          5472,
+          5878
+        ],
+        [
+          5878,
+          5973
+        ]
+      ],
+      "frames": 501,
+      "seconds": 10.02
+    },
+    {
+      "name": "wipe_left_back_right",
+      "start": 6119,
+      "stop": 8760,
+      "ranges": [
+        [
+          6119,
+          6955
+        ],
+        [
+          6955,
+          7810
+        ],
+        [
+          7810,
+          8503
+        ],
+        [
+          8503,
+          8760
+        ]
+      ],
+      "frames": 2641,
+      "seconds": 52.82
+    },
+    {
+      "name": "wipe_front",
+      "start": 9274,
+      "stop": 10176,
+      "ranges": [
+        [
+          9274,
+          9960
+        ],
+        [
+          9960,
+          10176
+        ]
+      ],
+      "frames": 902,
+      "seconds": 18.04
+    },
+    {
+      "name": "set_down_sponge",
+      "start": 10523,
+      "stop": 10988,
+      "ranges": [
+        [
+          10523,
+          10988
+        ]
+      ],
+      "frames": 465,
+      "seconds": 9.3
+    },
+    {
+      "name": "pick_new_part",
+      "start": 11144,
+      "stop": 12016,
+      "ranges": [
+        [
+          11144,
+          12016
+        ]
+      ],
+      "frames": 872,
+      "seconds": 17.44
+    },
+    {
+      "name": "install_new_part",
+      "start": 12212,
+      "stop": 13038,
+      "ranges": [
+        [
+          12212,
+          12663
+        ],
+        [
+          12663,
+          12748
+        ],
+        [
+          12748,
+          13038
+        ]
+      ],
+      "frames": 826,
+      "seconds": 16.52
+    },
+    {
+      "name": "close_lid",
+      "start": 13414,
+      "stop": 13680,
+      "ranges": [
+        [
+          13414,
+          13680
+        ]
+      ],
+      "frames": 266,
+      "seconds": 5.32
+    }
+  ]
+}

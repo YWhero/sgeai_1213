@@ -1,0 +1,19 @@
+{
+  "first_person_camera_rgb": {
+    "decoded": 13680,
+    "flat": 0,
+    "consecutive_duplicates": 0
+  },
+  "left_hand_camera_rgb": {
+    "decoded": 13680,
+    "flat": 0,
+    "consecutive_duplicates": 0
+  },
+  "right_hand_camera_rgb": {
+    "decoded": 13680,
+    "flat": 0,
+    "consecutive_duplicates": 0
+  },
+  "state_alignment": "16 aligned fields, all transitions checked",
+  "preview_frames": 6840
+}

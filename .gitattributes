@@ -1,2 +1,3 @@
 * text=auto eol=lf
 seed/segments.csv -text
+seed/seed_005/segments.csv -text

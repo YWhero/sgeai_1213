@@ -1,0 +1,26 @@
+{
+  "simulator_commit": "9759226b84e46bb157df43878368c5a8b226f6b5",
+  "upstream": "https://github.com/rocochallenge/ecm2027_sim_track",
+  "dataset": "sgeaichallenge/ecm2027_sim_data",
+  "dataset_revision": "b53d7a5b1ff5e9b401d2e0cb1cd4f138e9afbb59",
+  "reference_archive": "Roco_ChamberTask/batch1/ChamberServiceTask_1793172869923601.tar.gz",
+  "reference_demo": "data/demo_0",
+  "initialization": "Official local scene, initialized once from reference initial_state before first action. No intermediate state resets in the published episode.",
+  "candidate": "seed_005",
+  "augmentation": "Offline object-relative reference trajectories. Novel randomized rollouts require validation in the simulator.",
+  "simulator_config": {
+    "task": "ChamberServiceTask",
+    "robot": "Galbot-Mobile",
+    "layout": "/workspace/hero/repo/robofinals/data/assets/Scene/scene04_1.usd",
+    "scene_backend": "local",
+    "task_backend": "local",
+    "device": "cpu",
+    "num_envs": 1,
+    "seed": 42,
+    "physics_backend": "physx",
+    "enable_full_local_scene": true,
+    "replay_cfgs": {
+      "add_camera_to_observation": true
+    }
+  }
+}

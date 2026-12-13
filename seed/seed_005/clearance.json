@@ -1,0 +1,276 @@
+{
+  "seed": "seed_005",
+  "previous_seed": "seed_004",
+  "full_arm_sensor_order": [
+    "lid",
+    "chamber_body",
+    "prop1",
+    "prop2",
+    "prop3",
+    "prop4"
+  ],
+  "contact_threshold_N": 2,
+  "previous": {
+    "right_release_handle": {
+      "lid_hand": {
+        "peak_N": 525.579,
+        "frames_above_2N": 35,
+        "frames": 35,
+        "last_frame_above_2N": 34
+      },
+      "duration_s": 0.7,
+      "speed_p95_m_s": 0.109,
+      "peak_speed_m_s": 0.114,
+      "end_xyz": [
+        -0.2518,
+        -0.2736,
+        1.6574
+      ]
+    },
+    "right_enter_below_lid": {
+      "lid_hand": {
+        "peak_N": 1307.198,
+        "frames_above_2N": 143,
+        "frames": 372,
+        "last_frame_above_2N": 142
+      },
+      "duration_s": 7.44
+    },
+    "both_hold_for_advance": {
+      "lid_hand": {
+        "peak_N": 121.932,
+        "frames_above_2N": 48,
+        "frames": 48,
+        "last_frame_above_2N": 47
+      },
+      "duration_s": 0.96
+    },
+    "advance_with_both_arms_under_lid": {
+      "lid_hand": {
+        "peak_N": 280.887,
+        "frames_above_2N": 81,
+        "frames": 83,
+        "last_frame_above_2N": 82
+      },
+      "duration_s": 1.66
+    },
+    "right_clear_after_open": {
+      "lid_hand": {
+        "peak_N": 83.034,
+        "frames_above_2N": 14,
+        "frames": 324,
+        "last_frame_above_2N": 13
+      },
+      "duration_s": 6.48,
+      "speed_p95_m_s": 0.364,
+      "peak_speed_m_s": 0.49,
+      "end_xyz": [
+        -0.2,
+        -0.6375,
+        1.1013
+      ]
+    },
+    "dock_left_for_front_wall": {
+      "lid_hand": {
+        "peak_N": 2512.386,
+        "frames_above_2N": 299,
+        "frames": 480,
+        "last_frame_above_2N": 464
+      },
+      "duration_s": 9.6
+    },
+    "settle_dock_left_for_front_wall": {
+      "lid_hand": {
+        "peak_N": 31.98,
+        "frames_above_2N": 29,
+        "frames": 76,
+        "last_frame_above_2N": 72
+      },
+      "duration_s": 1.52
+    }
+  },
+  "current": {
+    "right_release_handle": {
+      "lid_hand": {
+        "peak_N": 525.579,
+        "frames_above_2N": 98,
+        "frames": 216,
+        "last_frame_above_2N": 98
+      },
+      "duration_s": 4.32,
+      "full_arm_lid": {
+        "peak_N": 525.579,
+        "frames_above_2N": 98,
+        "frames": 216,
+        "last_frame_above_2N": 98
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 216,
+        "last_frame_above_2N": null
+      },
+      "speed_p95_m_s": 0.173,
+      "peak_speed_m_s": 0.475,
+      "end_xyz": [
+        -0.2072,
+        -0.5674,
+        1.6146
+      ]
+    },
+    "right_enter_below_lid": {
+      "lid_hand": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 281,
+        "last_frame_above_2N": null
+      },
+      "duration_s": 5.62,
+      "full_arm_lid": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 281,
+        "last_frame_above_2N": null
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 281,
+        "last_frame_above_2N": null
+      }
+    },
+    "both_hold_for_advance": {
+      "lid_hand": {
+        "peak_N": 80.07,
+        "frames_above_2N": 48,
+        "frames": 48,
+        "last_frame_above_2N": 47
+      },
+      "duration_s": 0.96,
+      "full_arm_lid": {
+        "peak_N": 80.07,
+        "frames_above_2N": 48,
+        "frames": 48,
+        "last_frame_above_2N": 47
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 48,
+        "last_frame_above_2N": null
+      }
+    },
+    "advance_with_both_arms_under_lid": {
+      "lid_hand": {
+        "peak_N": 130.547,
+        "frames_above_2N": 51,
+        "frames": 84,
+        "last_frame_above_2N": 83
+      },
+      "duration_s": 1.68,
+      "full_arm_lid": {
+        "peak_N": 130.547,
+        "frames_above_2N": 51,
+        "frames": 84,
+        "last_frame_above_2N": 83
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 84,
+        "last_frame_above_2N": null
+      }
+    },
+    "right_clear_after_open": {
+      "lid_hand": {
+        "peak_N": 0.679,
+        "frames_above_2N": 0,
+        "frames": 597,
+        "last_frame_above_2N": null
+      },
+      "duration_s": 11.94,
+      "full_arm_lid": {
+        "peak_N": 0.679,
+        "frames_above_2N": 0,
+        "frames": 597,
+        "last_frame_above_2N": null
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 597,
+        "last_frame_above_2N": null
+      },
+      "speed_p95_m_s": 0.177,
+      "peak_speed_m_s": 0.201,
+      "end_xyz": [
+        -0.3158,
+        -0.4884,
+        1.4631
+      ]
+    },
+    "left_stow_for_side_dock": {
+      "lid_hand": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 206,
+        "last_frame_above_2N": null
+      },
+      "duration_s": 4.12,
+      "full_arm_lid": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 206,
+        "last_frame_above_2N": null
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 206,
+        "last_frame_above_2N": null
+      }
+    },
+    "dock_left_for_front_wall": {
+      "lid_hand": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 232,
+        "last_frame_above_2N": null
+      },
+      "duration_s": 4.64,
+      "full_arm_lid": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 232,
+        "last_frame_above_2N": null
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 232,
+        "last_frame_above_2N": null
+      }
+    },
+    "settle_dock_left_for_front_wall": {
+      "lid_hand": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 76,
+        "last_frame_above_2N": null
+      },
+      "duration_s": 1.52,
+      "full_arm_lid": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 76,
+        "last_frame_above_2N": null
+      },
+      "full_arm_chamber_body_props": {
+        "peak_N": 0.0,
+        "frames_above_2N": 0,
+        "frames": 76,
+        "last_frame_above_2N": null
+      }
+    }
+  }
+}
