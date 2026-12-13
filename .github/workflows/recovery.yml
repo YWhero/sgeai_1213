@@ -1,0 +1,28 @@
+name: Copy workspace snapshot
+on:
+  workflow_dispatch:
+    inputs:
+      layer:
+        type: choice
+        options: [work, sealed, latest]
+        required: true
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 recovery/upload_release.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORIGIN_CONFIG: ${{ secrets.ECM_SNAPSHOT_ORIGIN }}
+          LAYER: ${{ inputs.layer }}
+          SHARD: ${{ matrix.shard }}
