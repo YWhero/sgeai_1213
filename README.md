@@ -1,0 +1,48 @@
+# ECM 2027 ACT 재현 환경
+
+공식 Chamber Service 시뮬레이터에서 공개 ACT checkpoint-40000을 실행한다. 테스트에 사용한 호스트는 Ubuntu 24.04 x86_64, Python 3.12, RTX 5090 32 GB, NVIDIA 드라이버 580.178.04다. CPU 물리, 단일 환경, 공식 예제 시드 42를 사용한다.
+
+## 새 서버로 전송
+
+로컬 PC에서 이 저장소를 체크아웃한다. 아래 PowerShell 명령은 커밋된 파일만 묶어 보낸다. 서버에는 개인 GitHub 계정, 저장소 origin, Git 이력, 토큰, SSH 개인키를 복사할 필요가 없다. SSH 인증에 필요한 서버 측 공개키와 호스팅 사업자의 접속 로그는 별도로 관리된다.
+
+```powershell
+$server = 'YOUR_SSH_ALIAS'
+git archive --format=tar.gz -o setup.tar.gz HEAD
+ssh -a $server 'umask 077 && mkdir -p /workspace/hero'
+scp -o ForwardAgent=no setup.tar.gz "${server}:/workspace/hero/setup.tar.gz"
+ssh -a $server 'cd /workspace/hero && tar -xzf setup.tar.gz'
+```
+
+새 서버의 빈 /workspace/hero 디렉터리를 사용한다. 호스트에 git, git-lfs, curl, python3.12-venv, ffmpeg, iproute2, NVIDIA Vulkan 드라이버와 X11 런타임이 필요하다. 외부 시점 녹화 모드에는 Xvfb, xauth, xkbcomp가 설치된 Ubuntu 이미지를 사용한다. 기존 서버에서는 X11 도구를 작업공간 내부에 별도로 설치했다.
+
+## 설치와 원본 샘플 열람
+
+```bash
+cd /workspace/hero
+bash install.sh
+```
+
+시뮬레이터와 모델, 데이터는 고정된 공식 리비전에서 공개 URL로 내려받는다. 데이터는 Batch 1 원본 한 에피소드(압축 해제 후 약 2.8 GiB)다. 설치가 끝나면 Batch1.html에서 첫 프레임을 확인할 수 있다. Batch1.ipynb의 frame을 바꾸면 다른 시점을 볼 수 있다.
+
+## ACT 실행
+
+NVIDIA Isaac Sim 사용 조건을 확인하고 동의한 뒤 실행한다. 다음 두 모드 중 하나를 선택한다.
+
+```bash
+cd /workspace/hero
+bash run_act.sh
+```
+
+공식 평가기가 results/ 아래에 카메라 세 대의 MP4, 행동 이벤트와 에피소드 기록을 작성한다. 완료된 에피소드의 manifest.json 및 score.json을 확인한다. 최대 45,000스텝으로 실제 소요 시간은 호스트에 따라 달라진다.
+
+```bash
+cd /workspace/hero
+bash run_gui.sh
+```
+
+두 번째 모드는 서버 가상 디스플레이에서 Isaac Sim을 실행하고 뷰포트를 simulator-view.mp4에 추가로 녹화한다. 화면 녹화는 1440×900 가상 디스플레이에서 검증했던 고정 크롭을 사용하므로 Kit 창 배치에 따라 구도가 달라질 수 있다. 브라우저 연결은 필요하지 않다.
+
+공식 시뮬레이터 커밋은 9759226b84e46bb157df43878368c5a8b226f6b5이다. 정책 어댑터는 로컬 구현이며 공식 gRPC 인터페이스와 체크포인트 정규화 통계를 사용한다. 세 카메라를 224×224로 맞추고 77차원 상대 관절 위치를 입력해 legacy 20차원 행동을 출력한다. 설치 스크립트는 공식 버전 제약을 사용하며 모든 간접 의존성을 고정한 컨테이너 이미지는 제공하지 않는다.
+
+[시뮬레이터](https://github.com/rocochallenge/ecm2027_sim_track) · [ACT 체크포인트](https://huggingface.co/sgeaichallenge/ecm27_sim_track) · [데이터](https://huggingface.co/datasets/sgeaichallenge/ecm2027_sim_data)

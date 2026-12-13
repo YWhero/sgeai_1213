@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/env.sh
+!/install.sh
+!/run_act.sh
+!/run_gui.sh
+!/download.py
+!/Batch1.ipynb
+!/tools/
+!/tools/act_eval.py
+!/tools/gui/
+!/tools/gui/record_viewport.py
