@@ -62,7 +62,11 @@ def main():
  p.add_argument('--layers',nargs='+',choices=['history','latest','finish'],required=True)
  p.add_argument('--key',help='Private recovery key filename or - for stdin')
  args=p.parse_args();root=args.root.resolve();folder=args.cache.resolve();marker=root/'.ecm-recovery'
- if root.exists() and any(root.iterdir()) and not marker.exists():raise SystemExit('Choose an empty restore directory')
+ if root.exists() and not marker.exists():
+  tools_dir=root/'.restore-tools'
+  for entry in root.iterdir():
+   if entry==tools_dir and not entry.is_symlink() and Path(__file__).resolve().parents[1]==entry:continue
+   raise SystemExit('Choose an empty restore directory')
  root.mkdir(parents=True,exist_ok=True);marker.touch();folder.mkdir(parents=True,exist_ok=True)
  if 'sealed' in args.layers:
   from cryptography.hazmat.primitives.serialization import load_pem_private_key
