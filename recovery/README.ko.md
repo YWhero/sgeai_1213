@@ -1,6 +1,6 @@
 # 2026-12-13 서버 복원
 
-공개 Release `hero-workspace-2026-12-13`의 `history`에는 이전 시연, 중간 HDF5, 제어 코드와 작업 로그가 있다. `latest`에는 이번 수집, 평가, 시연, 설치 버전 기록이 있다. 대용량 데이터의 블록 위치와 SHA-256은 각 계층의 manifest에 있다. 복원 도구는 GitHub의 자산 해시와 압축을 푼 파일의 해시를 모두 확인한다.
+공개 Release `hero-workspace-2026-12-13`의 `history`에는 이전 시연, 중간 HDF5, 제어 코드와 작업 로그가 있다. `latest`에는 이번 수집, 평가, 시연, 설치 버전 기록이 있다. 마지막 도킹 비교와 최종 선택 결과는 마지막 계층인 `finish`에 있다. 대용량 데이터의 블록 위치와 SHA-256은 각 계층의 manifest에 있다. 복원 도구는 GitHub의 자산 해시와 압축을 푼 파일의 해시를 모두 확인한다.
 
 ## 새 서버에서 실행
 
@@ -10,7 +10,7 @@ Linux x86_64, Python 3.12, RTX GPU, 호환 NVIDIA 드라이버가 필요하다. 
 git clone https://github.com/YWhero/sgeai_1213.git /tmp/ecm-recovery
 python3 /tmp/ecm-recovery/recovery/restore.py \
   --root /workspace/hero --cache /workspace/ecm-snapshot-cache \
-  --layers history latest
+  --layers history latest finish
 bash /tmp/ecm-recovery/recovery/restore_runtime.sh
 ```
 

@@ -49,7 +49,9 @@ def apply(manifest,root,volume):
    tmp.chmod(row['mode']);os.utime(tmp,ns=(row['mtime_ns'],row['mtime_ns']));tmp.replace(dest)
  for dest,target in links:
   dest.parent.mkdir(parents=True,exist_ok=True)
-  if dest.is_symlink() and os.readlink(dest)==target:continue
+  if dest.is_symlink():
+   if os.readlink(dest)==target:continue
+   tmp=dest.with_name('.'+dest.name+'.restore-symlink');tmp.symlink_to(target);tmp.replace(dest);continue
   dest.symlink_to(target)
  for path,mode,mtime in reversed(dirs):
   path.chmod(mode);os.utime(path,ns=(mtime,mtime))
@@ -57,7 +59,7 @@ def apply(manifest,root,volume):
 def main():
  p=argparse.ArgumentParser()
  p.add_argument('--root',type=Path,default=Path('/workspace/hero'));p.add_argument('--cache',type=Path,required=True)
- p.add_argument('--layers',nargs='+',choices=['history','latest'],required=True)
+ p.add_argument('--layers',nargs='+',choices=['history','latest','finish'],required=True)
  p.add_argument('--key',help='Private recovery key filename or - for stdin')
  args=p.parse_args();root=args.root.resolve();folder=args.cache.resolve();marker=root/'.ecm-recovery'
  if root.exists() and any(root.iterdir()) and not marker.exists():raise SystemExit('Choose an empty restore directory')

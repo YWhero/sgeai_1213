@@ -4,7 +4,7 @@ on:
     inputs:
       layer:
         type: choice
-        options: [history, latest]
+        options: [history, latest, finish]
         required: true
 permissions:
   contents: write

@@ -9,7 +9,7 @@ import tempfile
 import time
 config=json.loads(os.environ.pop('ORIGIN_CONFIG'))
 layer=os.environ['LAYER']
-assert layer in ('history','latest')
+assert layer in ('history','latest','finish')
 shard=int(os.environ['SHARD'])
 tag='hero-workspace-2026-12-13'
 repo=os.environ['GITHUB_REPOSITORY']
