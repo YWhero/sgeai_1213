@@ -4,7 +4,7 @@ on:
     inputs:
       layer:
         type: choice
-        options: [work, sealed, latest]
+        options: [history, latest]
         required: true
 permissions:
   contents: write
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
         with:

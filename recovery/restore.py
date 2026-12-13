@@ -2,7 +2,7 @@
 import argparse,ctypes as C,hashlib,json,os,re,sys,urllib.request,shutil
 from pathlib import Path,PurePosixPath
 from functools import lru_cache
-tag='workspace-2026-12-13'
+tag='hero-workspace-2026-12-13'
 repo='YWhero/sgeai_1213'
 def digest(path):
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -57,7 +57,7 @@ def apply(manifest,root,volume):
 def main():
  p=argparse.ArgumentParser()
  p.add_argument('--root',type=Path,default=Path('/workspace/hero'));p.add_argument('--cache',type=Path,required=True)
- p.add_argument('--layers',nargs='+',choices=['work','sealed','latest'],required=True)
+ p.add_argument('--layers',nargs='+',choices=['history','latest'],required=True)
  p.add_argument('--key',help='Private recovery key filename or - for stdin')
  args=p.parse_args();root=args.root.resolve();folder=args.cache.resolve();marker=root/'.ecm-recovery'
  if root.exists() and any(root.iterdir()) and not marker.exists():raise SystemExit('Choose an empty restore directory')
@@ -92,5 +92,13 @@ def main():
   manifest=fetch(layer+'-manifest.jsonl')
   @lru_cache(maxsize=None)
   def volume(n):return fetch(f'{layer}-{n:04d}.pack')
-  apply(manifest,root,volume);print('Verified',layer,flush=True)
+  apply(manifest,root,volume)
+  if layer=='sealed':
+   import tarfile
+   for name in ('sealed-python-modules.tar','sealed-distributions.tar'):
+    with tarfile.open(fetch(name)) as extra:
+     for member in extra:
+      if not member.name.startswith(('repo/.venv/','repo/.deps/','tools/actenv/','tools/viewenv/','cache/pip/')):raise ValueError(member.name)
+      extra.extract(member,path=root,filter='data')
+  print('Verified',layer,flush=True)
 if __name__=='__main__':main()

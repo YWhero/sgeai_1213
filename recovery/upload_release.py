@@ -9,9 +9,9 @@ import tempfile
 import time
 config=json.loads(os.environ.pop('ORIGIN_CONFIG'))
 layer=os.environ['LAYER']
-assert layer in ('work','sealed','latest')
+assert layer in ('history','latest')
 shard=int(os.environ['SHARD'])
-tag='workspace-2026-12-13'
+tag='hero-workspace-2026-12-13'
 repo=os.environ['GITHUB_REPOSITORY']
 def fetch(endpoint,path):
     with open(path,'wb') as stream:
@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as td:
     rows=json.loads((root/'list').read_text())
     remote=assets()
     for i,row in enumerate(rows):
-        if i%4!=shard:continue
+        if i%8!=shard:continue
         name=row['name'];assert re.fullmatch(r'[a-z0-9_.-]+',name)
         target=root/name;expected='sha256:'+row['sha256']
         if remote.get(name,{}).get('digest')==expected:continue
