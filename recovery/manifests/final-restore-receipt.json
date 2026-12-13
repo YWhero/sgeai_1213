@@ -1,0 +1,13 @@
+{
+  "layers": [
+    "history",
+    "latest",
+    "finish"
+  ],
+  "verified_files": 22,
+  "demo_sha256": "3c17845a612f163fb142f1ab57ea4b4fb467d18f0e598b814e63c1dc1dc00f71",
+  "selected": "e",
+  "score": 13,
+  "training_example": "install_new_part",
+  "result": "passed"
+}

@@ -1,0 +1,90 @@
+{
+  "floor": {
+    "pose": [
+      -0.5,
+      -0.4,
+      3750,
+      180,
+      false
+    ],
+    "direction": -1,
+    "pressure": 0.007
+  },
+  "left": {
+    "pose": [
+      -0.754,
+      -0.326,
+      1.025
+    ],
+    "stroke": [
+      1,
+      0.044,
+      0.00033
+    ],
+    "method": "measured",
+    "release": "soft"
+  },
+  "rear": {
+    "pose": {
+      "trace": true,
+      "settings": [
+        "wrist",
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "method": "trace",
+    "release": "trace",
+    "stroke": []
+  },
+  "right": {
+    "pose": [
+      -0.328,
+      1.034
+    ],
+    "stroke": [
+      1,
+      -0.044,
+      0.0004
+    ],
+    "method": "measured",
+    "release": "soft",
+    "pre_hold": 3
+  },
+  "front": {
+    "pose": [
+      -0.66,
+      40,
+      1.025
+    ],
+    "stroke": [
+      0,
+      0.039,
+      0.009
+    ],
+    "method": "soft",
+    "release": "soft"
+  },
+  "replacement": {
+    "grasp": [
+      180,
+      6192,
+      1
+    ],
+    "style": "reference",
+    "dock": [
+      -0.215,
+      -1.06,
+      93
+    ]
+  },
+  "park": [
+    [
+      0.14,
+      -0.37,
+      1.16
+    ],
+    0
+  ]
+}

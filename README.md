@@ -2,6 +2,8 @@
 
 ## 12월 13일 작업 복원
 
+[최종 시드의 소스·학습 구간·검증 로그](seed/)와 [시연 영상](https://github.com/YWhero/sgeai_1213/releases/download/hero-workspace-2026-12-13/finish-preview.mp4)을 확인할 수 있습니다. 최종 연속 시연은 공식 로컬 평가기에서 13/13을 기록했습니다. 13,205스텝 동안 BASE와 MANIP 명령을 분리했고, 도킹 후 정지 구간은 최소 1.52초였습니다.
+
 시연 제어기, 중간 HDF5, 평가 로그, 학습용 시드, 설치 환경을 같은 저장소의 분할 Release 자산으로 보관합니다. 새 서버에서의 복원 명령과 검증 방식은 [서버 복원 안내](recovery/README.ko.md)에 있습니다.
 
 공식 Chamber Service 시뮬레이터에서 공개 ACT checkpoint-40000을 실행한다. 테스트에 사용한 호스트는 Ubuntu 24.04 x86_64, Python 3.12, RTX 5090 32 GB, NVIDIA 드라이버 580.178.04다. CPU 물리, 단일 환경, 공식 예제 시드 42를 사용한다.

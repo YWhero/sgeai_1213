@@ -43,7 +43,23 @@ if [[ -f "$meta/gui-packages.tsv" ]]; then
   echo "$sum  $archive" | sha256sum -c -
   dpkg-deb -x "$archive" "$root/tools/sysroot"
  done < "$meta/gui-packages.tsv"
- if [[ -x "$root/tools/sysroot/usr/bin/Xvfb" ]]; then cp "$root/tools/sysroot/usr/bin/Xvfb" "$root/tools/gui/Xvfb"; fi
+ if [[ -x "$root/tools/sysroot/usr/bin/Xvfb" ]]; then
+  python3 - "$root" <<'PYTHON'
+import hashlib, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+source = root / 'tools/sysroot/usr/bin/Xvfb'
+target = root / 'tools/gui/Xvfb'
+contents = bytearray(source.read_bytes())
+offset = 1704712
+if contents[offset:offset+9] != b'/usr/bin\0':
+    raise ValueError('Unexpected pinned Xvfb helper path')
+contents[offset:offset+9] = b'./bin\0\0\0\0'
+if hashlib.sha256(contents).hexdigest() != '55101f148f2118040770b8d1e4304b8ef65b4b53100bb09a1736d3a9a494c189':
+    raise ValueError('Xvfb workspace relocation checksum mismatch')
+target.write_bytes(contents)
+target.chmod(0o755)
+PYTHON
+ fi
  if [[ ! -e "$root/tools/gui/bin" ]]; then ln -s ../sysroot/usr/bin "$root/tools/gui/bin"; fi
  if [[ -d "$root/tools/sysroot/usr/share/novnc" ]]; then cp -a "$root/tools/sysroot/usr/share/novnc/." "$root/tools/gui/novnc/"; fi
 fi
