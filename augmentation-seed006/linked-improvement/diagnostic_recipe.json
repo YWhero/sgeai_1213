@@ -1,0 +1,4 @@
+[
+  {"name":"observed_nominal","variant":"lift3","phase_scale":1,"placement_clearance_m":0.003,"slow_carry":true,"release_body_frame":true,"left_m":0,"forward_m":0,"placement_case":2,"rng_seed":17},
+  {"name":"observed_left2","variant":"lift3","phase_scale":1,"placement_clearance_m":0.003,"slow_carry":true,"release_body_frame":true,"left_m":0.002,"forward_m":0,"placement_case":3,"rng_seed":18}
+]
