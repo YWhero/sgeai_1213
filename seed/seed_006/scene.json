@@ -1,0 +1,188 @@
+{
+  "tray_geometry": [
+    0.697860062122345,
+    -0.4222688376903534,
+    0.17499999701976773,
+    0.8048962000757456
+  ],
+  "robot_joint_names": [
+    "leg_joint1",
+    "wheel1_joint",
+    "wheel2_joint",
+    "wheel3_joint",
+    "wheel4_joint",
+    "leg_joint2",
+    "wheel_1_passive_0_joint",
+    "wheel_1_passive_1_joint",
+    "wheel_1_passive_2_joint",
+    "wheel_1_passive_3_joint",
+    "wheel_1_passive_4_joint",
+    "wheel_1_passive_5_joint",
+    "wheel_1_passive_6_joint",
+    "wheel_1_passive_7_joint",
+    "wheel_1_passive_8_joint",
+    "wheel_1_passive_9_joint",
+    "wheel_2_passive_0_joint",
+    "wheel_2_passive_1_joint",
+    "wheel_2_passive_2_joint",
+    "wheel_2_passive_3_joint",
+    "wheel_2_passive_4_joint",
+    "wheel_2_passive_5_joint",
+    "wheel_2_passive_6_joint",
+    "wheel_2_passive_7_joint",
+    "wheel_2_passive_8_joint",
+    "wheel_2_passive_9_joint",
+    "wheel_3_passive_0_joint",
+    "wheel_3_passive_1_joint",
+    "wheel_3_passive_2_joint",
+    "wheel_3_passive_3_joint",
+    "wheel_3_passive_4_joint",
+    "wheel_3_passive_5_joint",
+    "wheel_3_passive_6_joint",
+    "wheel_3_passive_7_joint",
+    "wheel_3_passive_8_joint",
+    "wheel_3_passive_9_joint",
+    "wheel_4_passive_0_joint",
+    "wheel_4_passive_1_joint",
+    "wheel_4_passive_2_joint",
+    "wheel_4_passive_3_joint",
+    "wheel_4_passive_4_joint",
+    "wheel_4_passive_5_joint",
+    "wheel_4_passive_6_joint",
+    "wheel_4_passive_7_joint",
+    "wheel_4_passive_8_joint",
+    "wheel_4_passive_9_joint",
+    "leg_joint3",
+    "leg_joint4",
+    "leg_joint5",
+    "head_joint1",
+    "left_arm_joint1",
+    "right_arm_joint1",
+    "head_joint2",
+    "left_arm_joint2",
+    "right_arm_joint2",
+    "left_arm_joint3",
+    "right_arm_joint3",
+    "left_arm_joint4",
+    "right_arm_joint4",
+    "left_arm_joint5",
+    "right_arm_joint5",
+    "left_arm_joint6",
+    "right_arm_joint6",
+    "left_arm_joint7",
+    "right_arm_joint7",
+    "left_gripper_joint",
+    "left_gripper_l_inner_knuckle_joint",
+    "left_gripper_l_knuckle_joint",
+    "left_gripper_r_inner_knuckle_joint",
+    "right_gripper_joint",
+    "right_gripper_l_inner_knuckle_joint",
+    "right_gripper_l_knuckle_joint",
+    "right_gripper_r_inner_knuckle_joint",
+    "left_gripper_l_finger_joint",
+    "left_gripper_r_finger_joint",
+    "right_gripper_l_finger_joint",
+    "right_gripper_r_finger_joint"
+  ],
+  "chamber_joint_names": [
+    "Lid001_joint",
+    "Prop002_joint",
+    "Prop004_joint",
+    "Prop001_joint",
+    "Prop003_joint"
+  ],
+  "chamber_body_names": [
+    "Chamber001",
+    "Chamber001_Lid001",
+    "Chamber001_Prop002",
+    "Chamber001_Prop004",
+    "Chamber001_Prop001",
+    "Chamber001_Prop003"
+  ],
+  "lid_fk_samples": [
+    {
+      "q": 3.7486069803804867e-11,
+      "root": [
+        -0.522407591342926,
+        -0.25838252902030945,
+        0.9883210062980652,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lid": [
+        -0.522407591342926,
+        0.10084766149520874,
+        1.1533290147781372,
+        1.3387763120320528e-09,
+        1.0134115768778429e-12,
+        -3.1286623292103855e-10,
+        1.0
+      ]
+    },
+    {
+      "q": -0.6478458642959595,
+      "root": [
+        -0.522407591342926,
+        -0.25838252902030945,
+        0.9883210062980652,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lid": [
+        -0.522407591342926,
+        0.1008480042219162,
+        1.153328776359558,
+        -0.3182879686355591,
+        1.532498572487384e-10,
+        -5.492148957841891e-10,
+        0.9479941725730896
+      ]
+    },
+    {
+      "q": -1.1997133493423462,
+      "root": [
+        -0.522407591342926,
+        -0.25838252902030945,
+        0.9883210062980652,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lid": [
+        -0.522407591342926,
+        0.10084795951843262,
+        1.1533286571502686,
+        -0.5645242929458618,
+        4.588400770444423e-10,
+        -1.6064816144023553e-10,
+        0.8254165649414062
+      ]
+    },
+    {
+      "q": -0.3560444712638855,
+      "root": [
+        -0.522407591342926,
+        -0.25838252902030945,
+        0.9883210062980652,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "lid": [
+        -0.522407591342926,
+        0.1008477509021759,
+        1.1533290147781372,
+        -0.17708343267440796,
+        -6.627942639170215e-11,
+        3.248365465502445e-10,
+        0.98419588804245
+      ]
+    }
+  ]
+}

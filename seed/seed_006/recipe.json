@@ -1,0 +1,650 @@
+{
+  "park": [
+    [
+      0.14,
+      -0.37,
+      1.16
+    ],
+    0
+  ],
+  "floor": {
+    "pose": [
+      -0.5,
+      -0.4,
+      3750,
+      180,
+      false
+    ],
+    "direction": 1,
+    "pressure": 0.006
+  },
+  "left": {
+    "pose": {
+      "wall_trace": "trial12_left_reference.npz",
+      "gain": 0.48,
+      "pressure_rate": 0.00023,
+      "time_scale": 1.35,
+      "extra_normal_m": 0.003,
+      "local_control": true
+    },
+    "method": "wall_trace",
+    "release": "wall_trace",
+    "trace_control": {
+      "wall_trace": "trial12_left_reference.npz",
+      "gain": 0.48,
+      "pressure_rate": 0.00023,
+      "time_scale": 1.35,
+      "extra_normal_m": 0.003,
+      "local_control": true
+    }
+  },
+  "rear": {
+    "pose": {
+      "bridge_to_rear": {
+        "gain": 0.2
+      },
+      "target_pose": {
+        "wall_trace": "trial12_rear_reference.npz",
+        "gain": 0.42,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.24,
+        "extra_normal_m": 0.0025,
+        "local_control": true
+      }
+    },
+    "method": "wall_trace",
+    "release": "wall_trace",
+    "trace_control": {
+      "wall_trace": "trial12_rear_reference.npz",
+      "gain": 0.42,
+      "pressure_rate": 0.00023,
+      "time_scale": 1.24,
+      "extra_normal_m": 0.0025,
+      "local_control": true
+    }
+  },
+  "right": {
+    "pose": {
+      "staged_wall": {
+        "dock": [
+          -0.615,
+          -0.797,
+          94.4
+        ]
+      },
+      "target_pose": {
+        "wall_trace": "trial12_right_reference.npz",
+        "gain": 0.48,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.22,
+        "extra_normal_m": 0.003,
+        "local_control": true,
+        "approach_scale": 0.64,
+        "exit_scale": 0.92
+      }
+    },
+    "method": "wall_trace",
+    "release": "wall_trace",
+    "trace_control": {
+      "wall_trace": "trial12_right_reference.npz",
+      "gain": 0.48,
+      "pressure_rate": 0.00023,
+      "time_scale": 1.22,
+      "extra_normal_m": 0.003,
+      "local_control": true,
+      "approach_scale": 0.64,
+      "exit_scale": 0.92
+    }
+  },
+  "front": {
+    "pose": {
+      "wall_trace": "trial12_front_reference.npz",
+      "gain": 0.48,
+      "pressure_rate": 0.00023,
+      "time_scale": 1.35,
+      "extra_normal_m": 0.003,
+      "local_control": true,
+      "approach_scale": 0.64,
+      "exit_scale": 0.92
+    },
+    "method": "wall_trace",
+    "release": "wall_trace",
+    "trace_control": {
+      "wall_trace": "trial12_front_reference.npz",
+      "gain": 0.48,
+      "pressure_rate": 0.00023,
+      "time_scale": 1.35,
+      "extra_normal_m": 0.003,
+      "local_control": true,
+      "approach_scale": 0.64,
+      "exit_scale": 0.92
+    }
+  },
+  "replacement": {
+    "grasp": [
+      180,
+      6192,
+      1
+    ],
+    "style": "reference",
+    "dock": [
+      -0.215,
+      -1.06,
+      93
+    ]
+  },
+  "balance": {
+    "left": [
+      0,
+      0,
+      0
+    ],
+    "right": [
+      0,
+      0,
+      0
+    ],
+    "dock": [
+      -0.52,
+      -0.806,
+      85.035
+    ],
+    "feedback": true,
+    "reference": [
+      0.5657819509506226,
+      0.3298514783382416,
+      1.5679388046264648,
+      -0.1264394372701645,
+      -0.9651065468788147,
+      -0.22925250232219696,
+      0.005072284489870071,
+      0.5889021158218384,
+      -0.20441624522209167,
+      1.4238145351409912,
+      0.030495241284370422,
+      0.0020576156675815582,
+      -0.9978441596031189,
+      -0.0580766499042511,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "base": [
+      -0.4726303219795227,
+      -1.0601377487182617,
+      0.03195332735776901,
+      2.1107494831085205e-05,
+      -1.8015503883361816e-05,
+      0.7503225803375244,
+      0.6610720157623291
+    ],
+    "extra_lift": {
+      "plan_after_hold": true
+    }
+  },
+  "extract": {
+    "route": 0,
+    "flip": 0
+  },
+  "pick": {
+    "extra": -0.003
+  },
+  "opening_plan": {
+    "target_angle": 78.8,
+    "heading": 84.0,
+    "confirm_load": true,
+    "variant": "elbow_out_boost",
+    "fractions": {
+      "BASE": 0.9812332439678284,
+      "SETTLE": 1.0
+    },
+    "at_stop": 78.47965903520107,
+    "after_clear": 87.89145480580353,
+    "right_body": 0.0,
+    "left_body": 0.0,
+    "complete_probe_verified": true
+  },
+  "extraction_plan": {
+    "joint": true,
+    "join": 3480,
+    "trim": true
+  },
+  "late": {
+    "grasp": [
+      180,
+      6192,
+      1
+    ],
+    "style": "reference",
+    "dock": [
+      -0.215,
+      -1.06,
+      93
+    ],
+    "guide": [],
+    "pickup_dock": [
+      -0.215,
+      -1.06,
+      93
+    ],
+    "transport": "compact",
+    "carry_dock": [
+      -0.65,
+      -0.9,
+      106
+    ],
+    "egress": "original"
+  },
+  "whole_left": {
+    "cfg": {
+      "pose": {
+        "wall_trace": "trial12_left_reference.npz",
+        "gain": 0.48,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.35,
+        "extra_normal_m": 0.003,
+        "local_control": true
+      },
+      "method": "wall_trace",
+      "release": "wall_trace",
+      "trace_control": {
+        "wall_trace": "trial12_left_reference.npz",
+        "gain": 0.48,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.35,
+        "extra_normal_m": 0.003,
+        "local_control": true
+      }
+    },
+    "stats": {
+      "longest_s": 10.82,
+      "total_s": 10.82,
+      "max_contact_chord_mm": 39.305170009568414,
+      "base_motion_mm": 17.97165721654892,
+      "base_yaw_deg": 5.565706982191751,
+      "right_chamber_peak_N": 642.1104736328125
+    },
+    "stage_handoff": "independently screened from the next true checkpoint"
+  },
+  "whole_rear": {
+    "cfg": {
+      "pose": {
+        "bridge_to_rear": {
+          "gain": 0.2
+        },
+        "target_pose": {
+          "wall_trace": "trial12_rear_reference.npz",
+          "gain": 0.42,
+          "pressure_rate": 0.00023,
+          "time_scale": 1.24,
+          "extra_normal_m": 0.0025,
+          "local_control": true
+        }
+      },
+      "method": "wall_trace",
+      "release": "wall_trace",
+      "trace_control": {
+        "wall_trace": "trial12_rear_reference.npz",
+        "gain": 0.42,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.24,
+        "extra_normal_m": 0.0025,
+        "local_control": true
+      }
+    },
+    "stats": {
+      "longest_s": 10.040000000000001,
+      "total_s": 10.040000000000001,
+      "max_contact_chord_mm": 31.333173535471744,
+      "base_motion_mm": 1.9075734307989478,
+      "base_yaw_deg": 0.339263308638778,
+      "right_chamber_peak_N": 98.91139221191406
+    },
+    "stage_handoff": "independently screened from the next true checkpoint"
+  },
+  "whole_right": {
+    "cfg": {
+      "pose": {
+        "staged_wall": {
+          "dock": [
+            -0.615,
+            -0.797,
+            94.4
+          ]
+        },
+        "target_pose": {
+          "wall_trace": "trial12_right_reference.npz",
+          "gain": 0.48,
+          "pressure_rate": 0.00023,
+          "time_scale": 1.22,
+          "extra_normal_m": 0.003,
+          "local_control": true,
+          "approach_scale": 0.64,
+          "exit_scale": 0.92
+        }
+      },
+      "method": "wall_trace",
+      "release": "wall_trace",
+      "trace_control": {
+        "wall_trace": "trial12_right_reference.npz",
+        "gain": 0.48,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.22,
+        "extra_normal_m": 0.003,
+        "local_control": true,
+        "approach_scale": 0.64,
+        "exit_scale": 0.92
+      }
+    },
+    "stats": {
+      "longest_s": 9.6,
+      "total_s": 9.6,
+      "max_contact_chord_mm": 39.350679090010296,
+      "base_motion_mm": 0.3490608069114387,
+      "base_yaw_deg": 0.01636587391650822,
+      "right_chamber_peak_N": 0.0
+    },
+    "stage_handoff": "independently screened from the next true checkpoint"
+  },
+  "whole_front": {
+    "cfg": {
+      "pose": {
+        "wall_trace": "trial12_front_reference.npz",
+        "gain": 0.48,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.35,
+        "extra_normal_m": 0.003,
+        "local_control": true,
+        "approach_scale": 0.64,
+        "exit_scale": 0.92
+      },
+      "method": "wall_trace",
+      "release": "wall_trace",
+      "trace_control": {
+        "wall_trace": "trial12_front_reference.npz",
+        "gain": 0.48,
+        "pressure_rate": 0.00023,
+        "time_scale": 1.35,
+        "extra_normal_m": 0.003,
+        "local_control": true,
+        "approach_scale": 0.64,
+        "exit_scale": 0.92
+      }
+    },
+    "stats": {
+      "longest_s": 4.0600000000000005,
+      "total_s": 4.0600000000000005,
+      "max_contact_chord_mm": 37.16367018688659,
+      "base_motion_mm": 0.11990206257905811,
+      "base_yaw_deg": 0.01620570846812827,
+      "right_chamber_peak_N": 0.0
+    },
+    "stage_handoff": "independently screened from the next true checkpoint"
+  },
+  "refined_tail": {
+    "replacement": {
+      "grasp": [
+        0,
+        6192,
+        1
+      ],
+      "style": "reference",
+      "dock": [
+        -0.215,
+        -1.06,
+        93
+      ],
+      "guide": [],
+      "pickup_dock": [
+        -0.215,
+        -1.06,
+        93
+      ],
+      "transport": "compact",
+      "carry_dock": [
+        -0.65,
+        -0.9,
+        106
+      ],
+      "egress": "original"
+    },
+    "park": {
+      "tip": [
+        0.424,
+        -0.2783,
+        1.1073
+      ],
+      "rotate_late": false,
+      "recorded": {
+        "cmd": [
+          0.20186850428581238,
+          -0.3520713448524475,
+          1.2243075370788574,
+          -0.15325431525707245,
+          0.9650258421897888,
+          -0.04684038832783699,
+          -0.20747104287147522
+        ],
+        "joints": [
+          -53.33,
+          -15.67,
+          -18.47,
+          135.15,
+          81.25,
+          15.59,
+          21.02
+        ],
+        "guide": 0,
+        "back": [
+          -0.64,
+          -1.24,
+          103
+        ],
+        "source": "trial12",
+        "source_frame": 12457
+      },
+      "post_dock_rest": {
+        "guide": 110,
+        "joints": [
+          -53.33,
+          -15.67,
+          -18.47,
+          135.15,
+          81.25,
+          15.59,
+          21.02
+        ],
+        "cmd": [
+          0.20186850428581238,
+          -0.3520713448524475,
+          1.2243075370788574,
+          -0.15325431525707245,
+          0.9650258421897888,
+          -0.04684038832783699,
+          -0.20747104287147522
+        ],
+        "ref": 12457
+      }
+    },
+    "near_seconds_suffix": 18.16,
+    "preflight": {
+      "park": {
+        "tip": [
+          0.424,
+          -0.2783,
+          1.1073
+        ],
+        "rotate_late": false,
+        "recorded": {
+          "cmd": [
+            0.20186850428581238,
+            -0.3520713448524475,
+            1.2243075370788574,
+            -0.15325431525707245,
+            0.9650258421897888,
+            -0.04684038832783699,
+            -0.20747104287147522
+          ],
+          "joints": [
+            -53.33,
+            -15.67,
+            -18.47,
+            135.15,
+            81.25,
+            15.59,
+            21.02
+          ],
+          "guide": 0,
+          "back": [
+            -0.64,
+            -1.24,
+            103
+          ],
+          "source": "trial12",
+          "source_frame": 12457
+        },
+        "post_dock_rest": {
+          "guide": 110,
+          "joints": [
+            -53.33,
+            -15.67,
+            -18.47,
+            135.15,
+            81.25,
+            15.59,
+            21.02
+          ],
+          "cmd": [
+            0.20186850428581238,
+            -0.3520713448524475,
+            1.2243075370788574,
+            -0.15325431525707245,
+            0.9650258421897888,
+            -0.04684038832783699,
+            -0.20747104287147522
+          ],
+          "ref": 12457
+        }
+      },
+      "near_seconds": 7.5200000000000005,
+      "inv_seconds": 7.44,
+      "end_roll": -0.332923146285637,
+      "end_margin": 11.462313081726018,
+      "projection": 0.6692930553476828,
+      "before_left": 90.00000250447816,
+      "normalized": 1.0,
+      "after_left": -2.1574119852168975e-09,
+      "forces": {
+        "clear_after_install": 0.0,
+        "leave_chamber_after_install": 0.0,
+        "settle_leave_chamber_after_install": 0.0,
+        "right_park_before_close": 0.0,
+        "dock_left_for_lid_close": 0.0,
+        "settle_dock_left_for_lid_close": 0.0,
+        "right_park_at_left_dock": 0.0,
+        "lid_close": 0.0
+      },
+      "closure_frame": 1443,
+      "joint_clearance_by_phase": {
+        "clear_after_install": {
+          "first": [
+            12,
+            "right_arm_joint7",
+            8.91
+          ],
+          "last": [
+            144,
+            "right_arm_joint7",
+            -0.0
+          ]
+        },
+        "leave_chamber_after_install": {
+          "first": [
+            156,
+            "right_arm_joint7",
+            0.0
+          ],
+          "last": [
+            240,
+            "right_arm_joint7",
+            -0.0
+          ]
+        },
+        "settle_leave_chamber_after_install": {
+          "first": [
+            252,
+            "right_arm_joint7",
+            0.0
+          ],
+          "last": [
+            312,
+            "right_arm_joint7",
+            0.0
+          ]
+        },
+        "right_park_before_close": {
+          "first": [
+            324,
+            "right_arm_joint7",
+            -0.0
+          ],
+          "last": [
+            540,
+            "right_arm_joint4",
+            11.85
+          ]
+        },
+        "dock_left_for_lid_close": {
+          "first": [
+            552,
+            "right_arm_joint4",
+            11.88
+          ],
+          "last": [
+            828,
+            "right_arm_joint4",
+            11.94
+          ]
+        },
+        "settle_dock_left_for_lid_close": {
+          "first": [
+            840,
+            "right_arm_joint4",
+            11.93
+          ],
+          "last": [
+            912,
+            "right_arm_joint4",
+            11.65
+          ]
+        },
+        "right_park_at_left_dock": {
+          "first": [
+            924,
+            "right_arm_joint4",
+            11.7
+          ],
+          "last": [
+            1176,
+            "right_arm_joint4",
+            11.96
+          ]
+        },
+        "lid_close": {
+          "first": [
+            1188,
+            "right_arm_joint4",
+            11.96
+          ],
+          "last": [
+            1608,
+            "right_arm_joint4",
+            12.55
+          ]
+        }
+      }
+    }
+  }
+}

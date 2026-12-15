@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "source_bytes": 6030242974,
+  "repacked_bytes": 6030242974,
+  "cameras": {
+    "data/demo_0/obs/first_person_camera_rgb": {
+      "sha256_decoded_uint8": "f59e6acbf092739873b9d3d18f815f362b4cc989335f223af6ead02d06e57109",
+      "shape": [
+        16214,
+        480,
+        640,
+        3
+      ],
+      "chunks": [
+        8,
+        48,
+        64,
+        3
+      ],
+      "stored_bytes": 4477302095
+    },
+    "data/demo_0/obs/left_hand_camera_rgb": {
+      "sha256_decoded_uint8": "1d5d16048a9abf5b7be507f01ef4ba70d89a2da388e6c6c15032ce961fa18d25",
+      "shape": [
+        16214,
+        224,
+        224,
+        3
+      ],
+      "chunks": [
+        8,
+        32,
+        32,
+        3
+      ],
+      "stored_bytes": 700956732
+    },
+    "data/demo_0/obs/right_hand_camera_rgb": {
+      "sha256_decoded_uint8": "b65f15e5794f8b4636884ba6614364dff9df01a0608120b6f19289745f5ebc11",
+      "shape": [
+        16214,
+        224,
+        224,
+        3
+      ],
+      "chunks": [
+        8,
+        32,
+        32,
+        3
+      ],
+      "stored_bytes": 780797540
+    }
+  },
+  "states_verified": 16,
+  "codec": "Native lossless HDF5 deflate; checked against the simulator before compression; no external links or sidecar required."
+}

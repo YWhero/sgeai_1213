@@ -1,0 +1,15 @@
+{
+  "preflight": {
+    "official_open_threshold": 0.4,
+    "open_at_left_close_deg": 90.00000250447816,
+    "normalized_at_left_close": 1.0,
+    "last_angle": -2.1574119852168975e-09,
+    "right_chamber_peak": 0.0
+  },
+  "measured_open_angle_before_left_close_deg": 90.0,
+  "score_before_left_close": 12,
+  "normalized_opening": 0.9999999721724656,
+  "right_arm_peak_N_during_final_dock_and_close": 0.0,
+  "right_arm_peak_N_after_installation": 0.0,
+  "final_evaluator_score": 13
+}

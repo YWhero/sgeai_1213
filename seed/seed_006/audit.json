@@ -1,0 +1,1459 @@
+{
+  "steps": 16214,
+  "seconds": 324.28,
+  "official_success": true,
+  "score": 13,
+  "train_frames": 11355,
+  "settle_gaps": [
+    {
+      "name": "settle_approach_front_handle",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 6.43,
+      "last_1_5s_yaw_deg": 0.7828
+    },
+    {
+      "name": "settle_dock_front_handle",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 0.55,
+      "last_1_5s_yaw_deg": 0.07
+    },
+    {
+      "name": "settle_advance_with_both_arms_under_lid",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 0.027,
+      "last_1_5s_yaw_deg": 0.0067
+    },
+    {
+      "name": "settle_dock_for_old_handle",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 0.132,
+      "last_1_5s_yaw_deg": 0.0018
+    },
+    {
+      "name": "settle_carry_old_part_to_tray",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 1.527,
+      "last_1_5s_yaw_deg": 0.0785
+    },
+    {
+      "name": "settle_dock_sponge",
+      "seconds": 1.6,
+      "last_1_5s_xy_mm": 7.873,
+      "last_1_5s_yaw_deg": 1.469
+    },
+    {
+      "name": "settle_carry_sponge_to_floor",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 0.638,
+      "last_1_5s_yaw_deg": 0.034
+    },
+    {
+      "name": "settle_advance_for_three_walls",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 0.439,
+      "last_1_5s_yaw_deg": 0.0462
+    },
+    {
+      "name": "settle_dock_front_for_right_wall",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 0.971,
+      "last_1_5s_yaw_deg": 0.0701
+    },
+    {
+      "name": "settle_dock_left_for_front_wall",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 1.586,
+      "last_1_5s_yaw_deg": 0.1388
+    },
+    {
+      "name": "settle_carry_sponge_to_table",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 4.904,
+      "last_1_5s_yaw_deg": 1.0442
+    },
+    {
+      "name": "settle_dock_replacement",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 2.875,
+      "last_1_5s_yaw_deg": 0.5086
+    },
+    {
+      "name": "settle_carry_replacement_to_chamber",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 0.995,
+      "last_1_5s_yaw_deg": 0.0558
+    },
+    {
+      "name": "settle_leave_chamber_after_install",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 2.197,
+      "last_1_5s_yaw_deg": 0.1126
+    },
+    {
+      "name": "settle_dock_left_for_lid_close",
+      "seconds": 1.52,
+      "last_1_5s_xy_mm": 6.516,
+      "last_1_5s_yaw_deg": 0.9482
+    }
+  ],
+  "all_inactive_arm_targets_constant": true,
+  "base_commands_zero_in_manip": true,
+  "sponge_grip_interval": [
+    6108,
+    12650
+  ],
+  "right_park_peak_speed_last_half_second_m_s": 0.014295542802637073,
+  "right_park_radius_last_half_second_mm": 0.5047489166538917,
+  "open_angle_before_drive": 46.074459075927734,
+  "open_angle_after_drive": 78.56022644042969,
+  "last_lid_deg": -2.1411177275609816e-09,
+  "closure_right_target_constant": true,
+  "installed_error_mm": 0.915762186050415,
+  "max_manip_xy_mm": 53.576,
+  "max_manip_yaw_deg": 8.2965,
+  "max_abs_processed_manip_twist": [
+    5.931758551014354e-07,
+    6.725851449118636e-07,
+    4.804409741154814e-07
+  ],
+  "contact": {
+    "wall_x_neg": {
+      "total_contact_seconds": 9.94,
+      "longest_continuous_seconds": 4.16,
+      "span_in_longest_contact_mm": 0.28,
+      "max_span_with_at_least_2_5s_mm": 21.5
+    },
+    "wall_x_pos": {
+      "total_contact_seconds": 9.56,
+      "longest_continuous_seconds": 9.56,
+      "span_in_longest_contact_mm": 39.28,
+      "max_span_with_at_least_2_5s_mm": 39.28
+    },
+    "wall_y_neg": {
+      "total_contact_seconds": 4.06,
+      "longest_continuous_seconds": 4.06,
+      "span_in_longest_contact_mm": 37.41,
+      "max_span_with_at_least_2_5s_mm": 37.41
+    },
+    "wall_y_pos": {
+      "total_contact_seconds": 10.04,
+      "longest_continuous_seconds": 10.04,
+      "span_in_longest_contact_mm": 32.01,
+      "max_span_with_at_least_2_5s_mm": 32.01
+    },
+    "floor": {
+      "total_contact_seconds": 1.66,
+      "longest_continuous_seconds": 0.64,
+      "span_in_longest_contact_mm": 7.24,
+      "max_span_with_at_least_2_5s_mm": 0.0
+    }
+  },
+  "opening": {
+    "source": "single official episode, before each applied action, 50 Hz",
+    "phase": {
+      "approach_front_handle": {
+        "mode": "BASE",
+        "seconds": 3.68,
+        "max_xy_mm": 1026.131,
+        "max_yaw_deg": 0.615,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          -0.0,
+          -0.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 184,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_approach_front_handle": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 6.396,
+        "max_yaw_deg": 0.76,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          -0.0,
+          -0.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "preposition_arms": {
+        "mode": "MANIP",
+        "seconds": 1.5,
+        "max_xy_mm": 6.43,
+        "max_yaw_deg": 1.045,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          -0.0,
+          -0.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 75,
+        "simultaneous_longest_s": 0.0
+      },
+      "dock_front_handle": {
+        "mode": "BASE",
+        "seconds": 1.66,
+        "max_xy_mm": 256.943,
+        "max_yaw_deg": 1.099,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          -0.0,
+          -0.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 83,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_dock_front_handle": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 0.571,
+        "max_yaw_deg": 0.065,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          -0.0,
+          -0.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "right_approach_handle": {
+        "mode": "MANIP",
+        "seconds": 2.06,
+        "max_xy_mm": 0.113,
+        "max_yaw_deg": 0.039,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          -0.0,
+          -0.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          2.35
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 103,
+        "simultaneous_longest_s": 0.0
+      },
+      "right_grip_and_lift": {
+        "mode": "MANIP",
+        "seconds": 0.82,
+        "max_xy_mm": 3.756,
+        "max_yaw_deg": 3.785,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          -0.0,
+          15.168
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          677.38
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 41,
+        "simultaneous_longest_s": 0.0
+      },
+      "left_enter_below_lid": {
+        "mode": "MANIP",
+        "seconds": 4.08,
+        "max_xy_mm": 9.305,
+        "max_yaw_deg": 4.769,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          15.495,
+          16.298
+        ],
+        "mean_lid_hand_N": [
+          68.57,
+          868.24
+        ],
+        "simultaneous_over_2N_frames": 52,
+        "frames": 204,
+        "simultaneous_longest_s": 0.6
+      },
+      "left_and_right_raise": {
+        "mode": "MANIP",
+        "seconds": 2.9,
+        "max_xy_mm": 9.888,
+        "max_yaw_deg": 4.067,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          16.327,
+          43.849
+        ],
+        "mean_lid_hand_N": [
+          182.48,
+          593.95
+        ],
+        "simultaneous_over_2N_frames": 143,
+        "frames": 145,
+        "simultaneous_longest_s": 2.74
+      },
+      "right_release_handle": {
+        "mode": "MANIP",
+        "seconds": 4.32,
+        "max_xy_mm": 9.714,
+        "max_yaw_deg": 7.463,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          43.913,
+          42.673
+        ],
+        "mean_lid_hand_N": [
+          166.66,
+          117.97
+        ],
+        "simultaneous_over_2N_frames": 100,
+        "frames": 216,
+        "simultaneous_longest_s": 1.88
+      },
+      "right_enter_below_lid": {
+        "mode": "MANIP",
+        "seconds": 5.62,
+        "max_xy_mm": 0.014,
+        "max_yaw_deg": 0.002,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          42.676,
+          42.547
+        ],
+        "mean_lid_hand_N": [
+          90.22,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 281,
+        "simultaneous_longest_s": 0.0
+      },
+      "right_support_under_lid": {
+        "mode": "MANIP",
+        "seconds": 1.9,
+        "max_xy_mm": 0.3,
+        "max_yaw_deg": 0.066,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          42.545,
+          43.476
+        ],
+        "mean_lid_hand_N": [
+          67.9,
+          37.61
+        ],
+        "simultaneous_over_2N_frames": 53,
+        "frames": 95,
+        "simultaneous_longest_s": 1.06
+      },
+      "both_support_stable": {
+        "mode": "MANIP",
+        "seconds": 0.84,
+        "max_xy_mm": 0.122,
+        "max_yaw_deg": 0.021,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          43.482,
+          43.453
+        ],
+        "mean_lid_hand_N": [
+          52.65,
+          42.15
+        ],
+        "simultaneous_over_2N_frames": 42,
+        "frames": 42,
+        "simultaneous_longest_s": 0.84
+      },
+      "right_balance_lid": {
+        "mode": "MANIP",
+        "seconds": 1.92,
+        "max_xy_mm": 1.914,
+        "max_yaw_deg": 0.322,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          43.452,
+          49.543
+        ],
+        "mean_lid_hand_N": [
+          10.74,
+          101.96
+        ],
+        "simultaneous_over_2N_frames": 34,
+        "frames": 96,
+        "simultaneous_longest_s": 0.68
+      },
+      "left_balance_lid": {
+        "mode": "MANIP",
+        "seconds": 3.44,
+        "max_xy_mm": 0.846,
+        "max_yaw_deg": 0.168,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          49.535,
+          48.508
+        ],
+        "mean_lid_hand_N": [
+          35.79,
+          28.27
+        ],
+        "simultaneous_over_2N_frames": 53,
+        "frames": 172,
+        "simultaneous_longest_s": 0.66
+      },
+      "both_align_for_advance": {
+        "mode": "MANIP",
+        "seconds": 7.02,
+        "max_xy_mm": 1.254,
+        "max_yaw_deg": 0.054,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          48.507,
+          46.068
+        ],
+        "mean_lid_hand_N": [
+          33.22,
+          20.06
+        ],
+        "simultaneous_over_2N_frames": 71,
+        "frames": 351,
+        "simultaneous_longest_s": 0.74
+      },
+      "both_hold_for_advance": {
+        "mode": "MANIP",
+        "seconds": 0.96,
+        "max_xy_mm": 0.119,
+        "max_yaw_deg": 0.004,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          46.071,
+          46.078
+        ],
+        "mean_lid_hand_N": [
+          25.0,
+          52.64
+        ],
+        "simultaneous_over_2N_frames": 48,
+        "frames": 48,
+        "simultaneous_longest_s": 0.96
+      },
+      "advance_with_both_arms_under_lid": {
+        "mode": "BASE",
+        "seconds": 6.96,
+        "max_xy_mm": 249.469,
+        "max_yaw_deg": 8.015,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          46.074,
+          78.56
+        ],
+        "mean_lid_hand_N": [
+          69.13,
+          90.92
+        ],
+        "simultaneous_over_2N_frames": 320,
+        "frames": 348,
+        "simultaneous_longest_s": 3.26
+      },
+      "settle_advance_with_both_arms_under_lid": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 0.026,
+        "max_yaw_deg": 0.005,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          78.559,
+          78.476
+        ],
+        "mean_lid_hand_N": [
+          123.89,
+          104.28
+        ],
+        "simultaneous_over_2N_frames": 76,
+        "frames": 76,
+        "simultaneous_longest_s": 1.52
+      },
+      "right_clear_after_open": {
+        "mode": "MANIP",
+        "seconds": 6.26,
+        "max_xy_mm": 2.232,
+        "max_yaw_deg": 0.314,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          78.475,
+          77.944
+        ],
+        "mean_lid_hand_N": [
+          76.5,
+          7.07
+        ],
+        "simultaneous_over_2N_frames": 22,
+        "frames": 313,
+        "simultaneous_longest_s": 0.44
+      },
+      "clear_left_after_open": {
+        "mode": "MANIP",
+        "seconds": 10.4,
+        "max_xy_mm": 4.918,
+        "max_yaw_deg": 0.783,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          77.943,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          50.07,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 520,
+        "simultaneous_longest_s": 0.0
+      },
+      "dock_for_old_handle": {
+        "mode": "BASE",
+        "seconds": 1.18,
+        "max_xy_mm": 2.621,
+        "max_yaw_deg": 1.953,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 59,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_dock_for_old_handle": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 0.158,
+        "max_yaw_deg": 0.002,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "old_part_extract": {
+        "mode": "MANIP",
+        "seconds": 27.54,
+        "max_xy_mm": 16.561,
+        "max_yaw_deg": 2.906,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 1377,
+        "simultaneous_longest_s": 0.0
+      },
+      "carry_old_part_to_tray": {
+        "mode": "BASE",
+        "seconds": 3.7,
+        "max_xy_mm": 1131.987,
+        "max_yaw_deg": 0.655,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 185,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_carry_old_part_to_tray": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 1.527,
+        "max_yaw_deg": 0.07,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "old_part_place_in_tray": {
+        "mode": "MANIP",
+        "seconds": 9.02,
+        "max_xy_mm": 22.287,
+        "max_yaw_deg": 3.7,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 451,
+        "simultaneous_longest_s": 0.0
+      },
+      "dock_sponge": {
+        "mode": "BASE",
+        "seconds": 1.72,
+        "max_xy_mm": 331.01,
+        "max_yaw_deg": 1.171,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 86,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_dock_sponge": {
+        "mode": "SETTLE",
+        "seconds": 1.6,
+        "max_xy_mm": 8.734,
+        "max_yaw_deg": 1.655,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 80,
+        "simultaneous_longest_s": 0.0
+      },
+      "sponge_pick": {
+        "mode": "MANIP",
+        "seconds": 5.28,
+        "max_xy_mm": 0.604,
+        "max_yaw_deg": 0.052,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 264,
+        "simultaneous_longest_s": 0.0
+      },
+      "carry_sponge_to_floor": {
+        "mode": "BASE",
+        "seconds": 3.32,
+        "max_xy_mm": 900.063,
+        "max_yaw_deg": 4.107,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 166,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_carry_sponge_to_floor": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 0.693,
+        "max_yaw_deg": 0.034,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "wipe_floor": {
+        "mode": "MANIP",
+        "seconds": 8.74,
+        "max_xy_mm": 0.488,
+        "max_yaw_deg": 0.114,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 437,
+        "simultaneous_longest_s": 0.0
+      },
+      "raise_sponge_for_front_dock": {
+        "mode": "MANIP",
+        "seconds": 1.9,
+        "max_xy_mm": 0.175,
+        "max_yaw_deg": 0.028,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 95,
+        "simultaneous_longest_s": 0.0
+      },
+      "advance_for_three_walls": {
+        "mode": "BASE",
+        "seconds": 1.42,
+        "max_xy_mm": 53.164,
+        "max_yaw_deg": 0.84,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 71,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_advance_for_three_walls": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 0.435,
+        "max_yaw_deg": 0.046,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "wipe_wall_x_neg": {
+        "mode": "MANIP",
+        "seconds": 18.64,
+        "max_xy_mm": 18.213,
+        "max_yaw_deg": 5.493,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 932,
+        "simultaneous_longest_s": 0.0
+      },
+      "wipe_wall_y_pos": {
+        "mode": "MANIP",
+        "seconds": 22.64,
+        "max_xy_mm": 1.623,
+        "max_yaw_deg": 0.406,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 1132,
+        "simultaneous_longest_s": 0.0
+      },
+      "raise_for_right_dock": {
+        "mode": "MANIP",
+        "seconds": 2.4,
+        "max_xy_mm": 0.007,
+        "max_yaw_deg": 0.001,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 120,
+        "simultaneous_longest_s": 0.0
+      },
+      "dock_front_for_right_wall": {
+        "mode": "BASE",
+        "seconds": 1.24,
+        "max_xy_mm": 1.845,
+        "max_yaw_deg": 3.19,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 62,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_dock_front_for_right_wall": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 0.997,
+        "max_yaw_deg": 0.073,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "wipe_wall_x_pos": {
+        "mode": "MANIP",
+        "seconds": 16.96,
+        "max_xy_mm": 0.342,
+        "max_yaw_deg": 0.017,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 848,
+        "simultaneous_longest_s": 0.0
+      },
+      "raise_sponge_for_side_dock": {
+        "mode": "MANIP",
+        "seconds": 5.14,
+        "max_xy_mm": 0.01,
+        "max_yaw_deg": 0.002,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 257,
+        "simultaneous_longest_s": 0.0
+      },
+      "left_stow_for_side_dock": {
+        "mode": "MANIP",
+        "seconds": 4.12,
+        "max_xy_mm": 0.013,
+        "max_yaw_deg": 0.002,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 206,
+        "simultaneous_longest_s": 0.0
+      },
+      "dock_left_for_front_wall": {
+        "mode": "BASE",
+        "seconds": 4.66,
+        "max_xy_mm": 749.771,
+        "max_yaw_deg": 78.236,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 233,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_dock_left_for_front_wall": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 1.605,
+        "max_yaw_deg": 0.15,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "wipe_wall_y_neg": {
+        "mode": "MANIP",
+        "seconds": 11.42,
+        "max_xy_mm": 0.206,
+        "max_yaw_deg": 0.031,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 571,
+        "simultaneous_longest_s": 0.0
+      },
+      "withdraw_sponge": {
+        "mode": "MANIP",
+        "seconds": 6.34,
+        "max_xy_mm": 0.005,
+        "max_yaw_deg": 0.001,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 317,
+        "simultaneous_longest_s": 0.0
+      },
+      "carry_sponge_to_table": {
+        "mode": "BASE",
+        "seconds": 5.44,
+        "max_xy_mm": 1392.04,
+        "max_yaw_deg": 79.9,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 272,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_carry_sponge_to_table": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 4.844,
+        "max_yaw_deg": 1.048,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "set_sponge_down": {
+        "mode": "MANIP",
+        "seconds": 12.64,
+        "max_xy_mm": 8.107,
+        "max_yaw_deg": 1.026,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 632,
+        "simultaneous_longest_s": 0.0
+      },
+      "dock_replacement": {
+        "mode": "BASE",
+        "seconds": 1.6,
+        "max_xy_mm": 206.937,
+        "max_yaw_deg": 7.123,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 80,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_dock_replacement": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 2.86,
+        "max_yaw_deg": 0.508,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "replacement_pick": {
+        "mode": "MANIP",
+        "seconds": 20.74,
+        "max_xy_mm": 53.576,
+        "max_yaw_deg": 8.297,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 1037,
+        "simultaneous_longest_s": 0.0
+      },
+      "carry_replacement_to_chamber": {
+        "mode": "BASE",
+        "seconds": 2.38,
+        "max_xy_mm": 442.389,
+        "max_yaw_deg": 3.851,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 119,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_carry_replacement_to_chamber": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 0.988,
+        "max_yaw_deg": 0.064,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "replacement_install": {
+        "mode": "MANIP",
+        "seconds": 9.02,
+        "max_xy_mm": 0.341,
+        "max_yaw_deg": 0.042,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 451,
+        "simultaneous_longest_s": 0.0
+      },
+      "clear_after_install": {
+        "mode": "MANIP",
+        "seconds": 3.06,
+        "max_xy_mm": 0.163,
+        "max_yaw_deg": 0.024,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 153,
+        "simultaneous_longest_s": 0.0
+      },
+      "leave_chamber_after_install": {
+        "mode": "BASE",
+        "seconds": 1.76,
+        "max_xy_mm": 351.514,
+        "max_yaw_deg": 3.379,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 88,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_leave_chamber_after_install": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 2.247,
+        "max_yaw_deg": 0.109,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "right_park_before_close": {
+        "mode": "MANIP",
+        "seconds": 4.6,
+        "max_xy_mm": 0.005,
+        "max_yaw_deg": 0.001,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 230,
+        "simultaneous_longest_s": 0.0
+      },
+      "dock_left_for_lid_close": {
+        "mode": "BASE",
+        "seconds": 5.8,
+        "max_xy_mm": 1382.904,
+        "max_yaw_deg": 106.38,
+        "any_base_command": true,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 290,
+        "simultaneous_longest_s": 0.0
+      },
+      "settle_dock_left_for_lid_close": {
+        "mode": "SETTLE",
+        "seconds": 1.52,
+        "max_xy_mm": 6.522,
+        "max_yaw_deg": 0.937,
+        "any_base_command": false,
+        "arms_constant_from_previous": true,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 76,
+        "simultaneous_longest_s": 0.0
+      },
+      "right_park_at_left_dock": {
+        "mode": "MANIP",
+        "seconds": 5.5,
+        "max_xy_mm": 15.444,
+        "max_yaw_deg": 2.447,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": true,
+        "angle_first_last_deg": [
+          90.0,
+          90.0
+        ],
+        "mean_lid_hand_N": [
+          0.0,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 275,
+        "simultaneous_longest_s": 0.0
+      },
+      "lid_close": {
+        "mode": "MANIP",
+        "seconds": 5.14,
+        "max_xy_mm": 10.278,
+        "max_yaw_deg": 3.751,
+        "any_base_command": false,
+        "arms_constant_from_previous": false,
+        "left_constant_from_previous": false,
+        "angle_first_last_deg": [
+          90.0,
+          -0.0
+        ],
+        "mean_lid_hand_N": [
+          44.76,
+          0.0
+        ],
+        "simultaneous_over_2N_frames": 0,
+        "frames": 257,
+        "simultaneous_longest_s": 0.0
+      }
+    }
+  },
+  "all_walls_reached_2_5s": true,
+  "all_walls_swept_20mm_while_contacting_2_5s": true,
+  "all_walls_total_at_least_2_5s": true
+}

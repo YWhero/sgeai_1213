@@ -1,0 +1,78 @@
+{
+  "episode": "seed_006",
+  "continuous": true,
+  "real_evaluation_points": {
+    "1a_lid_lifted_1cm": true,
+    "1b_lid_stable_open": true,
+    "2_part_lifted_1cm": true,
+    "3_part_in_box_stable": true,
+    "4a_sponge_picked_up": true,
+    "4b_wipe_wall_x_neg": true,
+    "4b_wipe_wall_x_pos": true,
+    "4b_wipe_wall_y_neg": true,
+    "4b_wipe_wall_y_pos": true,
+    "4b_wipe_floor": true,
+    "5a_new_part_lifted_1cm": true,
+    "5b_new_part_placed_stable": true,
+    "6_lid_closed_stable": true
+  },
+  "steps": 16214,
+  "seconds": 324.28,
+  "min_settle_seconds": 1.52,
+  "free_base_drift_max_mm": 53.576,
+  "free_base_yaw_max_deg": 8.2965,
+  "max_translation_phase": "replacement_pick",
+  "max_yaw_phase": "replacement_pick",
+  "closure": {
+    "max_chassis_xy_mm": 10.278,
+    "max_chassis_yaw_deg": 3.7507,
+    "inactive_wrist_relative_excursion_mm": 2.976
+  },
+  "wall_contact": {
+    "wall_x_neg": {
+      "total_contact_seconds": 9.94,
+      "longest_continuous_seconds": 4.16,
+      "span_in_longest_contact_mm": 0.28,
+      "max_span_with_at_least_2_5s_mm": 21.5
+    },
+    "wall_x_pos": {
+      "total_contact_seconds": 9.56,
+      "longest_continuous_seconds": 9.56,
+      "span_in_longest_contact_mm": 39.28,
+      "max_span_with_at_least_2_5s_mm": 39.28
+    },
+    "wall_y_neg": {
+      "total_contact_seconds": 4.06,
+      "longest_continuous_seconds": 4.06,
+      "span_in_longest_contact_mm": 37.41,
+      "max_span_with_at_least_2_5s_mm": 37.41
+    },
+    "wall_y_pos": {
+      "total_contact_seconds": 10.04,
+      "longest_continuous_seconds": 10.04,
+      "span_in_longest_contact_mm": 32.01,
+      "max_span_with_at_least_2_5s_mm": 32.01
+    },
+    "floor": {
+      "total_contact_seconds": 1.66,
+      "longest_continuous_seconds": 0.64,
+      "span_in_longest_contact_mm": 7.24,
+      "max_span_with_at_least_2_5s_mm": 0.0
+    }
+  },
+  "both_hands_before_base": [
+    48,
+    48
+  ],
+  "both_hands_during_base": [
+    320,
+    348
+  ],
+  "opening_angles_deg": [
+    46.074,
+    78.56
+  ],
+  "last_lid_deg": -2.1411177275609816e-09,
+  "skills": 11,
+  "training_frames": 11355
+}

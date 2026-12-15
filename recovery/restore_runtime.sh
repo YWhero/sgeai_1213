@@ -22,7 +22,7 @@ fi
  git lfs install --local
  grep -E '^[[:alnum:]_.-]+==' "$meta/venv-freeze.txt" > "$root/tmp/simulator-pins.txt"
  export PIP_CONSTRAINT="$root/tmp/simulator-pins.txt"
- bash scripts/install_env.sh
+ PIP_EXTRA_INDEX_URL=https://pypi.org/simple bash scripts/install_env.sh
  python -m pip install -r requirements/policy-grpc.txt
  python scripts/check_environment.py
 )
@@ -75,7 +75,7 @@ if [[ -f "$meta/analysis-packages.tsv" ]]; then
  done < "$meta/analysis-packages.tsv"
  inc=$(find "$visp/root/usr/include" -type d -name visp3 -print -quit)
  if [[ -n "$inc" && -f "$visp/interaction.cc" ]]; then
-  c++ -std=c++17 -shared -fPIC -O2 "$visp/interaction.cc" -I"$(dirname "$inc")" -I"$visp/root/usr/include/opencv4" -L"$visp/root/usr/lib/x86_64-linux-gnu" -lvisp_visual_features -lvisp_core -o "$visp/interaction.so"
+  c++ -std=c++17 -shared -fPIC -O2 "$visp/interaction.cc" -I"$(dirname "$inc")" -I"$visp/root/usr/include" -I"$visp/root/usr/include/opencv4" -L"$visp/root/usr/lib/x86_64-linux-gnu" -lvisp_visual_features -lvisp_core -o "$visp/interaction.so"
  fi
 fi
 (cd "$root" && tools/viewenv/bin/jupyter nbconvert --execute --to html Batch1.ipynb)

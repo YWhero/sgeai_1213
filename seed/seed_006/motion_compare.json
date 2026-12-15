@@ -1,0 +1,76 @@
+{
+  "first": {
+    "wall_x_neg": {
+      "max_in_plane_chord_mm": 29.54,
+      "contact_seconds_for_that_chord": 0.94,
+      "contact_start": 3785,
+      "contact_stop": 3832,
+      "max_right_wrist_target_step_mm": 19.89
+    },
+    "wall_x_pos": {
+      "max_in_plane_chord_mm": 23.79,
+      "contact_seconds_for_that_chord": 1.12,
+      "contact_start": 4816,
+      "contact_stop": 4872,
+      "max_right_wrist_target_step_mm": 100.52
+    },
+    "wall_y_neg": {
+      "max_in_plane_chord_mm": 23.77,
+      "contact_seconds_for_that_chord": 1.54,
+      "contact_start": 5725,
+      "contact_stop": 5802,
+      "max_right_wrist_target_step_mm": 88.81
+    },
+    "wall_y_pos": {
+      "max_in_plane_chord_mm": 8.36,
+      "contact_seconds_for_that_chord": 2.22,
+      "contact_start": 4311,
+      "contact_stop": 4422,
+      "max_right_wrist_target_step_mm": 26.82
+    },
+    "floor": {
+      "max_in_plane_chord_mm": 29.31,
+      "contact_seconds_for_that_chord": 1.14,
+      "contact_start": 3251,
+      "contact_stop": 3308,
+      "max_right_wrist_target_step_mm": 22.94
+    }
+  },
+  "current": {
+    "wall_x_neg": {
+      "max_in_plane_chord_mm": 21.5,
+      "contact_seconds_for_that_chord": 2.84,
+      "contact_start": 7430,
+      "contact_stop": 7572,
+      "max_right_wrist_target_step_mm": 45.22
+    },
+    "wall_x_pos": {
+      "max_in_plane_chord_mm": 39.28,
+      "contact_seconds_for_that_chord": 9.56,
+      "contact_start": 9741,
+      "contact_stop": 10219,
+      "max_right_wrist_target_step_mm": 19.75
+    },
+    "wall_y_neg": {
+      "max_in_plane_chord_mm": 37.41,
+      "contact_seconds_for_that_chord": 4.06,
+      "contact_start": 11365,
+      "contact_stop": 11568,
+      "max_right_wrist_target_step_mm": 10.04
+    },
+    "wall_y_pos": {
+      "max_in_plane_chord_mm": 32.01,
+      "contact_seconds_for_that_chord": 10.04,
+      "contact_start": 8610,
+      "contact_stop": 9112,
+      "max_right_wrist_target_step_mm": 20.12
+    },
+    "floor": {
+      "max_in_plane_chord_mm": 7.24,
+      "contact_seconds_for_that_chord": 0.64,
+      "contact_start": 6776,
+      "contact_stop": 6808,
+      "max_right_wrist_target_step_mm": 21.06
+    }
+  }
+}
