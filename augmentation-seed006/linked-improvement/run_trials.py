@@ -95,6 +95,8 @@ with h5py.File(SEED/'demo.h5') as h,h5py.File(SEED/'augmentation.h5') as aug:
                     for i in range(100):
                         u=(i+1)/100.;u=u*u*(3-2*u)
                         command=origin.copy();command[7]=origin[7]-float(options['stow_retract_m'])*u
+                        command[8]=origin[8]+float(options.get('stow_inward_m',0.))*u
+                        command[9]=origin[9]+float(options.get('stow_lift_m',0.))*u
                         command[16:]=0
                         state=keep(command)
                         w=api['pose'](np.r_[arr(state['eef_pos'])[0,1],arr(state['eef_quat'])[0,1]])

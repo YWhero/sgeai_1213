@@ -17,6 +17,15 @@ if experiment=='dockfeedback':
     assert layout=='train_c'
     target=[0.5736669898033142,-0.993303656578064,0.03196188807487488,-4.005059599876404e-05,3.810971975326538e-05,0.7217690348625183,0.6921343207359314]
     recipes=[dict(base,name='isolated_feedback08',slow_carry=False,dock_target_pose=target,dock_align_speed=.08)]
+if experiment=='dockslow02':
+    assert layout=='train_c'
+    target=[0.5736669898033142,-0.993303656578064,0.03196188807487488,-4.005059599876404e-05,3.810971975326538e-05,0.7217690348625183,0.6921343207359314]
+    recipes=[dict(base,name='isolated_slow02',slow_carry=False,dock_target_pose=target,dock_align_speed=.02,stow_retract_m=.08)]
+if experiment=='dockstow20':
+    assert layout=='train_c'
+    target=[0.5736669898033142,-0.993303656578064,0.03196188807487488,-4.005059599876404e-05,3.810971975326538e-05,0.7217690348625183,0.6921343207359314]
+    recipes=[dict(base,name='isolated_stow20',slow_carry=False,dock_target_pose=target,dock_align_speed=.08,
+                  stow_retract_m=.20,stow_inward_m=.08,stow_lift_m=.03)]
 if experiment=='dockstow':
     assert layout=='train_c'
     target=[0.5736669898033142,-0.993303656578064,0.03196188807487488,-4.005059599876404e-05,3.810971975326538e-05,0.7217690348625183,0.6921343207359314]
