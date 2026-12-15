@@ -7,3 +7,9 @@
 실행 서버에는 `/workspace/hero` 아래에 공식 대회 구현, seed_006, Python 환경이 있어야 한다. 코드와 장면 파일의 복원에는 이 저장소의 `recovery` 절차와 Hugging Face의 `HYHero/ecm2027-seed13` 증강 브랜치를 사용한다. 개인 인증 정보는 GPU 서버에 복사하지 않는다.
 
 GR00T N1.7 미세조정에는 공개 체크포인트 외에 gated 모델 `nvidia/Cosmos-Reason2-2B`에 대한 Hugging Face 계정 접근 승인이 필요하다. 이 저장소에는 모델 가중치와 토큰을 저장하지 않는다.
+
+## 참고 구현과 논문
+
+- [MimicGen](https://mimicgen.github.io/): 소수의 시연에서 물체 기준 궤적을 새 배치로 변환하는 기본 아이디어. 실제 궤적 생성에는 [Isaac Lab Mimic 공식 구현](https://github.com/isaac-sim/IsaacLab/tree/main/source/isaaclab_mimic)을 사용한다.
+- [SkillGen 논문](https://arxiv.org/abs/2410.18907)과 [Isaac Lab 구현 문서](https://isaac-sim.github.io/IsaacLab/v2.3.0/source/overview/imitation-learning/skillgen.html): 물체 간 자유 공간 연결 경로를 다시 계획하는 접근. 현재 스펀지 파지 수집에는 적용하지 않았으며, 팔 회수와 구간 연결에 적용 가능성을 검토 중이다.
+- [Isaac GR00T](https://github.com/NVIDIA/Isaac-GR00T): 세 카메라와 로봇 상태를 사용하는 서브태스크 정책의 미세조정 기준 구현. 현재 LeRobot v2 데이터 변환·로더 검증까지 완료했고 모델 학습은 gated 백본 승인 전에는 시작할 수 없다.
