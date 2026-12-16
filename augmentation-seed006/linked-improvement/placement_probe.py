@@ -99,7 +99,35 @@ def generate(g,name,j,dest=None,carry=None):
         row=stage[min(t,end-1)] if t<end else (stage[t] if opening else stage[end-1])
         mode=row["mode"];active=row["active_arm"]
         idx=t-begin;root=body("robot")
-        if carry is not None and t==stop_dock and globals().get('dock_target_pose') is not None:
+        if carry is not None and t==stop_dock and globals().get('settled_endpoint',False):
+            hold=last.copy();hold[16:]=0
+            initial=body('robot').copy();history=[initial.copy()];telemetry=[]
+            reached=False;max_coast=0.;stable_span=1e9;stable_yaw=1e9
+            for wait_step in range(250):
+                obs=step(hold);current=body('robot').copy();history.append(current)
+                max_coast=max(max_coast,float(np.linalg.norm(current[:2]-initial[:2])*1000))
+                try:
+                    term=raw.action_manager.get_term('base_velocity_action')
+                    processed=array(term._processed_actions)[0].tolist()
+                except Exception:processed=[]
+                telemetry.append(dict(t=(wait_step+1)*.02,pose=current.tolist(),processed_base=processed))
+                wrist=pose(np.r_[array(obs['eef_pos'])[0,1],array(obs['eef_quat'])[0,1]])
+                error_grip=np.linalg.solve(carry['grip'],np.linalg.solve(wrist,pose(body(asset))))
+                carry_slip=max(carry_slip,1000*float(np.linalg.norm(error_grip[:3,3])))
+                carry_angle=max(carry_angle,float(np.rad2deg(R.from_matrix(error_grip[:3,:3]).magnitude())))
+                extra_drive_steps+=1
+                if len(history)>=76:
+                    tail=np.asarray(history[-76:])
+                    stable_span=float(np.linalg.norm(tail[:,:2]-tail[-1,:2],axis=1).max()*1000)
+                    ang=R.from_quat(tail[:,3:]).as_euler('xyz')[:,2]
+                    stable_yaw=float(np.rad2deg(np.abs((ang-ang[-1]+np.pi)%(2*np.pi)-np.pi)).max())
+                    if max_coast<=10 and stable_span<1 and stable_yaw<.2:
+                        reached=True;break
+            root=body('robot')
+            alignment_report=dict(policy='settled_endpoint_v1',reached=reached,steps=wait_step+1,
+                settle_seconds=(wait_step+1)*.02,max_coast_mm=max_coast,stable_window_mm=stable_span,
+                stable_window_deg=stable_yaw,final_pose=root.tolist(),telemetry=telemetry)
+        if carry is not None and t==stop_dock and globals().get('dock_target_pose') is not None and not globals().get('settled_endpoint',False):
             target=np.asarray(dock_target_pose,dtype=float)
             target_yaw=R.from_quat(target[3:]).as_euler('xyz')[2]
             reached=False;rounds=[];total_steps=0
@@ -140,6 +168,10 @@ def generate(g,name,j,dest=None,carry=None):
                     reached=True;break
             alignment_report=dict(reached=reached,steps=total_steps,target=target.tolist(),rounds=rounds,
                                   position_error_mm=position_mm,angle_error_deg=angle_deg)
+        if t==first and alignment_report is not None and alignment_report.get('policy')=='settled_endpoint_v1':
+            shift=float(np.linalg.norm(body('robot')[:2]-np.asarray(alignment_report['final_pose'])[:2])*1000)
+            alignment_report['post_wait_shift_mm']=shift
+            alignment_report['reached']=bool(alignment_report['reached'] and shift<1)
         if t==first:
             obj0=body(asset);start_obj_z=float(obj0[2]);baseline_lid=abs(float(np.rad2deg(array(raw.scene["Chamber001_01"].data.joint_pos)[0,0])))
             hand=pose(np.r_[array(obs["eef_pos"])[0,1],array(obs["eef_quat"])[0,1]])
@@ -228,9 +260,21 @@ def generate(g,name,j,dest=None,carry=None):
                     buffers[k,key][i]=value
             saved+=1
         if t==first:command_jump_mm=float(1000*np.linalg.norm(cmd[7:10]-last[7:10]))
-        if carry is not None and globals().get('slow_carry',False) and mode=='BASE':
-            slow=cmd.copy();slow[16:]*=.5
-            for _ in range(2):
+        if carry is not None and (globals().get('slow_carry',False) or globals().get('carry_speed')) and mode=='BASE':
+            factor=float(globals().get('carry_speed') or .5)
+            assert 0.4<=factor<=1.
+            # Time-resample the successful donor's velocity trajectory. The
+            # arm/gripper command stays constant throughout base motion.
+            b0=int(row['start']);b1=int(row['stop'])
+            lo=int(np.floor((t-b0)/factor));hi=int(np.floor((t-b0+1)/factor))
+            for sample in range(lo,hi):
+                u=np.clip((sample+.5)*factor-.5,0,b1-b0-1)
+                a=int(np.floor(u));b=min(a+1,b1-b0-1);mix=u-a
+                vel=(1-mix)*g['actions'][b0+a,16:]+mix*g['actions'][b0+b,16:]
+                if b0==begin:
+                    frac=(u+.5)/(stop_dock-begin)
+                    vel=vel+pre*(1-np.cos(2*np.pi*frac))/((stop_dock-begin)*.02)
+                slow=cmd.copy();slow[16:]=factor*vel
                 obs=step(slow)
                 wrist=pose(np.r_[array(obs['eef_pos'])[0,1],array(obs['eef_quat'])[0,1]])
                 rel=np.linalg.solve(wrist,pose(body(asset)))
@@ -238,7 +282,7 @@ def generate(g,name,j,dest=None,carry=None):
                 carry_slip=max(carry_slip,1000*float(np.linalg.norm(error[:3,3])))
                 carry_angle=max(carry_angle,float(np.rad2deg(R.from_matrix(error[:3,:3]).magnitude())))
                 if slow[15]>=0:raise ValueError('Open gripper during carry')
-            extra_drive_steps+=1
+            extra_drive_steps+=hi-lo-1
         else:
             obs=step(cmd)
         last=cmd

@@ -8,6 +8,10 @@ lock=(B/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_N
 base=dict(variant='lift3',phase_scale=1,placement_clearance_m=.003,slow_carry=True,release_body_frame=True,left_m=0,forward_m=0,placement_case=2,rng_seed=17,control_frame_compensation=True)
 recipes=[dict(base,name='isolated_stationary_nominal',stationary_carry_steps=446),dict(base,name='isolated_normal_nominal',slow_carry=False)]
 experiment=os.environ.get('HERO_REPAIR_EXPERIMENT','carry')
+if experiment=='reference_speed':
+    recipes=[dict(base,name='reference_speed075',slow_carry=False,carry_speed=.75,settled_endpoint=True),
+             dict(base,name='reference_speed085',slow_carry=False,carry_speed=.85,settled_endpoint=True),
+             dict(base,name='reference_speed065',slow_carry=False,carry_speed=.65,settled_endpoint=True)]
 if experiment=='dockalign':
     assert layout=='train_c'
     target=[0.5736669898033142,-0.993303656578064,0.03196188807487488,-4.005059599876404e-05,3.810971975326538e-05,0.7217690348625183,0.6921343207359314]
@@ -17,6 +21,10 @@ if experiment=='dockfeedback':
     assert layout=='train_c'
     target=[0.5736669898033142,-0.993303656578064,0.03196188807487488,-4.005059599876404e-05,3.810971975326538e-05,0.7217690348625183,0.6921343207359314]
     recipes=[dict(base,name='isolated_feedback08',slow_carry=False,dock_target_pose=target,dock_align_speed=.08)]
+if experiment=='settled_normal':
+    recipes=[dict(base,name='settled_normal_v1',slow_carry=False,settled_endpoint=True)]
+if experiment=='settled_endpoint':
+    recipes=[dict(base,name='settled_endpoint_v1',slow_carry=True,settled_endpoint=True)]
 if experiment=='dockslow02':
     assert layout=='train_c'
     target=[0.5736669898033142,-0.993303656578064,0.03196188807487488,-4.005059599876404e-05,3.810971975326538e-05,0.7217690348625183,0.6921343207359314]

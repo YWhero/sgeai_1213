@@ -3,8 +3,8 @@ set -euo pipefail
 cd /workspace/hero/training/Isaac-GR00T
 export NO_ALBUMENTATIONS_UPDATE=1
 export WANDB_DISABLED=true
-exec .venv/bin/python gr00t/experiment/launch_finetune.py \
-  --base-model-path /workspace/hero/training/models/GR00T-N1.7-3B \
+exec .venv/bin/python /workspace/hero/training/launch_n17_local.py \
+  --base-model-path /workspace/hero/training/models/GR00T-N1.7-3B-local \
   --dataset-path /workspace/hero/training/datasets/sponge_round1/train \
   --embodiment-tag new_embodiment \
   --modality-config-path /workspace/hero/augmentation/seed006_pilot/parallel_campaign/galbot_groot_config.py \

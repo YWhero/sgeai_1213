@@ -1,0 +1,105 @@
+{
+  "time": 1797382277.8581932,
+  "skills": {
+    "place_old_part": {
+      "attempted": 8,
+      "train": 5,
+      "validation": 0,
+      "failed_checks": {
+        "base_drift": 3
+      }
+    },
+    "set_down_sponge": {
+      "attempted": 10,
+      "train": 1,
+      "validation": 0,
+      "failed_checks": {
+        "base_drift": 9
+      }
+    },
+    "pick_new_part": {
+      "attempted": 7,
+      "train": 5,
+      "validation": 0,
+      "failed_checks": {
+        "base_drift": 2
+      }
+    },
+    "install_new_part": {
+      "attempted": 3,
+      "train": 3,
+      "validation": 0,
+      "failed_checks": {}
+    },
+    "close_lid": {
+      "attempted": 3,
+      "train": 3,
+      "validation": 0,
+      "failed_checks": {}
+    },
+    "wipe_front": {
+      "attempted": 3,
+      "train": 3,
+      "validation": 0,
+      "failed_checks": {}
+    }
+  },
+  "free_GiB": 54.16,
+  "training": {
+    "phase": "finishing active rollouts before N1.7 smoke",
+    "workers": [
+      64029,
+      64764,
+      65724,
+      66683
+    ],
+    "controller": 60143
+  },
+  "queue": {
+    "active": {
+      "train_c__wipe_front": 64029,
+      "train_d__place_old_part": 64764,
+      "train_d__set_down_sponge": 65724,
+      "train_d__pick_new_part": 66683
+    },
+    "pending": [
+      [
+        "train_d",
+        "install_new_part"
+      ],
+      [
+        "train_d",
+        "close_lid"
+      ],
+      [
+        "train_d",
+        "wipe_front"
+      ],
+      [
+        "holdout_g",
+        "place_old_part"
+      ],
+      [
+        "holdout_g",
+        "set_down_sponge"
+      ],
+      [
+        "holdout_g",
+        "pick_new_part"
+      ],
+      [
+        "holdout_g",
+        "install_new_part"
+      ],
+      [
+        "holdout_g",
+        "close_lid"
+      ],
+      [
+        "holdout_g",
+        "wipe_front"
+      ]
+    ],
+    "failed": []
+  }
+}

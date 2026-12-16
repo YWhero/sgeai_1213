@@ -72,8 +72,9 @@ with h5py.File(SEED/'demo.h5') as h,h5py.File(SEED/'augmentation.h5') as aug:
         generate.__globals__.update(official_source=placer if official else None,smooth_handoff=official,
             placement_clearance_m=options.get('placement_clearance_m',.003 if method.endswith('clearance3') or method=='mimic_transport_safe' else 0.),
             slow_carry=options.get('slow_carry',method=='mimic_transport_safe'),release_body_frame=options.get('release_body_frame',method=='mimic_transport_safe'),
+            carry_speed=options.get('carry_speed'),
             control_frame_compensation=options.get('control_frame_compensation',False),
-            dock_target_pose=options.get('dock_target_pose'),dock_align_speed=options.get('dock_align_speed',.08))
+            dock_target_pose=options.get('dock_target_pose'),dock_align_speed=options.get('dock_align_speed',.08),settled_endpoint=options.get('settled_endpoint',False))
         try:
             atomic(out/'progress.json',dict(method=method,phase='extraction'))
             with h5py.File(extract_file,'w') as cap:
