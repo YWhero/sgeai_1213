@@ -49,6 +49,11 @@ with h5py.File(SEED/'demo.h5') as h:
     cap.attrs['joint_names']=json.dumps(list(raw.scene['robot'].data.joint_names))
     for key in ('skill','layout','split','generator','source'):cap.attrs[key]=row[key]
     cap.attrs['condition']=json.dumps(row['condition']);cap.attrs['validation']=json.dumps(report)
+    if name=='wipe_left_back_right':
+     export=runpy.run_path(str(B/'wall_clips.py'))['export_faces']
+     archive=B/'wall_faces'/folder.name/dest.with_suffix('.h5').name
+     row['face_clips']=export(cap,archive,row,report,api['audit_groups'])
+     row['face_archive']=str(archive.relative_to(B))
    row['report']=report
    row['accepted']=bool(report['passed'] and api['audit_file'](tmp))
    if row['accepted']:

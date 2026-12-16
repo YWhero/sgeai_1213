@@ -93,6 +93,7 @@ def generate(g,name,j,dest=None,carry=None):
     if carry is not None:
         last=carry["action"].copy()
     points=[];faces=[];lids=[];forces=[];rightgrip=[];end_rel=[];maxxy=maxyaw=0.;initial_grip=None
+    wall_trace = [] if name == "wipe_left_back_right" and dest is not None else None
     obj0=None;maxheld=0.;buffers={};zero_run=0;minsettle=None;last_mode=None
     baseline_lid=0.;saved=0;start_obj_z=None
     official_targets=None;transition_start=None;command_jump_mm=0.
@@ -308,6 +309,9 @@ def generate(g,name,j,dest=None,carry=None):
             faces.append(check_wall(obj[:3],origin))
         hand=pose(np.r_[array(obs["eef_pos"])[0,1],array(obs["eef_quat"])[0,1]])
         grip=np.linalg.solve(hand,pose(obj));end_rel.append(grip)
+        if wall_trace is not None and t < end:
+            wall_trace.append((t, faces[-1], cmd.copy(), root.copy(), base.copy(), obj.copy(),
+                               grip[:3, 3].copy(), stage[t]["name"]))
         if wiping or (placing and t<end and cmd[15]<0):
             maxheld=max(maxheld,float(1000*np.linalg.norm(grip[:3,3]-grip_start[:3,3])))
     pts=np.array(points);grips=np.asarray(rightgrip);held=np.asarray(end_rel)
@@ -378,21 +382,29 @@ def generate(g,name,j,dest=None,carry=None):
         checks['dock_alignment']=alignment_report['reached']
     report["checks"]={k:bool(v) for k,v in checks.items()}
     report["passed"]=all(report["checks"].values())
+    if wall_trace is not None:
+        trace = dest.create_group("wall_trace")
+        for key, values in zip(("frame", "face", "action", "base_before", "base_after",
+                                "sponge_after", "grasp_offset", "segment"), zip(*wall_trace)):
+            trace[key] = np.asarray(values, dtype="S" if key == "segment" else None)
     return report
 
 def audit_file(path):
     with h5py.File(path) as h:
-        for d in h["data"].values():
-            a=d["actions"][:];obs=d["obs"]
-            if not (a.shape[1]==19 and np.isfinite(a).all() and not a[:,16:].any() and len(obs)==9 and
-                    np.abs(obs["actions"][1:]-a[:-1]).max()<1e-4):
-                return False
-            for key,v in obs.items():
-                for i in range(0,len(a),16):
-                    x=v[i:i+16]
-                    if key.endswith("_rgb"):
-                        if x.dtype!=np.uint8 or not np.all(np.ptp(x,axis=(1,2,3))>0):return False
-                    elif not np.isfinite(x).all():return False
+        return audit_groups(h)
+
+def audit_groups(h):
+    for d in h["data"].values():
+        a=d["actions"][:];obs=d["obs"]
+        if not (a.shape[1]==19 and np.isfinite(a).all() and not a[:,16:].any() and len(obs)==9 and
+                np.abs(obs["actions"][1:]-a[:-1]).max()<1e-4):
+            return False
+        for key,v in obs.items():
+            for i in range(0,len(a),16):
+                x=v[i:i+16]
+                if key.endswith("_rgb"):
+                    if x.dtype!=np.uint8 or not np.all(np.ptp(x,axis=(1,2,3))>0):return False
+                elif not np.isfinite(x).all():return False
     return True
 
 def campaign(group):

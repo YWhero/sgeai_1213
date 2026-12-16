@@ -52,3 +52,6 @@ for manifest in (r/'training/datasets').glob('*/conversion_manifest.json'):
             assert (split/f'videos/chunk-000/observation.images.{camera}/episode_{ep:06d}.mp4').is_file()
 print('Restored datasets verified')
 PY
+# Apply the versioned wall collector after restoring the older server archives.
+cp "$kit/augmentation-seed006/diverse_campaign/"{collect,wall_clips}.py "$base/diverse_campaign/"
+cp "$kit/augmentation-seed006/linked-improvement/campaign_probe.py" "$base/linked-improvement/"
