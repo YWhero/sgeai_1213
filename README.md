@@ -1,5 +1,7 @@
 # ECM 2027 ACT 재현 환경
 
+[최신 두 서버의 증강 결과·GR00T 학습 모델·새 서버 복원 방법](recovery/dec16/README.ko.md)
+
 [오른팔 자세를 수정한 13/13 시연과 복원 방법](seed/seed_006/README.ko.md)
 
 ## 12월 14일 수정 시연

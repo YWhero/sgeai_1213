@@ -1,0 +1,88 @@
+{
+  "role": "B",
+  "files": [
+    {
+      "key": "workspace.tar.gz",
+      "sha256": "76ab0453b60510bd95d03b40f5816d193b7dd3e0ef6a825bdbfce654a676f69c",
+      "bytes": 222746084
+    }
+  ],
+  "results": {
+    "train_c__open_lid_handoff_r2": {
+      "attempted": 9,
+      "accepted": 6,
+      "target": 6
+    },
+    "train_d__open_lid_handoff_r2": {
+      "attempted": 8,
+      "accepted": 0,
+      "target": 6
+    },
+    "train_h__wipe_front_r2": {
+      "attempted": 10,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_h__close_lid_r2": {
+      "attempted": 10,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_i__open_lid_handoff_r2": {
+      "attempted": 10,
+      "accepted": 6,
+      "target": 6
+    },
+    "train_j__open_lid_handoff_r2": {
+      "attempted": 8,
+      "accepted": 1,
+      "target": 6
+    },
+    "train_k__wipe_front_r2": {
+      "attempted": 10,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_k__close_lid_r2": {
+      "attempted": 10,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_h__wipe_left_back_right_r2": {
+      "attempted": 8,
+      "accepted": 0,
+      "target": 3
+    },
+    "train_k__wipe_left_back_right_r2": {
+      "attempted": 8,
+      "accepted": 0,
+      "target": 3
+    },
+    "holdout_g__open_lid_handoff_r2": {
+      "attempted": 6,
+      "accepted": 2,
+      "target": 2
+    },
+    "holdout_g__wipe_front_r2": {
+      "attempted": 2,
+      "accepted": 2,
+      "target": 2
+    },
+    "holdout_g__close_lid_r2": {
+      "attempted": 2,
+      "accepted": 2,
+      "target": 2
+    }
+  },
+  "conversion": {
+    "close_lid": 0,
+    "open_lid_handoff": 0,
+    "wipe_front": 0,
+    "wipe_left_back_right": 0
+  },
+  "pins": {
+    "official": "9759226b84e46bb157df43878368c5a8b226f6b5",
+    "IsaacLab": "28a37cecdd433c22d9eabd6a5954add9f13a8951"
+  },
+  "revision": "a7a6c98fdeba4d1d4458f101efbda8286ee224a9"
+}

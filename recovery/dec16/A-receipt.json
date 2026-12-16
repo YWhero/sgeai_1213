@@ -1,0 +1,114 @@
+{
+  "role": "A",
+  "files": [
+    {
+      "key": "training/weight_updates/extract_old_part_n17_baseline500/model-00001-of-00002.safetensors",
+      "sha256": "2e6756471f28e9e4b0f3951abb850c962de8e2d5f784973c2ebcc2465d93d041",
+      "bytes": 1946642744
+    },
+    {
+      "key": "training/weight_updates/extract_old_part_n17_baseline500/model-00002-of-00002.safetensors",
+      "sha256": "8e78e7f8690fcb2dd75725d37a2a90a6d7cd8f31b4d924d6de90a3a97711a8ce",
+      "bytes": 4535491992
+    },
+    {
+      "key": "training/weight_updates/extract_old_part_n17_baseline500/recipe.json",
+      "sha256": "f156620271ab490e28a5254354b39f949fd14a72e466f50fa9daf30c81470955",
+      "bytes": 36970
+    },
+    {
+      "key": "training/weight_updates/pick_sponge_n17_baseline500/model-00001-of-00002.safetensors",
+      "sha256": "58464c976c424fbfad32e8e84eb87bc33c825b3f426b42d8df9fecb1f15459cd",
+      "bytes": 1946642744
+    },
+    {
+      "key": "training/weight_updates/pick_sponge_n17_baseline500/model-00002-of-00002.safetensors",
+      "sha256": "448175b731e66c6eeed7bf641b05d63f1b23bc5898e9c769f7a7af777283e81d",
+      "bytes": 4535491992
+    },
+    {
+      "key": "training/weight_updates/pick_sponge_n17_baseline500/recipe.json",
+      "sha256": "f156620271ab490e28a5254354b39f949fd14a72e466f50fa9daf30c81470955",
+      "bytes": 36970
+    },
+    {
+      "key": "workspace.tar.gz",
+      "sha256": "8befc61dbd8845fa39922392f24b0493a6f0f1a0b3815173813d03b477138e33",
+      "bytes": 5922870871
+    }
+  ],
+  "results": {
+    "train_d__extract_old_part_r2": {
+      "accepted": 10,
+      "attempted": 13,
+      "target": 10
+    },
+    "train_f__extract_old_part_r2": {
+      "accepted": 10,
+      "attempted": 18,
+      "target": 10
+    },
+    "train_i__place_old_part_r2": {
+      "attempted": 12,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_i__pick_new_part_r2": {
+      "attempted": 17,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_i__extract_old_part_r2": {
+      "accepted": 10,
+      "attempted": 16,
+      "target": 10
+    },
+    "train_j__extract_old_part_r2": {
+      "accepted": 10,
+      "attempted": 11,
+      "target": 10
+    },
+    "train_j__place_old_part_r2": {
+      "attempted": 11,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_i__install_new_part_r2": {
+      "attempted": 13,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_k__extract_old_part_r2": {
+      "accepted": 10,
+      "attempted": 15,
+      "target": 10
+    },
+    "train_k__place_old_part_r2": {
+      "attempted": 17,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_j__pick_new_part_r2": {
+      "attempted": 14,
+      "accepted": 10,
+      "target": 10
+    },
+    "train_j__install_new_part_r2": {
+      "attempted": 10,
+      "accepted": 10,
+      "target": 10
+    }
+  },
+  "conversion": {
+    "extract_old_part": 0,
+    "install_new_part": 0,
+    "pick_new_part": 0,
+    "place_old_part": 0
+  },
+  "pins": {
+    "official": "9759226b84e46bb157df43878368c5a8b226f6b5",
+    "IsaacLab": "28a37cecdd433c22d9eabd6a5954add9f13a8951",
+    "GR00T": "83485ee431d67abd90f3d7032e917df368bef05f"
+  },
+  "revision": "d6d6932c201a66cfdd531812a1acf4a49b4b5dc1"
+}

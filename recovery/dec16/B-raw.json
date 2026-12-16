@@ -1,0 +1,444 @@
+{
+  "verified": {
+    "augmentation/seed006_pilot/early_campaign/raw/train_h/case_001.h5": {
+      "path": "augmentation/seed006/train/early_campaign/raw/train_h/case_001.h5",
+      "revision": "6dc185bcd1e24b4c4f6db89ff426d37d11392d5a",
+      "sha256": "95965ef1552f9e2c0eb65a34a9a57ffa1f6d919089bd33889837f7de40584f7a",
+      "bytes": 864510975
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_002.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_002.h5",
+      "revision": "e644b10f2fb55a2cc85fff387022bed6a37b4807",
+      "sha256": "6c1d491ceae7e68fe954ddf90850db4d9ec89ee1c09d7d3436e3b42d1ab9697b",
+      "bytes": 854282693
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_004.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_004.h5",
+      "revision": "13af780faa0b1a518909b34b5cfcc5694cc65036",
+      "sha256": "3f31d51e6fadc766a57c9f6e4c71622c98dfb34709dac2ba8683f811bd3ec93b",
+      "bytes": 854743497
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_005.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_005.h5",
+      "revision": "80ec0141d32b7a9f80a27596fe6111a1d6b4f8f6",
+      "sha256": "8e1f0e279d9509f718dd483857e1c570658d7044698636931c9a97e2e4317c71",
+      "bytes": 854011243
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_006.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_006.h5",
+      "revision": "80ec0141d32b7a9f80a27596fe6111a1d6b4f8f6",
+      "sha256": "03816f72a7a2bb784213838436f132445e178ca81b282f97b74f89358a15ed80",
+      "bytes": 854682955
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_008.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_008.h5",
+      "revision": "dc02500759db147ea37637a1a010568620a3e5f2",
+      "sha256": "9388f2dac4b7c17299f26df6fa7a2eddda317a1a408ee82c1845163771a51294",
+      "bytes": 856143950
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_009.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_009.h5",
+      "revision": "dc02500759db147ea37637a1a010568620a3e5f2",
+      "sha256": "3013964372ebcb9e9f5d0af0430bd6c7c0d901a97e420d53210c45539fe416b5",
+      "bytes": 853932230
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_010.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_010.h5",
+      "revision": "15bc10bcfee880a1322f3df03f4816e7f177ceae",
+      "sha256": "43a860f66e7b7d36ecef29875d70ddafa9326e1d574d9cfebb92522735b6c556",
+      "bytes": 855072497
+    },
+    "augmentation/seed006_pilot/early_campaign/raw/holdout_g/case_011.h5": {
+      "path": "augmentation/seed006/validation/early_campaign/raw/holdout_g/case_011.h5",
+      "revision": "d80d4774a72c030c20d3b28d9bc90be107cf6c70",
+      "sha256": "9476c5d7cadc84372074c4a5142196e2ae3093a45249190b6109291727145d40",
+      "bytes": 854892987
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock/case_005.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock/case_005.h5",
+      "revision": "db6bfdcd3fa1019535ae8e973e738b0aba5ef30b",
+      "sha256": "2edb4f20608c8c73eaf862901a804b3f3a922064de38c8ac26223daf33349603",
+      "bytes": 1006042413
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock/case_007.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock/case_007.h5",
+      "revision": "c270e2de904221c3582bc21b10545803166f380d",
+      "sha256": "f85506f70b11754645dc533f02a9b56ef8578845438b390f68651874ca5c4d59",
+      "bytes": 1007071761
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock_fine/case_005.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock_fine/case_005.h5",
+      "revision": "79afc0b6edf4375f82a87c637ec699ff5c3c8ec7",
+      "sha256": "cb75a6b2dcd4be019510927ffc2daab4e284ebabbac21fe398c65539f13f824e",
+      "bytes": 1005413478
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock_fine/case_007.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_seed_dock_fine/case_007.h5",
+      "revision": "80ec0141d32b7a9f80a27596fe6111a1d6b4f8f6",
+      "sha256": "1a5693ebd4ea8a7ec69da876e5abe4682dcb5b1254755ec1992be3ece5d91b4f",
+      "bytes": 1007733030
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/holdout_g__open_lid_handoff_seed_dock_fine/case_009.h5": {
+      "path": "augmentation/seed006/validation/diverse_campaign/raw/holdout_g__open_lid_handoff_seed_dock_fine/case_009.h5",
+      "revision": "0d0aa804d5987f8e405221e491cabe681b57e53b",
+      "sha256": "fa1fc319e8475cb4130497e7ef83f1c91fda1b637f701977b5756b527b6c3af0",
+      "bytes": 1011561309
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_100.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_100.h5",
+      "revision": "4fc36c103b5cb96470269ae9cad87b326dda3ba2",
+      "sha256": "f757ab34f8e9adc78b92a9fb225e8851995db3ee987dc756dd2876e0e6820782",
+      "bytes": 1005720743
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_104.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_104.h5",
+      "revision": "7a898291eee70106001583ce4d6ec7e1426c8ef9",
+      "sha256": "923810e8f0500885ba0340be135ce0ab6cc57ee07120c97ce636942294c0b068",
+      "bytes": 1007407418
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_105.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_105.h5",
+      "revision": "35b7b4f3a91a1812916b921118bd1b5426bd7ae8",
+      "sha256": "0f3c4c69ba307fc7ab0ad302786373bf16acb156a54e08073c6e7cbdaf5dad8f",
+      "bytes": 1005698695
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_106.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_106.h5",
+      "revision": "2adda32a6b55446e216d78bb53595a443bf3dd15",
+      "sha256": "7c4a6aeb4a70bb1e72e4f5a9343e1b8b830c373fbad831ca4eeb3bd258d199f6",
+      "bytes": 1006790062
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_107.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_107.h5",
+      "revision": "2adda32a6b55446e216d78bb53595a443bf3dd15",
+      "sha256": "e4649046357e9f65c541893e89a983f39f359ead82bce08a1d30c64f19bd73d0",
+      "bytes": 1008775138
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_108.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_c__open_lid_handoff_r2/case_108.h5",
+      "revision": "ffd9cc2f17f92b26a98129309fcdbf6fff622dcf",
+      "sha256": "1fa71ea4585a152c6bf320aaaf8da8fe908cf98ce5f570d53db24592a0c4f327",
+      "bytes": 1004416393
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_100.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_100.h5",
+      "revision": "ffd9cc2f17f92b26a98129309fcdbf6fff622dcf",
+      "sha256": "88321b0bc2362d7e87826c1dd399e1cae5dee51b6e849c37ecac2f62b970779a",
+      "bytes": 573960715
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_101.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_101.h5",
+      "revision": "b7ec8cb5d1cd9a5677f200ef774064382a6ec1e1",
+      "sha256": "b2f1f5a9f141c455b710524818f60661db6cf93564e518c5042e495f9d5a9bd9",
+      "bytes": 590245138
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_102.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_102.h5",
+      "revision": "b7ec8cb5d1cd9a5677f200ef774064382a6ec1e1",
+      "sha256": "b4ff918c82afc7073c2115ead52cf37ceab99854020e68ce544124e0c6a5eb2e",
+      "bytes": 591293855
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_103.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_103.h5",
+      "revision": "22a4634c7cdd97b90d91b473c38b5f43931450a7",
+      "sha256": "354ff853018903a603329a0178ef9442d0d9e3a5976ead09949692d811e69f37",
+      "bytes": 590209818
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_104.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_104.h5",
+      "revision": "1580f4b1517e1213f9a63036ab0831f5c2d532e2",
+      "sha256": "e6fc6e4a32dae539193010320c78032d0b03c600322aea36d05ba1705ad245e1",
+      "bytes": 590443008
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_105.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_105.h5",
+      "revision": "d5947e35eb04f144341e3e795bcff8f7104b90c2",
+      "sha256": "22d9ec993f48bc2cdc12406bd6e9bdf1cdfbd6f184995d55f300f32d6afab88a",
+      "bytes": 590334678
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_106.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_106.h5",
+      "revision": "4b5b9b925d2035f7bbb5eb5751e552f185b1b9be",
+      "sha256": "94ebf3851ae4bbbb57c836582e18a1f0ea9b48e28c6047d4e83188bc30e03494",
+      "bytes": 590359086
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_107.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_107.h5",
+      "revision": "4b5b9b925d2035f7bbb5eb5751e552f185b1b9be",
+      "sha256": "18e5608d9a26f3463f713d85d0f7ac043826edb3e17391d23fd5c3dccb88eb2d",
+      "bytes": 591126625
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_108.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_108.h5",
+      "revision": "f11398514c197ab75781098b93b22f298a9f238a",
+      "sha256": "5928c5fe4b89dac9cf2f86a45db4f3cf76c8b3f3693cd8de1757f0f5a419da84",
+      "bytes": 591792181
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__wipe_front_r2/case_109.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__wipe_front_r2/case_109.h5",
+      "revision": "61685268f093d220e2d7e245f13c59ad10b55c3f",
+      "sha256": "e142426a008f7f7d544b06488757bea32aae9210dccfe2522ae867250a27c732",
+      "bytes": 590034495
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_100.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_100.h5",
+      "revision": "ffd9cc2f17f92b26a98129309fcdbf6fff622dcf",
+      "sha256": "3ca02be9b7023fd7b8a1d8f0417a078b703861ef59b6340a518f84884aa33b9f",
+      "bytes": 149169489
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_101.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_101.h5",
+      "revision": "ffd9cc2f17f92b26a98129309fcdbf6fff622dcf",
+      "sha256": "f3b94727934bce62811aac6be6abe9b13133667fbb6e15eda08f3eb9678dbac6",
+      "bytes": 149482877
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_102.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_102.h5",
+      "revision": "22a4634c7cdd97b90d91b473c38b5f43931450a7",
+      "sha256": "b8f78ee32e516a35b96d69526169d8f097513567ceee92c39a52e7b86e4449a3",
+      "bytes": 149621699
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_103.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_103.h5",
+      "revision": "22a4634c7cdd97b90d91b473c38b5f43931450a7",
+      "sha256": "7ef9c79a00eee5f2b5b7754a6886a56a7b01eb4bcec60af657f7f138ecdc95fe",
+      "bytes": 149484194
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_104.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_104.h5",
+      "revision": "22a4634c7cdd97b90d91b473c38b5f43931450a7",
+      "sha256": "4fd04a6aa9cfc955dbf9fb5d0523b2999d8dc5a2ec09a7a2bdd8013c0208cdd8",
+      "bytes": 149937538
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_105.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_105.h5",
+      "revision": "d5947e35eb04f144341e3e795bcff8f7104b90c2",
+      "sha256": "a5e59c1bf5bf96e9eac3ebb257e4ae4899cc31fcc5fb2f887932131956c3d793",
+      "bytes": 149934746
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_106.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_106.h5",
+      "revision": "d5947e35eb04f144341e3e795bcff8f7104b90c2",
+      "sha256": "c4b4770c2e0749c87d4a0aa088d221086098b38d2ce00a14826e42d45420f0a2",
+      "bytes": 149956778
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_107.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_107.h5",
+      "revision": "4b5b9b925d2035f7bbb5eb5751e552f185b1b9be",
+      "sha256": "e88e496232a7ba62fafed030f1b7a91d1e0f546dd70edf2a1dd4929c051039d1",
+      "bytes": 149601986
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_108.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_108.h5",
+      "revision": "4b5b9b925d2035f7bbb5eb5751e552f185b1b9be",
+      "sha256": "3a622a85844e0b64675f95792e9fdfd264bb4a04a9efd0b7b8f75f59995abb39",
+      "bytes": 149878617
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_h__close_lid_r2/case_109.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_h__close_lid_r2/case_109.h5",
+      "revision": "f11398514c197ab75781098b93b22f298a9f238a",
+      "sha256": "9f59bdc6df3794585320bbe577d2d8894d31a0de41ec406cbdfcfc3372807730",
+      "bytes": 149896084
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_100.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_100.h5",
+      "revision": "8168972bd0448e5042ed0db9f81c0f14261a727c",
+      "sha256": "362346f9c7cd1ee675ca4e3d9900f09fb11b60a37e325e205069626f76de5006",
+      "bytes": 1007242995
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_102.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_102.h5",
+      "revision": "8435b1580229658e6a63045f2f9f4f3f2edd0552",
+      "sha256": "0e4cf00072bfe420ae055f91ef9c80e62e5be545b2960f199948e84a648c358f",
+      "bytes": 1009276532
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_103.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_103.h5",
+      "revision": "7c6e02a0aa1762a7f28b7d7f719ddd5d0897c82b",
+      "sha256": "683141f4304fd53dc416b6b585c0cea420a367e209b65e4b5658dc464d99a254",
+      "bytes": 1011839820
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_104.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_104.h5",
+      "revision": "975f608705b86b2ded629fd05a332bb8225c6f8f",
+      "sha256": "96f5d1eb793e8988d14877664a19b84b469f7a5caf1b46f25df7531391488cbd",
+      "bytes": 1010692325
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_108.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_108.h5",
+      "revision": "15314529a04200c1b4ef9e34932c8d193c2ed7fc",
+      "sha256": "7d0587b29da8371aaf5ef9c8e1e5a478b859ad272b49016fdd52a630a905fabe",
+      "bytes": 1011947847
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_109.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_i__open_lid_handoff_r2/case_109.h5",
+      "revision": "15314529a04200c1b4ef9e34932c8d193c2ed7fc",
+      "sha256": "d268d3722b9dec04b5613a78c66f9a0240c29aaeb510d1730338a304a9cc11c7",
+      "bytes": 1011620237
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_j__open_lid_handoff_r2/case_105.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_j__open_lid_handoff_r2/case_105.h5",
+      "revision": "4797044fc4a59f36b3ad03e0507dca6dd3dc065c",
+      "sha256": "a9ef052e609bb0621fd6e68204405b3e64c2dd97022a97120bb43978fcb4a391",
+      "bytes": 1013734159
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_100.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_100.h5",
+      "revision": "15314529a04200c1b4ef9e34932c8d193c2ed7fc",
+      "sha256": "9fa9e9495216edd867c384d3c49599ac898cac5a2453d56b38b8d74f2f01d0c4",
+      "bytes": 573965304
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_101.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_101.h5",
+      "revision": "15314529a04200c1b4ef9e34932c8d193c2ed7fc",
+      "sha256": "61ea175bafc14c7d14024c570e101812e274d9b8c1817bfa6169602418be1135",
+      "bytes": 573576629
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_102.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_102.h5",
+      "revision": "1515f69f4af065eff859c4a5d69dc837d7105625",
+      "sha256": "b604be7c1b2ce1956b8e4125b81b1481da065a3d9425c56e5e107880786320b5",
+      "bytes": 575133004
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_103.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_103.h5",
+      "revision": "1515f69f4af065eff859c4a5d69dc837d7105625",
+      "sha256": "8195b82245bb15dad20ea3c761e86bcc25a4bf0a4a68ad53542af1645be8ff65",
+      "bytes": 575757039
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_104.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_104.h5",
+      "revision": "fa07ef374a645f950d994496fec4d5c37591bba9",
+      "sha256": "e9bf9908bffe236b08fe5acb2e505e6380c93ce0feb62d8b396f6949e00bf780",
+      "bytes": 576742061
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_105.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_105.h5",
+      "revision": "8b1038ca325cd09994e68d228391bfa256902ca9",
+      "sha256": "d0d41d01637ff7cd609920d5fa087a6ff2b73d92a61b2defd686e7917d478b9d",
+      "bytes": 572716183
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_106.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_106.h5",
+      "revision": "bd8e74840b5e371c99671fcbfb5e38bacf9cfebc",
+      "sha256": "30a645be42517f1d284f50f1f16dc2cf12b4ea1064016db1f3e6fe00d656309f",
+      "bytes": 576033897
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_107.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_107.h5",
+      "revision": "e75291cb2724f2aac0d6f548f98d523cbd523b1a",
+      "sha256": "4f08451bd114228eee1f59a6a0d6f48c7e5a533098828ad41f5e07ec5dda2c21",
+      "bytes": 578400132
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_108.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_108.h5",
+      "revision": "6d537ece0d908b664d289b56640b790d9a00a8f9",
+      "sha256": "e675e023e3a36873171e747eeed76e9fa13c3b557726cc433a0c78a023a2138c",
+      "bytes": 575992773
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__wipe_front_r2/case_109.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__wipe_front_r2/case_109.h5",
+      "revision": "0df72f24aa015b25bebdc3c66d600bfa7e7c3ed2",
+      "sha256": "b3144679a765335209b4ff840ac722e4ef764115048e9f1f1b1ca49c8507b80e",
+      "bytes": 573055631
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_100.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_100.h5",
+      "revision": "1515f69f4af065eff859c4a5d69dc837d7105625",
+      "sha256": "eb72e4e41f2d1ce59963ead8a4302068361b113101acda95896fd57f11077d0d",
+      "bytes": 156436493
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_101.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_101.h5",
+      "revision": "1515f69f4af065eff859c4a5d69dc837d7105625",
+      "sha256": "3aed2a351799254b245992b8b3aae26e9b45f18ea6c99a9384cc839447b33cce",
+      "bytes": 156452897
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_102.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_102.h5",
+      "revision": "fa07ef374a645f950d994496fec4d5c37591bba9",
+      "sha256": "2b3d2db0b56d5a904160b1ec59342b482ce3999b1e61b6495ea21587ad34c221",
+      "bytes": 156152131
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_103.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_103.h5",
+      "revision": "8b1038ca325cd09994e68d228391bfa256902ca9",
+      "sha256": "6f982a1cee552df0386796fea841b8581b45aa99ff3ff3f3ca5c84bb21e3657e",
+      "bytes": 156611059
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_104.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_104.h5",
+      "revision": "8b1038ca325cd09994e68d228391bfa256902ca9",
+      "sha256": "04033dded99afabe67a1836bc878a02b81805457790dc8a1e1d81e26239bc5ba",
+      "bytes": 156693545
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_105.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_105.h5",
+      "revision": "bd8e74840b5e371c99671fcbfb5e38bacf9cfebc",
+      "sha256": "443c3adfa4110820a69389dff67a6ab80d07643f083aad0ad5f55c8fb27563f6",
+      "bytes": 156632461
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_106.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_106.h5",
+      "revision": "e75291cb2724f2aac0d6f548f98d523cbd523b1a",
+      "sha256": "3008a7c2976bfe03eafe304e1519f4c34ba8291c7e94e398d5e68e150b55a828",
+      "bytes": 156495195
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_107.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_107.h5",
+      "revision": "e75291cb2724f2aac0d6f548f98d523cbd523b1a",
+      "sha256": "9626adc8f3cc0aca0700d5624d771478a8a7fc4a77fa92570afe3730601ab527",
+      "bytes": 156583430
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_108.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_108.h5",
+      "revision": "6d537ece0d908b664d289b56640b790d9a00a8f9",
+      "sha256": "70f5481754979a6c8a924bcd10fe2b4b73a7daa66a01cdaca8bcedba871ec830",
+      "bytes": 156377016
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/train_k__close_lid_r2/case_109.h5": {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_k__close_lid_r2/case_109.h5",
+      "revision": "0df72f24aa015b25bebdc3c66d600bfa7e7c3ed2",
+      "sha256": "2ffcace33dff7b523781423124b002d874d38b57ef99c3673714b363072aeedb",
+      "bytes": 156692825
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/holdout_g__open_lid_handoff_r2/case_100.h5": {
+      "path": "augmentation/seed006/validation/diverse_campaign/raw/holdout_g__open_lid_handoff_r2/case_100.h5",
+      "revision": "c197cc94054d2d0391df104ccf21e7451eadbb85",
+      "sha256": "63c7f57f2d672cb3668161f2a2d879e5a7710f1e4e1e5234e38b09148b54d9cc",
+      "bytes": 1009427710
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/holdout_g__open_lid_handoff_r2/case_105.h5": {
+      "path": "augmentation/seed006/validation/diverse_campaign/raw/holdout_g__open_lid_handoff_r2/case_105.h5",
+      "revision": "38b25797b383cfe2821f58ab86cfeec2949b57a0",
+      "sha256": "567b9b868d0afee1adee8cd35012ea1192567bbdc948c3e48f5d942d55cf5b12",
+      "bytes": 1010717384
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/holdout_g__wipe_front_r2/case_100.h5": {
+      "path": "augmentation/seed006/validation/diverse_campaign/raw/holdout_g__wipe_front_r2/case_100.h5",
+      "revision": "c197cc94054d2d0391df104ccf21e7451eadbb85",
+      "sha256": "3c11411522a5becb0d8a84c008df270d338906c515dcf24d601686b94579180e",
+      "bytes": 590964142
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/holdout_g__wipe_front_r2/case_101.h5": {
+      "path": "augmentation/seed006/validation/diverse_campaign/raw/holdout_g__wipe_front_r2/case_101.h5",
+      "revision": "de6b3ba610b6e1d377beee77f2a192f33aa71940",
+      "sha256": "273afd7e16db8da3a3619c58927b2de6150bbcb0525f9b10a5ae9b0595f6af14",
+      "bytes": 590091975
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/holdout_g__close_lid_r2/case_100.h5": {
+      "path": "augmentation/seed006/validation/diverse_campaign/raw/holdout_g__close_lid_r2/case_100.h5",
+      "revision": "cf0f96e58eeff349740d0cef198a71c18961d8f5",
+      "sha256": "2bfd853de5866967e4e2beae2e62847039c4c699b47ed49eecf77469eeb4994a",
+      "bytes": 149555238
+    },
+    "augmentation/seed006_pilot/diverse_campaign/raw/holdout_g__close_lid_r2/case_101.h5": {
+      "path": "augmentation/seed006/validation/diverse_campaign/raw/holdout_g__close_lid_r2/case_101.h5",
+      "revision": "cf0f96e58eeff349740d0cef198a71c18961d8f5",
+      "sha256": "280c03d812a505d631b57913879a8349883a83f2358eb3efdef2140862819ec7",
+      "bytes": 149577480
+    }
+  },
+  "check_bundle": [],
+  "repo": "HYHero/ecm2027-seed13"
+}
