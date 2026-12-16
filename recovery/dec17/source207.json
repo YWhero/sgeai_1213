@@ -1,0 +1,104 @@
+{
+  "accepted": false,
+  "skill": "wipe_left_back_right",
+  "layout": "train_d",
+  "split": "train",
+  "condition": {
+    "scene": {
+      "chamber": [
+        -0.002,
+        -0.004
+      ],
+      "empty": [
+        0.003,
+        0.001
+      ],
+      "full": [
+        -0.004,
+        0.002
+      ],
+      "sponge": [
+        -0.003,
+        0.001
+      ],
+      "yaw": 2
+    },
+    "case": 207
+  },
+  "generator": "official Isaac Lab Mimic",
+  "source": "seed_006",
+  "linked_episode": false,
+  "report": {
+    "skill": "wipe_left_back_right",
+    "case": 207,
+    "variant": [
+      -11.946045153103604,
+      -0.8791449500362427,
+      0
+    ],
+    "layout": {
+      "chamber": [
+        -0.002,
+        -0.004
+      ],
+      "empty": [
+        0.003,
+        0.001
+      ],
+      "full": [
+        -0.004,
+        0.002
+      ],
+      "sponge": [
+        -0.003,
+        0.001
+      ],
+      "yaw": 2
+    },
+    "actual_dock": [
+      -0.6196274757385254,
+      -0.8214694857597351,
+      0.03197236359119415,
+      6.3516199588775635e-06,
+      4.342198371887207e-05,
+      0.7331442832946777,
+      0.6800732016563416
+    ],
+    "inherited_grasp": "seed_006 checkpoint",
+    "frames": 3289,
+    "ranges": [
+      [
+        7120,
+        9304
+      ],
+      [
+        9442,
+        10547
+      ]
+    ],
+    "drift_mm": 17.955181121826172,
+    "drift_deg": 4.009516982927956,
+    "min_settle_steps": 76,
+    "span_mm_0": 11.890351119639757,
+    "span_mm_3": 35.01026520437839,
+    "span_mm_1": 44.99298712185426,
+    "first_command_jump_mm": 0.1179620549082756,
+    "generator": "official Isaac Lab Mimic",
+    "smooth_handoff": false,
+    "placement_clearance_m": 0.0,
+    "release_body_frame": false,
+    "extra_drive_steps": 0,
+    "control_frame_compensation": false,
+    "checks": {
+      "settle": true,
+      "frames": true,
+      "base_drift": true,
+      "grasp": true,
+      "surface_0": false,
+      "surface_3": true,
+      "surface_1": true
+    },
+    "passed": false
+  },
+  "seconds": 239.23456518817693
+}
