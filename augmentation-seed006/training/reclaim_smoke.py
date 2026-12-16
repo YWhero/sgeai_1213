@@ -19,3 +19,14 @@ if smoke.exists():
  evidence.mkdir(exist_ok=True)
  (evidence/'weights_reclaimed.json').write_text(json.dumps({'smoke_steps':20,'replacement_checkpoint':str(first),
    'freed_bytes':shutil.disk_usage(T).free-before,'reason':'Reproducible smoke weights; completed 500-step baseline retained'}))
+# The official trainer also saves the final model at the run root.
+# Keep configuration and metrics, but reclaim these smoke-only duplicate weights.
+root=T/'runs/sponge_smoke'
+assert root.resolve()==root and root.is_relative_to(T/'runs')
+assert json.loads((evidence/'trainer_state.json').read_text())['global_step']==20
+removed=[]
+for p in root.glob('*.safetensors'):
+ assert p.is_file() and not p.is_symlink()
+ removed.append({'path':str(p),'bytes':p.stat().st_size});p.unlink()
+if removed:
+ (evidence/'root_weights_reclaimed.json').write_text(json.dumps({'replacement_checkpoint':str(first),'removed':removed},indent=2))
