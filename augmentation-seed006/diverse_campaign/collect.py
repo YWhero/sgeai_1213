@@ -12,6 +12,8 @@ assert not tag or tag.replace('_','').isalnum()
 folder=B/'raw'/(layout_name+'__'+name+tag);folder.mkdir(parents=True,exist_ok=True)
 scene=json.loads((P/'wave5'/layout_name/'scene_check.json').read_text());layout=scene['layout']
 api=runpy.run_path(str(L/'campaign_probe.py'),init_globals=dict(env=env,raw=raw,task=task,layout=layout,scene_check=scene))
+if name=='open_lid_handoff' and os.environ.get('HERO_OPENING_FINE')=='1':
+ api['generate'].__globals__['CASES']={5:(-12,0,0),6:(-13,0,0),7:(-11,0,0),8:(-12,1,0),9:(-12,-1,0)}
 split='validation' if layout_name.startswith('holdout') else 'development' if layout_name=='nominal' else 'train'
 target=1 if split!='train' else 3
 with h5py.File(SEED/'demo.h5') as h:
