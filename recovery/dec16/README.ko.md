@@ -6,6 +6,8 @@ GitHub에는 서버별 장면·생성 코드·도킹 조건·시연 판정 기�
 
 ## 새 서버에서
 
+앞으로 할당되는 GPU 인스턴스는 한 번에 한 대다. 아래 B 복원으로 벽 수집을 시작하고, 같은 인스턴스에서 저수량 스킬 수집·SkillGen 비교·GR00T 학습 순으로 GPU를 배정한다. 아래 A/B는 과거 백업 역할이다. [단일 서버 운영 순서](../../augmentation-seed006/parallel_campaign/ROLE_PLAN.ko.md)
+
 기존 작업 파일이 없는 Linux x86_64 서버에서 실행한다. 원래 환경은 RTX 5090, Python 3.12, CPU PhysX를 사용했다. 호스트에 NVIDIA 드라이버·Vulkan, git-lfs, ffmpeg, uv, tmux가 필요하다. A는 가중치와 캐시까지 들어갈 디스크 공간과 Cosmos-Reason2-2B 접근 권한이 필요하다. 공개 복원 아카이브는 계정 없이 받을 수 있다. A에서 공식 Cosmos 모델을 처음 받을 때만 승인된 계정의 읽기 인증을 사용한다.
 
 ```bash
