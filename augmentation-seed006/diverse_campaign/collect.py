@@ -7,8 +7,9 @@ sys.path[:0]=[str(P/'wave4'),str(L)]
 from config4 import SEED,atomic
 from mimic_source import MimicSkillSource
 from left_mimic_source import LeftMimicSkillSource
-layout_name=os.environ['HERO_LAYOUT'];name=os.environ['HERO_SKILL']
-folder=B/'raw'/(layout_name+'__'+name);folder.mkdir(parents=True,exist_ok=True)
+layout_name=os.environ['HERO_LAYOUT'];name=os.environ['HERO_SKILL'];tag=os.environ.get('HERO_OUT_TAG','')
+assert not tag or tag.replace('_','').isalnum()
+folder=B/'raw'/(layout_name+'__'+name+tag);folder.mkdir(parents=True,exist_ok=True)
 scene=json.loads((P/'wave5'/layout_name/'scene_check.json').read_text());layout=scene['layout']
 api=runpy.run_path(str(L/'campaign_probe.py'),init_globals=dict(env=env,raw=raw,task=task,layout=layout,scene_check=scene))
 split='validation' if layout_name.startswith('holdout') else 'development' if layout_name=='nominal' else 'train'
@@ -25,7 +26,7 @@ with h5py.File(SEED/'demo.h5') as h:
   pair={side:cls(g,start,end,reference_pose=anchor) for side,cls in [('left',LeftMimicSkillSource),('right',MimicSkillSource)]}
   api['generate'].__globals__['official_pair']=pair
  else:api['generate'].__globals__['official_source']=MimicSkillSource(g,start,end,reference_pose=anchor)
- for case in range(5):
+ for case in [int(x) for x in os.environ.get('HERO_CASES','0,1,2,3,4').split(',')]:
   rows=[json.loads(p.read_text()) for p in sorted(folder.glob('case_*.json'))]
   if sum(r['accepted'] for r in rows)>=target:break
   # A failed nominal replay needs repair, not a larger failed batch.

@@ -5,9 +5,10 @@ B=Path(__file__).resolve().parent;R=Path('/workspace/hero');R6=R/'seed_full/revi
 lock=(B/'controller.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 skills=os.environ.get('HERO_SKILLS','place_old_part,set_down_sponge,pick_new_part,install_new_part,close_lid,wipe_front').split(',')
 layouts=os.environ.get('HERO_LAYOUTS','train_c,train_d,holdout_g').split(',')
-jobs=[(layout,skill) for layout in layouts for skill in skills]
+jobs=[(layout,skill) for layout in layouts for skill in skills];tag=os.environ.get('HERO_OUT_TAG','')
+assert not tag or tag.replace('_','').isalnum()
 limit=int(os.environ.get('HERO_SIM_WORKERS','4'));active={};failed=[];last=0.
-pending=[j for j in jobs if not (B/'raw'/('__'.join(j))/'done.json').exists()]
+pending=[j for j in jobs if not (B/'raw'/('__'.join(j)+tag)/'done.json').exists()]
 while pending or active:
  for n,p in list(active.items()):
   if p.poll() is not None:
@@ -17,7 +18,7 @@ while pending or active:
  free=int((cg/'memory.max').read_text())-int((cg/'memory.current').read_text())+int(st['inactive_file'])
  gpu=int(subprocess.check_output(['nvidia-smi','--query-gpu=memory.free','--format=csv,noheader,nounits'],text=True).strip())
  if pending and len(active)<limit and free>14*2**30 and gpu>7200 and shutil.disk_usage(B).free>20*2**30 and time.monotonic()-last>35:
-  layout,skill=pending.pop(0);n=layout+'__'+skill;q=R6/'jobs'/('diverse_'+n+'_'+str(time.time_ns()));q.mkdir(parents=True)
+  layout,skill=pending.pop(0);n=layout+'__'+skill+tag;q=R6/'jobs'/('diverse_'+n+'_'+str(time.time_ns()));q.mkdir(parents=True)
   (q/'10collect.py').write_text('import runpy\nrunpy.run_path('+repr(str(B/'collect.py'))+',init_globals=dict(env=env,raw=raw,task=task))\n')
   (q/'99stop.py').write_text("(queue/'stop').touch()\n")
   command=(R6/'server.sh').read_text().replace('"$HERO/chamber.json"',str(B.parent/'wave5'/layout/'chamber.json'))
