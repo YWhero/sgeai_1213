@@ -18,6 +18,8 @@ bash /workspace/hero/.restore-tools/recovery/dec16/restore.sh B
 
 ## 복원 후 작업 위치
 
+복원 후 기본 수집은 Isaac Lab Mimic으로 진행한다. 벽 사이 이동이나 뚜껑 손잡이 회수에서 충돌이 반복되면 해당 전환만 SkillGen으로 비교한다. [새 서버의 SkillGen 적용 순서와 채택 기준](../../augmentation-seed006/SkillGen-새서버-적용계획.md)
+
 새 세 벽 수집은 `diverse_campaign/collect.py`의 `wipe_left_back_right` 작업으로 실행한다. 기존 완료 폴더와 구별되는 새 출력 태그를 사용한다. 한 번 도킹 전 상태를 복원한 뒤 왼쪽에서 뒤쪽으로 바로 이어서 움직이고, 스펀지를 든 팔 올리기·베이스 재도킹·최소 75스텝 정지를 거쳐 오른쪽 벽으로 진행한다. 면 사이에 리셋하지 않는다.
 
 `diverse_campaign/wall_faces/<배치>/case_*.h5`는 한 실행의 기록이다. `wall_trace`에는 세 면 사이의 차체·스펀지 자세와 액션도 들어 있다. 합격한 조작만 `faces/{left,back,right}/data/demo_0`에 저장된다. 메타데이터의 `rollout_id`, 배치, 조건과 원본 프레임 범위로 클립의 관계를 추적한다. 학습 시에는 각 면의 그룹 안에서만 행동 청크를 만들고 세 면을 같은 분할에 둔다. 세 벽 전체 합격 수는 기존 case JSON의 `accepted`로 집계한다. 이 HDF5는 면별 학습용 원본이며 GR00T 변환기는 별도 단계다.
