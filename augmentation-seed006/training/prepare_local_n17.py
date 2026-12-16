@@ -8,12 +8,19 @@ view=models/'GR00T-N1.7-3B-local';view.mkdir(exist_ok=True)
 def replace(value):
  if isinstance(value,str):return str(alias) if value=='nvidia/Cosmos-Reason2-2B' else value
  if isinstance(value,list):return [replace(v) for v in value]
- if isinstance(value,dict):return {k:replace(v) for k,v in value.items()}
+ if isinstance(value,dict):return {k:(True if k=='letter_box_transform' else replace(v)) for k,v in value.items()}
  return value
 for p in (models/'GR00T-N1.7-3B').iterdir():
  if p.name.startswith('.'):continue
  dest=view/p.name
- if p.suffix=='.json':dest.write_text(json.dumps(replace(json.loads(p.read_text())),indent=2))
+ if p.suffix=='.json':
+  data=replace(json.loads(p.read_text()))
+  if p.name=='processor_config.json':
+   data.setdefault('processor_kwargs',{})['letter_box_transform']=True
+   data['processor_kwargs']['model_name']=str(alias)
+  if p.name=='config.json':
+   data['letter_box_transform']=True;data['model_name']=str(alias)
+  dest.write_text(json.dumps(data,indent=2))
  elif not dest.exists():dest.symlink_to(p,target_is_directory=p.is_dir())
 source=T/'Isaac-GR00T/gr00t/experiment/launch_finetune.py'
 s=source.read_text();old='config.model.model_name = "nvidia/Cosmos-Reason2-2B"'
