@@ -27,7 +27,8 @@ s=source.read_text();old='config.model.model_name = "nvidia/Cosmos-Reason2-2B"'
 assert s.count(old)==1
 s=s.replace(old,'config.model.model_name = '+repr(str(alias)))
 s=s.replace('config.model.load_bf16 = False',
-    'config.model.letter_box_transform = True\n    config.model.load_bf16 = False')
+    'config.model.letter_box_transform = True\n    config.model.load_bf16 = True')
+s=s.replace('config.training.optim = "adamw_torch"','config.training.optim = "adamw_torch_fused"')
 (T/'launch_n17_local.py').write_text(s)
 script=T/'run_sponge_smoke.sh';s=script.read_text()
 s=s.replace('gr00t/experiment/launch_finetune.py','/workspace/hero/training/launch_n17_local.py')

@@ -1,105 +1,61 @@
 {
-  "time": 1797382277.8581932,
-  "skills": {
+  "time": 1797384317.382617,
+  "accepted": {
+    "extract_old_part": {
+      "train": 28
+    },
     "place_old_part": {
-      "attempted": 8,
       "train": 5,
-      "validation": 0,
-      "failed_checks": {
-        "base_drift": 3
-      }
+      "validation": 1
     },
     "set_down_sponge": {
-      "attempted": 10,
       "train": 1,
-      "validation": 0,
-      "failed_checks": {
-        "base_drift": 9
-      }
+      "validation": 1
     },
     "pick_new_part": {
-      "attempted": 7,
       "train": 5,
-      "validation": 0,
-      "failed_checks": {
-        "base_drift": 2
-      }
+      "validation": 1
     },
     "install_new_part": {
-      "attempted": 3,
-      "train": 3,
-      "validation": 0,
-      "failed_checks": {}
+      "train": 6,
+      "validation": 1
     },
     "close_lid": {
-      "attempted": 3,
-      "train": 3,
-      "validation": 0,
-      "failed_checks": {}
+      "train": 6,
+      "validation": 1
     },
     "wipe_front": {
-      "attempted": 3,
-      "train": 3,
-      "validation": 0,
-      "failed_checks": {}
+      "train": 6,
+      "validation": 1
     }
   },
-  "free_GiB": 54.16,
-  "training": {
-    "phase": "finishing active rollouts before N1.7 smoke",
-    "workers": [
-      64029,
-      64764,
-      65724,
-      66683
-    ],
-    "controller": 60143
+  "free_GiB": 30.7,
+  "smoke": {
+    "phase": "smoke completed",
+    "returncode": 0
   },
-  "queue": {
-    "active": {
-      "train_c__wipe_front": 64029,
-      "train_d__place_old_part": 64764,
-      "train_d__set_down_sponge": 65724,
-      "train_d__pick_new_part": 66683
-    },
-    "pending": [
-      [
-        "train_d",
-        "install_new_part"
-      ],
-      [
-        "train_d",
-        "close_lid"
-      ],
-      [
-        "train_d",
-        "wipe_front"
-      ],
-      [
-        "holdout_g",
-        "place_old_part"
-      ],
-      [
-        "holdout_g",
-        "set_down_sponge"
-      ],
-      [
-        "holdout_g",
-        "pick_new_part"
-      ],
-      [
-        "holdout_g",
-        "install_new_part"
-      ],
-      [
-        "holdout_g",
-        "close_lid"
-      ],
-      [
-        "holdout_g",
-        "wipe_front"
-      ]
-    ],
-    "failed": []
+  "baseline": {
+    "phase": "training",
+    "skill": "extract_old_part",
+    "steps": 500,
+    "episodes": 28,
+    "effective_batch": 4
+  },
+  "smoke_evidence": {
+    "global_step": 20,
+    "log_history": [
+      {
+        "grad_norm": 1.2994122505187988,
+        "learning_rate": 6.227427435703997e-05,
+        "loss": 1.1992,
+        "step": 10
+      },
+      {
+        "grad_norm": 1.34910249710083,
+        "learning_rate": 6.819348298638839e-07,
+        "loss": 1.2139,
+        "step": 20
+      }
+    ]
   }
 }
