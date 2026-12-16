@@ -15,7 +15,7 @@ if src.is_file() and scene.is_file():
  with h5py.File(src,'r+') as f:
   if 'joint_names' not in f.attrs:f.attrs['joint_names']=json.dumps(json.loads(scene.read_text())['robot_joint_names'])
  items.append((src,'data/demo_0','seed_006',{'source':'seed_006','face':face,'scope':'contact stroke' if face=='left' else 'full face'}))
-for src in sorted((R/'augmentation/seed006_pilot/diverse_campaign/wall_faces').glob('*_resume17/case_*.h5')):
+for src in sorted((R/'augmentation/seed006_pilot/diverse_campaign/wall_faces').glob('*_resume17*/case_*.h5')):
  with h5py.File(src) as f:
   meta=json.loads(f.attrs['metadata']); group='faces/'+face+'/data/demo_0'
   if group in f:items.append((src,group,meta['layout'],dict(rollout_id=meta['rollout_id'],case=meta['condition']['case'],face=face,frames=meta['faces'][face]['frames'])))

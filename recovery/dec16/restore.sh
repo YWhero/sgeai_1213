@@ -7,6 +7,7 @@ kit="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$root"
 if [[ "$kit" != "$root" ]]; then cp "$kit"/{env.sh,download.py,Batch1.ipynb} "$root/"; fi
 bash "$kit/install.sh"
+"$root/repo/.venv/bin/python" -m pip install -c "$root/repo/requirements/runtime-constraints.txt" ipywidgets==8.1.9
 python3.12 "$kit/recovery/seed006.py" seed
 base="$root/augmentation/seed006_pilot"
 mkdir -p "$base" "$root/seed_full/revision06/jobs" "$root/training"
