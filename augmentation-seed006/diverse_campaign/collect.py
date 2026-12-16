@@ -14,8 +14,11 @@ scene=json.loads((P/'wave5'/layout_name/'scene_check.json').read_text());layout=
 api=runpy.run_path(str(L/'campaign_probe.py'),init_globals=dict(env=env,raw=raw,task=task,layout=layout,scene_check=scene))
 if name=='open_lid_handoff' and os.environ.get('HERO_OPENING_FINE')=='1':
  api['generate'].__globals__['CASES']={5:(-12,0,0),6:(-13,0,0),7:(-11,0,0),8:(-12,1,0),9:(-12,-1,0)}
+plan=json.loads(Path(os.environ['HERO_CASE_PLAN']).read_text()) if os.environ.get('HERO_CASE_PLAN') else None
+if plan:
+ api['generate'].__globals__['CASES']={int(r['case']):r['variant'] for r in plan}
 split='validation' if layout_name.startswith('holdout') else 'development' if layout_name=='nominal' else 'train'
-target=1 if split!='train' else 3
+target=int(os.environ.get('HERO_TARGET',1 if split!='train' else 3))
 with h5py.File(SEED/'demo.h5') as h:
  g=h['data/demo_0'];skill=api['skills'][name];start,end=skill['start'],skill['stop']
  if name in ('open_lid_handoff','close_lid','wipe_front','wipe_left_back_right','install_new_part'):
@@ -28,9 +31,10 @@ with h5py.File(SEED/'demo.h5') as h:
   pair={side:cls(g,start,end,reference_pose=anchor) for side,cls in [('left',LeftMimicSkillSource),('right',MimicSkillSource)]}
   api['generate'].__globals__['official_pair']=pair
  else:api['generate'].__globals__['official_source']=MimicSkillSource(g,start,end,reference_pose=anchor)
- for case in [int(x) for x in os.environ.get('HERO_CASES','0,1,2,3,4').split(',')]:
+ for case in ([int(r['case']) for r in plan] if plan else [int(x) for x in os.environ.get('HERO_CASES','0,1,2,3,4').split(',')]):
   rows=[json.loads(p.read_text()) for p in sorted(folder.glob('case_*.json'))]
   if sum(r['accepted'] for r in rows)>=target:break
+  if plan and len(rows)>=8 and sum(r['accepted'] for r in rows[-8:])<2:break
   # A failed nominal replay needs repair, not a larger failed batch.
   if split=='development' and rows:break
   dest=folder/f'case_{case:03d}.json'

@@ -8,7 +8,9 @@ B=Path(__file__).resolve().parent;P=B.parent;L=P/'linked-improvement'
 sys.path[:0]=[str(P/'wave4'),str(L)]
 from config4 import SEED,atomic
 from mimic_source import MimicSkillSource
-name=os.environ['HERO_LAYOUT'];folder=B/'raw'/name;folder.mkdir(parents=True,exist_ok=True)
+name=os.environ['HERO_LAYOUT'];tag=os.environ.get('HERO_OUT_TAG','')
+assert not tag or tag.replace('_','').isalnum()
+folder=B/'raw'/(name+tag);folder.mkdir(parents=True,exist_ok=True)
 scene=json.loads((P/'wave5'/name/'scene_check.json').read_text());layout=scene['layout']
 ctx=dict(env=env,raw=raw,task=task)
 api=runpy.run_path(str(L/'placement_probe.py'),init_globals={**ctx,'layout':layout,'scene_check':scene})
@@ -21,14 +23,16 @@ def reset_scene(g,_):
     reset(g,dict(dx=layout['sponge'][0],dy=layout['sponge'][1],yaw=layout['yaw'],offsets={
         'Chamber001_01':layout['chamber'],'Chamber002':layout['chamber'],'Chamber002_01':layout['full']}))
 scope.update(reset=reset_scene,step=api['step'],phase=phase,focus=focus,phase_scale=1.)
-samples=qmc.LatinHypercube(2,seed={'train_c':1201,'train_d':1202,'train_e':1203,'train_f':1204,'holdout_g':1205,'train_h':1206}[name]).random(20)*.006-.003
+plan=json.loads(Path(os.environ['HERO_CASE_PLAN']).read_text()) if os.environ.get('HERO_CASE_PLAN') else None
+samples=([r['variant'][:2] for r in plan] if plan else qmc.LatinHypercube(2,seed={'train_c':1201,'train_d':1202,'train_e':1203,'train_f':1204,'holdout_g':1205,'train_h':1206}[name]).random(20)*.006-.003)
 split='validation' if name.startswith('holdout') else 'train'
-target=8 if split=='validation' else 10
+target=int(os.environ.get('HERO_TARGET',8 if split=='validation' else 10))
 with h5py.File(SEED/'demo.h5') as h,h5py.File(SEED/'augmentation.h5') as aug:
     g=h['data/demo_0'];actions=g['actions'][lib['dock']:lib['end']]
     targets=aug['skills/extract_old_part/reference_relative_target'][:,1].astype('f8')
     scope['official_source']=MimicSkillSource(g,3680,5057,'rigid_object/Chamber002')
     for k,(forward,left) in enumerate(samples):
+        if plan:k=int(plan[k]['case'])
         rows=[json.loads(p.read_text()) for p in sorted(folder.glob('case_*.json'))]
         if sum(r['accepted'] for r in rows)>=target:break
         if len(rows)>=8 and sum(r['accepted'] for r in rows[-8:])<4:break
