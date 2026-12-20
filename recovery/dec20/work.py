@@ -83,6 +83,8 @@ else:
         source = probe.read_text()
         for before, after in [
             ('reset(g,dict(dx=pad[0],dy=pad[1],yaw=layout["yaw"] if free_sponge else 0.,offsets=offsets))', prefix),
+            ('obs=None;last=source[0].copy();base_anchor=None;prevslot=-1',
+             "obs=prefix_obs if name=='set_down_sponge' else None;last=(prefix_cmd if name=='set_down_sponge' else source[0]).copy();base_anchor=None;prevslot=-1"),
             ('if name=="install_new_part":checks["orientation"]', '''if name=='set_down_sponge':
             separation=np.linalg.norm(held[:,:3,3],axis=1)
             checks.update(previous_wipe=longest>=125,table_height=abs(pts[-1,2]-expected[2])<.01,

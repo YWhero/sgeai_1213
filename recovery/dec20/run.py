@@ -3,6 +3,7 @@ import fcntl
 import json
 import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -26,13 +27,20 @@ def save():
 while not (root/'migration/base.ready').exists():
     time.sleep(10)
 
-for phase, layout, skill, variants in [
+plan_rows = [
     ('wall_control','train_d','wipe_left_back_right',[[-11.88132,-.81226,-.00114]]*2),
     ('floor_control','nominal','wipe_floor',[]),
     ('setdown_pilot','nominal','set_down_sponge',[[.18,0,0]]),
     ('wall_pilot','train_d','wipe_left_back_right',[[x,-.81226,-.00114] for x in [-11.72,-12.04,-11.57,-12.19]]),
     ('floor_pilot','nominal','wipe_floor',[]),
-]:
+]
+if '--wall-alignment' in sys.argv:
+    baseline=list((p/'diverse_campaign/raw/train_d__wipe_left_back_right_c1220wallcontrol').glob('case_*.json'))
+    if len(baseline)<2 or any(json.loads(r.read_text())['accepted'] for r in baseline):
+        raise SystemExit('Two unsuccessful controls required for docking diagnosis')
+    plan_rows=[('wall_alignment','train_d','wipe_left_back_right',
+                [[-11.88132,y,-.00114] for y in [0.,.8,1.6]])]
+for phase, layout, skill, variants in plan_rows:
     if state.get(phase,{}).get('status')=='finished':
         continue
     if phase=='floor_pilot':
@@ -50,7 +58,7 @@ for phase, layout, skill, variants in [
     for stale in ['stop','10work.running','99stop.running','10work.failed']:
         (q/stale).unlink(missing_ok=True)
     plan=c/(phase+'.json')
-    plan.write_text(json.dumps([dict(case=1220000+100*(['wall_control','floor_control','setdown_pilot','wall_pilot','floor_pilot'].index(phase))+i,variant=v) for i,v in enumerate(variants)]))
+    plan.write_text(json.dumps([dict(case=1220000+100*(['wall_control','floor_control','setdown_pilot','wall_pilot','floor_pilot','wall_alignment'].index(phase))+i,variant=v) for i,v in enumerate(variants)]))
     (q/'10work.py').write_text(f"import runpy\nrunpy.run_path({str(code/'work.py')!r},init_globals=dict(env=env,raw=raw,task=task))")
     (q/'99stop.py').write_text("(queue/'stop').touch()")
     config=p/'wave5'/layout/'chamber.json' if layout!='nominal' else root/'chamber.json'

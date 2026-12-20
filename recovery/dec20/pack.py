@@ -29,6 +29,10 @@ def bundle(uid, skill, control, report, path, accepted):
     directory = deliver/uid
     directory.mkdir(exist_ok=True)
     files = {}
+    if report.get('face_archive'):
+        diagnostic = (raw/report['face_archive']).resolve()
+        assert diagnostic.is_relative_to(raw/'wall_faces') and diagnostic.is_file()
+        files['wall_faces_and_trace.h5'] = diagnostic
     row = dict(rollout_id=uid,skill=skill,source='seed_006',control=control,
                unique_candidate=bool(accepted and not control),instruction=tasks[skill],
                physical_and_file_pass=accepted,horizon=24,report=report)
