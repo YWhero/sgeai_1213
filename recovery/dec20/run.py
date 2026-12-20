@@ -13,7 +13,8 @@ root = Path('/workspace/hero')
 c = root / 'campaign1220'
 p = root / 'augmentation/seed006_pilot'
 code = Path(__file__).resolve().parent
-bank = '--wall-bank' in sys.argv
+feedback = '--wall-feedback' in sys.argv
+bank = '--wall-bank' in sys.argv or feedback
 yaw_pilot = '--setdown-yaw' in sys.argv
 linked = '--setdown-linked' in sys.argv or yaw_pilot
 shard = next((s for s in ('a','b') if '--floor-'+s in sys.argv),None)
@@ -21,7 +22,7 @@ alignment = '--wall-alignment' in sys.argv or bank
 lane='floor-'+shard if shard else 'setdown-yaw' if yaw_pilot else 'setdown-linked' if linked else 'alignment' if bank else 'dock-comparison' if alignment else 'queue'
 lock = (c/(lane+'.lock')).open('a')
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-record = c/(lane+'.json' if shard or linked else 'bank-jobs.json' if bank else 'alignment.json' if alignment else 'jobs.json')
+record = c/(lane+'.json' if shard or linked else 'feedback.json' if feedback else 'bank-jobs.json' if bank else 'alignment.json' if alignment else 'jobs.json')
 state = json.loads(record.read_text()) if record.exists() else {}
 
 
@@ -50,6 +51,11 @@ if alignment:
     if bank:
         plan_rows=[('wall_bank_control','train_d','wipe_left_back_right',[[-11.88132,-.81226,-.00114]]),
                    ('wall_bank_pilot','train_d','wipe_left_back_right',[[-11.88132,y,-.00114] for y in [-.68,-.94]])]
+        if feedback:
+            previous=p/'diverse_campaign/raw/train_d__wipe_left_back_right_c1220wallbankcontrol/case_1220600.json'
+            reference=json.loads(previous.read_text())
+            assert not reference['accepted'] and reference['report']['wall_bank']['donor']==31013
+            plan_rows=[('wall_bank_feedback_control','train_d','wipe_left_back_right',[[-11.88132,-.81226,-.00114]]*2)]
 if linked:
     assert (c/'reference/front_400.h5').is_file()
     plan_rows=[('setdown_linked','train_d','set_down_sponge',[[.18,0.,0.]])]
@@ -89,7 +95,7 @@ for phase, layout, skill, variants in plan_rows:
     for stale in ['stop','10work.running','99stop.running','10work.failed','10work.done']:
         (q/stale).unlink(missing_ok=True)
     plan=c/(phase+'.json')
-    plan.write_text(json.dumps([dict(case=1220000+100*(['wall_control','floor_control','setdown_pilot','wall_pilot','floor_pilot','wall_alignment','wall_bank_control','wall_bank_pilot','setdown_linked','setdown_yaw'].index(phase))+i,variant=v) for i,v in enumerate(variants)]))
+    plan.write_text(json.dumps([dict(case=1220000+100*(['wall_control','floor_control','setdown_pilot','wall_pilot','floor_pilot','wall_alignment','wall_bank_control','wall_bank_pilot','setdown_linked','setdown_yaw','wall_bank_feedback_control'].index(phase))+i,variant=v) for i,v in enumerate(variants)]))
     (q/'10work.py').write_text(f"import runpy\nrunpy.run_path({str(code/'work.py')!r},init_globals=dict(env=env,raw=raw,task=task))")
     if not (c/'smoke.json').exists():
         (q/'80smoke.py').write_text((code/'smoke.py').read_text())

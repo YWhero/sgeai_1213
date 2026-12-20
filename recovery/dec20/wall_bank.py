@@ -6,12 +6,14 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
-def choose(directory, root_pose, grip):
+def choose(directory, root_pose, grip, case=None):
     options=[]
     for row in json.loads((directory/'wall-success-bank.json').read_text()):
         # Earlier archives predate explicit link flags; require a re-audited
         # trace or the original explicit two-transition qualification.
         if not row.get('audited_donor',row['strict_record'] is True):
+            continue
+        if case is not None and row['case']!=case:
             continue
         with np.load(directory/'walls'/('case_%d.npz'%row['case']),allow_pickle=False) as trace:
             pose=trace['base_before'][0]

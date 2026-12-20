@@ -22,7 +22,7 @@ while idle<4:
     active=subprocess.run(['pgrep','-f','^[^ ]*python /workspace/hero/seed_full/revision06/server.py '],
                           stdout=subprocess.PIPE,text=True).stdout.splitlines()
     states={}
-    for name in ['jobs','bank-jobs','alignment','setdown-linked','setdown-yaw','floor-a','floor-b']:
+    for name in ['jobs','bank-jobs','feedback','alignment','setdown-linked','setdown-yaw','floor-a','floor-b']:
         f=c/(name+'.json')
         if f.exists():
             states.update({k:v['status'] for k,v in json.loads(f.read_text()).items() if v['status']=='running'})

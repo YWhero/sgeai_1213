@@ -1,0 +1,339 @@
+{
+  "utc": "2026-12-20T15:39:16.388798+00:00",
+  "campaign": "campaign1220",
+  "reference_revision": "936e9f0908d7304b2e64fd1d8951ef76183d213a",
+  "runs": [
+    {
+      "rollout": "train_d__wipe_left_back_right_c1220wallcontrol_case_1220000",
+      "skill": "wipe_left_back_right",
+      "accepted": false,
+      "control": true,
+      "failed": [
+        "base_drift",
+        "surface_1",
+        "faces_and_links"
+      ],
+      "donor": null
+    },
+    {
+      "rollout": "train_d__wipe_left_back_right_c1220wallcontrol_case_1220001",
+      "skill": "wipe_left_back_right",
+      "accepted": false,
+      "control": true,
+      "failed": [
+        "base_drift",
+        "grasp",
+        "surface_0",
+        "surface_3",
+        "surface_1",
+        "faces_and_links"
+      ],
+      "donor": null
+    },
+    {
+      "rollout": "nominal__set_down_sponge_c1220setdownpilot_case_1220200",
+      "skill": "set_down_sponge",
+      "accepted": false,
+      "control": false,
+      "failed": [
+        "base_drift",
+        "previous_wipe"
+      ],
+      "donor": null
+    },
+    {
+      "rollout": "train_d__wipe_left_back_right_c1220wallbankcontrol_case_1220600",
+      "skill": "wipe_left_back_right",
+      "accepted": false,
+      "control": true,
+      "failed": [
+        "base_drift",
+        "grasp",
+        "surface_0",
+        "surface_3",
+        "surface_1",
+        "faces_and_links"
+      ],
+      "donor": 31013
+    },
+    {
+      "rollout": "train_d__set_down_sponge_c1220setdownlinked_case_1220800",
+      "skill": "set_down_sponge",
+      "accepted": false,
+      "control": false,
+      "failed": [
+        "base_drift"
+      ],
+      "donor": null
+    },
+    {
+      "rollout": "reverse3_control",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": true,
+      "span_mm": 38.217477438479825
+    },
+    {
+      "rollout": "floor_1220_00",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 28.849741997407616
+    },
+    {
+      "rollout": "floor_1220_01",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 45.13554925703296
+    },
+    {
+      "rollout": "floor_1220_02",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 51.51067697940793
+    },
+    {
+      "rollout": "floor_1220_03",
+      "skill": "wipe_floor",
+      "accepted": false,
+      "control": false,
+      "span_mm": 78.10177316000963
+    },
+    {
+      "rollout": "floor_a0_0",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 28.74706113027729
+    },
+    {
+      "rollout": "floor_a0_1",
+      "skill": "wipe_floor",
+      "accepted": false,
+      "control": false,
+      "span_mm": 35.03941991284093
+    },
+    {
+      "rollout": "floor_a0_2",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 31.53806923317498
+    },
+    {
+      "rollout": "floor_a0_3",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 29.496918908699254
+    },
+    {
+      "rollout": "floor_b0_0",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 51.49854375037207
+    },
+    {
+      "rollout": "floor_b0_1",
+      "skill": "wipe_floor",
+      "accepted": true,
+      "control": false,
+      "span_mm": 48.51668976380719
+    },
+    {
+      "rollout": "floor_b0_2",
+      "skill": "wipe_floor",
+      "accepted": false,
+      "control": false,
+      "span_mm": 0.0
+    }
+  ],
+  "ready_archives": [
+    {
+      "rollout_id": "train_d__wipe_left_back_right_c1220wallcontrol_case_1220000",
+      "accepted": false,
+      "control": true,
+      "sha256": "45e8efa46d07d2a181cfdd2924eabbb184a0678028fa78a935ccebdbe3f60bb4",
+      "bytes": 819200
+    },
+    {
+      "rollout_id": "train_d__wipe_left_back_right_c1220wallcontrol_case_1220001",
+      "accepted": false,
+      "control": true,
+      "sha256": "2952918a9253ba2b0690c807665293f71418c7523c3cbd7dcf1151131db0a1cd",
+      "bytes": 819200
+    },
+    {
+      "rollout_id": "reverse3_control",
+      "accepted": true,
+      "control": true,
+      "sha256": "5b45253f482081fcf0b288d4321e403550e6f5301c24554d267c04671080e55e",
+      "bytes": 454215680
+    },
+    {
+      "rollout_id": "nominal__set_down_sponge_c1220setdownpilot_case_1220200",
+      "accepted": false,
+      "control": false,
+      "sha256": "d8c1bd67a4d9c9f482dab5862671e74f562d2985d0e2b08fd510d46230fe1f69",
+      "bytes": 10240
+    },
+    {
+      "rollout_id": "floor_1220_03",
+      "accepted": false,
+      "control": false,
+      "sha256": "f78ebfc181351a6c3f4f8afe5324adde6677319c4059f1027e933b89bae3f66a",
+      "bytes": 10240
+    },
+    {
+      "rollout_id": "floor_1220_00",
+      "accepted": true,
+      "control": false,
+      "sha256": "189f8218b912091d9c37edc46f36734a0ff7079d6386c44fc5993f1758433e02",
+      "bytes": 463329280
+    },
+    {
+      "rollout_id": "floor_1220_01",
+      "accepted": true,
+      "control": false,
+      "sha256": "544e421eb810ebe2de54ad334f3c71b3abefa12f35a909fa07dee5be3aa83383",
+      "bytes": 464015360
+    },
+    {
+      "rollout_id": "floor_1220_02",
+      "accepted": true,
+      "control": false,
+      "sha256": "bfb353a26fe2c742f741ea85e160578a06fab1a4bd35b074776a581605cd3cf8",
+      "bytes": 463278080
+    },
+    {
+      "rollout_id": "train_d__set_down_sponge_c1220setdownlinked_case_1220800",
+      "accepted": false,
+      "control": false,
+      "sha256": "aa505aebc6b97dafa842e7ea4fcb8d324dd4d7ed1a1989d2ff6d4c71210c1e8b",
+      "bytes": 10240
+    },
+    {
+      "rollout_id": "floor_a0_0",
+      "accepted": true,
+      "control": false,
+      "sha256": "ce97165497d098ed05c653a8c2e57039576a319627610c6f6048247d978b281d",
+      "bytes": 462540800
+    },
+    {
+      "rollout_id": "floor_a0_1",
+      "accepted": false,
+      "control": false,
+      "sha256": "0cb9c206df3320bbd3ff6af80957dfba97b315d96214ee4903cca94ca71aebf2",
+      "bytes": 10240
+    },
+    {
+      "rollout_id": "floor_a0_2",
+      "accepted": true,
+      "control": false,
+      "sha256": "5c203cfafc8c01c55ad06c4a5fd5e4ab7a3bb3d77bea4919f9fe6f6ae5e2b637",
+      "bytes": 464220160
+    },
+    {
+      "rollout_id": "floor_a0_3",
+      "accepted": true,
+      "control": false,
+      "sha256": "e0d37407aa67e6e9d597d2adeecdbd17fdd3a35417f40aff4557853278610afc",
+      "bytes": 463933440
+    }
+  ],
+  "resource_samples": [
+    {
+      "epoch": 1797781115.0230098,
+      "workers": 5,
+      "phases": [
+        "wall_bank_control",
+        "wall_alignment",
+        "setdown_yaw",
+        "floor_a0",
+        "floor_b0"
+      ],
+      "cpu_cores": 20.06,
+      "ram_gib": 76.52,
+      "gpu_pct": 29,
+      "vram_mib": 19637
+    },
+    {
+      "epoch": 1797781125.0765917,
+      "workers": 4,
+      "phases": [
+        "wall_bank_control",
+        "wall_alignment",
+        "setdown_yaw",
+        "floor_a0",
+        "floor_b0"
+      ],
+      "cpu_cores": 19.76,
+      "ram_gib": 74.1,
+      "gpu_pct": 36,
+      "vram_mib": 19421
+    },
+    {
+      "epoch": 1797781135.1290634,
+      "workers": 4,
+      "phases": [
+        "wall_alignment",
+        "setdown_yaw",
+        "floor_a1",
+        "floor_b0"
+      ],
+      "cpu_cores": 21.39,
+      "ram_gib": 70.67,
+      "gpu_pct": 20,
+      "vram_mib": 13069
+    },
+    {
+      "epoch": 1797781145.183345,
+      "workers": 4,
+      "phases": [
+        "wall_alignment",
+        "setdown_yaw",
+        "floor_a1",
+        "floor_b0"
+      ],
+      "cpu_cores": 19.78,
+      "ram_gib": 71.84,
+      "gpu_pct": 31,
+      "vram_mib": 14482
+    },
+    {
+      "epoch": 1797781155.2315946,
+      "workers": 4,
+      "phases": [
+        "wall_alignment",
+        "setdown_yaw",
+        "floor_a1",
+        "floor_b0"
+      ],
+      "cpu_cores": 19.03,
+      "ram_gib": 72.52,
+      "gpu_pct": 30,
+      "vram_mib": 15090
+    }
+  ],
+  "delivery_check": {
+    "revision": "93ac532e0cddb72bb4b2ca839c9f69ad7bb26c65",
+    "verified_archives": [
+      "train_d__wipe_left_back_right_c1220wallcontrol_case_1220000",
+      "train_d__wipe_left_back_right_c1220wallcontrol_case_1220001",
+      "reverse3_control",
+      "nominal__set_down_sponge_c1220setdownpilot_case_1220200",
+      "floor_1220_03",
+      "floor_1220_00",
+      "floor_1220_01",
+      "floor_1220_02",
+      "train_d__set_down_sponge_c1220setdownlinked_case_1220800",
+      "floor_a0_0",
+      "floor_a0_1",
+      "floor_a0_2",
+      "floor_a0_3"
+    ]
+  }
+}

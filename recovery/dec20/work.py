@@ -85,6 +85,21 @@ else:
             cmd[7:14]=recorded[7:14]
 """
             original=original.replace(marker,insert+marker)
+            if phase=='wall_bank_feedback_control':
+                # Compare bounded translational correction to the failed direct
+                # replay of donor 31013. Keep orientation, docking and grip unchanged.
+                original=original.replace('root,held_now)','root,held_now,case=31013)')
+                original=original.replace('assert bank_first==first', """assert bank_first==first
+            with np.load('/workspace/hero/campaign1220/reference/walls/case_31013.npz') as archive:
+                donor_roots=archive['base_before']
+            cap_mm=[3.,6.][j-1221000]
+            bank_info['position_correction_cap_mm']=cap_mm""")
+                original=original.replace('cmd[7:14]=recorded[7:14]',"""cmd[7:14]=recorded[7:14]
+            reference_world=(pose(donor_roots[t-bank_first])@pose(recorded[7:14]))[:3,3]
+            current=pose(root)
+            target=current[:3,:3].T@(reference_world-current[:3,3])
+            correction=target-recorded[7:10]
+            cmd[7:10]+=correction*min(1.,cap_mm*.001/max(np.linalg.norm(correction),1e-9))""")
             marker="    if wall_trace is not None:\n        trace = dest.create_group"
             assert original.count(marker)==1
             original=original.replace(marker,"    report.update(wall_bank=bank_info,generator='recorded successful right-arm actions')\n"+marker)
