@@ -1,0 +1,30 @@
+{
+  "revision": "936e9f0908d7304b2e64fd1d8951ef76183d213a",
+  "files": [
+    {
+      "path": "augmentation/seed006/metadata/diverse_campaign/raw/train_d__wipe_left_back_right_resume17priority03/case_31204.json",
+      "sha256": "0bc9eca7ba02dd3ce856e35392d33f71c8b68e1114c0c4bb3f20d22473a0acf7",
+      "size": 4164
+    },
+    {
+      "path": "augmentation/seed006/metadata/diverse_campaign/wall_connections/train_d__wipe_left_back_right_resume17priority03/case_31204.npz",
+      "sha256": "a191dd56bc87999050e5d0b1f1f91ebb28fc1471632fa30337381a84cdabecb8",
+      "size": 334946
+    },
+    {
+      "path": "augmentation/seed006/train/diverse_campaign/raw/train_d__wipe_left_back_right_resume17priority03/case_31204.h5",
+      "sha256": "dff2ea5e4f7c150754b8c9fe1845e10ef6b6835fde050db9b6f4853011cd7a41",
+      "size": 2076630973
+    },
+    {
+      "path": "augmentation/seed006/train/wave2/floor/reverse3.h5",
+      "sha256": "2a50bc4289472077f0300d2342b5b6a6bd4269dae321770fa119d3d6635071af",
+      "size": 452363072
+    },
+    {
+      "path": "augmentation/seed006/metadata/wave2/floor/reopened_clips.json",
+      "sha256": "e399e07642c540d3ada5384e083f99bb67110149ce58af3a028813681c9c9e52",
+      "size": 149
+    }
+  ]
+}
