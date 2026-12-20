@@ -42,3 +42,5 @@ HF 전송은 인증된 로컬 환경에서 `python publish.py 사용자@호스�
 내려놓기 후속 실험은 `run.py --setdown-linked`다. HF 고정판에서 `metadata/diverse_campaign/raw/train_d__wipe_front_r4/case_400.json`과 `train/diverse_campaign/raw/train_d__wipe_front_r4/case_400.h5`(공통 접두어 `augmentation/seed006/`)를 각각 `campaign1220/reference/front_400.json`, `front_400.h5`로 받아 JSON의 SHA-256과 대조한다. 이 사례의 앞벽 닦기 폭은 37.32 mm였다. 공식 물리에서 도킹부터 앞벽 닦기와 회수까지 실행한 뒤 실측 파지를 그대로 내려놓기에 전달한다.
 
 서버에서 `pack.py`를 주기적으로 실행하고 로컬에서 `watch_publish.py 사용자@호스트 포트`를 실행하면 완료된 케이스가 공개 HF 경로의 `rollouts/`(묶음), `reports/`(개별 판정·해시)로 전달된다. `smoke.json`은 8스텝 공식 관측 스트림의 독립 재개봉 기록이다.
+
+앞벽 400번을 사용한 첫 연결에서 연속 접촉 203스텝, 닦은 폭 37.32 mm, 올바른 파지·해제·손 회수를 확인했다. 내려놓기 중 차체 변위는 14.97 mm, 회전은 2.197°였다. 허용 회전 2°를 넘겨 이 케이스는 탈락이다. `run.py --setdown-yaw`는 같은 앞벽 동작을 유지하고 내려놓기 도킹 yaw만 ±0.14°, ±0.28°로 바꾼다. 5090 병렬 운영은 세 벽 대조군 1, 내려놓기 1, 바닥 A·B 2개 작업자로 시작한다. `monitor.py`는 실제 시뮬레이터 수, cgroup CPU 사용 코어 수, RAM, GPU 사용률과 VRAM을 10초마다 `logs/c1220parallel.jsonl`에 기록한다.

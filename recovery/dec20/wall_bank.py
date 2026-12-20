@@ -21,7 +21,7 @@ def choose(directory, root_pose, grip):
             # Convert angular residual to hand displacement at 0.4 m reach.
             metric=float(delta_xy+.4*turn+slip)
             options.append((metric,row['case'],trace['frame'].copy(),trace['action'].copy(),
-                            dict(dock_xy_mm=1000*delta_xy,angle_deg=np.rad2deg(turn),grip_mm=1000*slip)))
+                            dict(dock_xy_mm=float(1000*delta_xy),angle_deg=float(np.rad2deg(turn)),grip_mm=float(1000*slip))))
     score,case,frames,actions,delta=min(options,key=lambda x:x[0])
     assert np.all(np.diff(frames)==1) and actions.shape==(len(frames),19)
     return int(frames[0]),actions,dict(donor=case,selection_m=score,delta=delta)

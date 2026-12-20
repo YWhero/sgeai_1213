@@ -14,10 +14,11 @@ c = root / 'campaign1220'
 p = root / 'augmentation/seed006_pilot'
 code = Path(__file__).resolve().parent
 bank = '--wall-bank' in sys.argv
-linked = '--setdown-linked' in sys.argv
+yaw_pilot = '--setdown-yaw' in sys.argv
+linked = '--setdown-linked' in sys.argv or yaw_pilot
 shard = next((s for s in ('a','b') if '--floor-'+s in sys.argv),None)
 alignment = '--wall-alignment' in sys.argv or bank
-lane='floor-'+shard if shard else 'setdown-linked' if linked else 'alignment' if alignment else 'queue'
+lane='floor-'+shard if shard else 'setdown-yaw' if yaw_pilot else 'setdown-linked' if linked else 'alignment' if alignment else 'queue'
 lock = (c/(lane+'.lock')).open('a')
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 record = c/(lane+'.json' if shard or linked else 'bank-jobs.json' if bank else 'alignment.json' if alignment else 'jobs.json')
@@ -52,6 +53,11 @@ if alignment:
 if linked:
     assert (c/'reference/front_400.h5').is_file()
     plan_rows=[('setdown_linked','train_d','set_down_sponge',[[.18,0.,0.]])]
+    if yaw_pilot:
+        ref=p/'diverse_campaign/raw/train_d__set_down_sponge_c1220setdownlinked/case_1220800.json'
+        checks=json.loads(ref.read_text())['report']['checks']
+        assert {k for k,v in checks.items() if not v}=={'base_drift'}
+        plan_rows=[('setdown_yaw','train_d','set_down_sponge',[[.18,0,y] for y in [-.14,.14,-.28,.28]])]
 if shard:
     plan_rows=[('floor_'+shard+str(i),'nominal','wipe_floor',[]) for i in range(3)]
 for phase, layout, skill, variants in plan_rows:
@@ -83,7 +89,7 @@ for phase, layout, skill, variants in plan_rows:
     for stale in ['stop','10work.running','99stop.running','10work.failed','10work.done']:
         (q/stale).unlink(missing_ok=True)
     plan=c/(phase+'.json')
-    plan.write_text(json.dumps([dict(case=1220000+100*(['wall_control','floor_control','setdown_pilot','wall_pilot','floor_pilot','wall_alignment','wall_bank_control','wall_bank_pilot','setdown_linked'].index(phase))+i,variant=v) for i,v in enumerate(variants)]))
+    plan.write_text(json.dumps([dict(case=1220000+100*(['wall_control','floor_control','setdown_pilot','wall_pilot','floor_pilot','wall_alignment','wall_bank_control','wall_bank_pilot','setdown_linked','setdown_yaw'].index(phase))+i,variant=v) for i,v in enumerate(variants)]))
     (q/'10work.py').write_text(f"import runpy\nrunpy.run_path({str(code/'work.py')!r},init_globals=dict(env=env,raw=raw,task=task))")
     if not (c/'smoke.json').exists():
         (q/'80smoke.py').write_text((code/'smoke.py').read_text())

@@ -110,7 +110,7 @@ else:
             prefix_grip=np.linalg.solve(prefix_hand,pose(body(asset)))
         else:
             reset(g,dict(dx=pad[0],dy=pad[1],yaw=layout["yaw"] if free_sponge else 0.,offsets=offsets))"""
-        if phase=='setdown_linked':
+        if phase in ('setdown_linked','setdown_yaw'):
             prefix=prefix.replace("for prefix_cmd in g['actions'][wipe_start:begin]:",
                 """from runpy import run_path
             make_actions=run_path('/workspace/hero/campaign1220/dec20/front_prefix.py')['actions']
@@ -135,7 +135,7 @@ else:
         if name=="install_new_part":checks["orientation"]''')]:
             assert source.count(before)==1
             source=source.replace(before,after)
-        if phase=='setdown_linked':
+        if phase in ('setdown_linked','setdown_yaw'):
             source=source.replace('previous_wipe=longest>=125','previous_wipe=longest>=125 and prefix_span>=20')
             source=source.replace("report.update(inherited_grasp='continuous final wipe'","report.update(front_donor=400,front_span_mm=prefix_span,inherited_grasp='continuous final wipe'")
         # campaign_probe resolves wave5 through its parent's parent.
