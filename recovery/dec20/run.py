@@ -18,7 +18,7 @@ yaw_pilot = '--setdown-yaw' in sys.argv
 linked = '--setdown-linked' in sys.argv or yaw_pilot
 shard = next((s for s in ('a','b') if '--floor-'+s in sys.argv),None)
 alignment = '--wall-alignment' in sys.argv or bank
-lane='floor-'+shard if shard else 'setdown-yaw' if yaw_pilot else 'setdown-linked' if linked else 'alignment' if alignment else 'queue'
+lane='floor-'+shard if shard else 'setdown-yaw' if yaw_pilot else 'setdown-linked' if linked else 'alignment' if bank else 'dock-comparison' if alignment else 'queue'
 lock = (c/(lane+'.lock')).open('a')
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 record = c/(lane+'.json' if shard or linked else 'bank-jobs.json' if bank else 'alignment.json' if alignment else 'jobs.json')
