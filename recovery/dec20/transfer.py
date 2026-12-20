@@ -1,5 +1,7 @@
 """Server side. Only transfer finished campaign archives with file-scoped upload URLs."""
 import json
+import time
+from datetime import datetime
 import subprocess
 import sys
 import urllib.request
@@ -7,10 +9,21 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 folder=Path('/workspace/hero/campaign1220/delivery')
+day_root=folder.parent/'day21'
+marker=day_root/'enabled'
+status=day_root/'status.json'
+day=json.loads(status.read_text()) if status.exists() else None
+finished=day and day['complete'] and time.time()>=datetime.fromisoformat(day['min_service_until']).timestamp()
+if marker.exists() and not finished and (not day or time.time()-status.stat().st_mtime>120):
+    log=folder.parents[1]/'logs/c1220day.log'
+    with log.open('ab') as out:
+        subprocess.Popen(['bash',str(folder.parent/'dec20/service.sh')],stdin=subprocess.DEVNULL,
+                         stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
 rows={p.stem:json.loads(p.read_text()) for p in folder.glob('*.json')}
 manifests={uid:json.loads((folder/uid/'manifest.json').read_text()) for uid in rows}
-active=subprocess.run(['pgrep','-f','^(python3 -u campaign1220/dec20/run.py|bash campaign1220/(follow|pack-loop).sh)'],stdout=subprocess.DEVNULL).returncode==0
-print(json.dumps(dict(rows=rows,manifests=manifests,active=active)),flush=True)
+active=subprocess.run(['pgrep','-f','^(python3 -u campaign1220/dec20/(day_queue|run).py|bash campaign1220/(follow|pack-loop).sh)'],stdout=subprocess.DEVNULL).returncode==0
+active=bool(active or marker.exists() and not finished)
+print(json.dumps(dict(rows=rows,manifests=manifests,active=active,day=day)),flush=True)
 for line in sys.stdin:
     request=json.loads(line)
     row=rows[request['uid']]

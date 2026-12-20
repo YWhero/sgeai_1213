@@ -60,3 +60,22 @@ nohup ionice -c3 nice -n12 tools/qa/bin/python -u campaign1220/dec20/clean_verif
 정리기는 고정 HF 커밋에서 tar의 크기와 SHA-256 및 보고서 내용을 대조하고, 로컬 tar에 실제로 들어 있는 파일과 원본·변환본 해시를 확인한다. 검증된 tar, 케이스별 HDF5, 진단 HDF5, 변환 영상과 Parquet을 정리한다. 바닥 원본은 해당 배치의 재개봉 검사가 끝난 뒤 정리한다. 로컬에 남긴 작은 판정·manifest와 `campaign1220/cleanup/<rollout_id>.json`에서 복원용 HF 경로·커밋·해시를 찾을 수 있다. 노트북이 꺼져 업로드가 늦어지면 새 원본은 서버에서 전송을 기다린다.
 
 설치가 끝나 풀린 라이브러리를 확인한 deb 패키지와 이틀 이상 갱신되지 않은 프로젝트 pip HTTP 캐시를 정리 대상으로 삼는다. 이번 최초 실행에는 `--release-reference-copies`를 한 번 추가해 이미 대조가 끝난 `case_31204.h5`와 `reverse3.h5` 복사본도 정리했다. 그 두 파일을 다시 분석하려면 `campaign1220/reference/verified.json`에 기록된 원본 경로와 리비전을 사용한다. 현재 참조하는 앞벽 시연, 세 벽 동작 trace, seed_006, 시뮬레이터 자산과 렌더링 캐시는 유지한다.
+
+## 12월 21일 자율 수집 운영
+
+이 5090의 목표는 세 벽 연속 닦기, 바닥 닦기, 스펀지 내려놓기 각각 학습 100개와 신규 검증 5개다. `day21-baseline.json`은 HF 고정판 `936e9f0`에서 대조한 원본 해시다. 학습 시작 수는 각각 6·65·79개이며, 내려놓기의 기존 검증 1개는 이번 신규 검증 예산에서 제외했다. 파일럿과 이후 생산 결과는 재현 대조군을 제외하고 고유 원본과 변환 묶음이 확인된 뒤 더한다.
+
+세 벽은 31013의 손끝 위치를 최대 3 mm 보정한 대조군 1221000에서 세 면과 두 전환이 재현됐다. 이 성공 조건 근방에서 도킹과 보정량을 바꾸고, 학습·검증 배치를 구분한다. 앞벽 400의 실제 종료 상태를 이어받아 내려놓기 도킹 yaw를 +0.14° 바꾼 1220901도 통과했다. 바닥은 reverse3를 기준으로 스펀지 초기 자세를 바꾸고 새 영상과 행동을 다시 검사한다.
+
+준비된 서버의 `/workspace/hero`에서 아래처럼 시작한다. 최초 운영 이후 같은 디스크에서 재시작할 때는 기존 `campaign1220/day21`, `delivery`, `cleanup` 기록을 유지한다. 새 디스크로 옮길 경우 이전 서버의 배치 계획·실행 기록·전송 영수증을 먼저 복원하고 공개 HF 묶음과 대조해야 케이스 번호와 수량을 이어갈 수 있다.
+
+```bash
+mkdir -p campaign1220/day21
+cp -n campaign1220/dec20/day21-baseline.json campaign1220/day21/baseline.json
+touch campaign1220/day21/enabled
+nohup bash campaign1220/dec20/service.sh >>logs/c1220day.log 2>&1 </dev/null &
+```
+
+서비스는 20초마다 결손량, 진행 중인 배치, 디스크·VRAM을 확인해 최대 다섯 작업자에 배정한다. 남은 작업이 있는 스킬에 작업자를 우선 하나씩 보장한 다음 결손량이 큰 스킬에 추가 배정한다. 종료 오류가 발생한 배치는 같은 번호로 최대 두 번 재시도한다. 디스크 여유가 22 GiB 이하이거나 GPU 여유 메모리가 5,100 MiB 이하이면 다음 작업자 기동을 기다린다. 세 스킬의 목표와 공개 전달 검증이 끝나면 신규 생성을 멈추고, 한국 시각 12월 22일 0시까지 감시한다. 자정에도 미달이면 서비스를 계속한다.
+
+노트북에서 인증된 기존 `watch_publish.py`를 실행해 두고 전원과 네트워크를 유지한다. 서버에서는 위의 `clean_verified.py --apply --watch`도 함께 실행한다. 수량의 `qualified`는 기존 원본을 포함한 합격 수, `remote_checked`는 이 캠페인의 공개 업로드를 대조한 수다. 서버의 `campaign1220/day21/status.json`은 매 주기, 공개 상태판은 전송기가 실행되는 동안 약 15분 간격으로 갱신된다. [공개 상태판](https://huggingface.co/datasets/HYHero/ecm2027-seed13/blob/augmentation-seed-006/augmentation/seed006/campaign1220/day21-status.json)

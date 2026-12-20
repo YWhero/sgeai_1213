@@ -2,6 +2,7 @@
 import runpy
 from pathlib import Path
 import json
+import os
 import h5py
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -40,6 +41,11 @@ def floor_case(g, actions, key, depth, direction):
             dy=delta
             if sample>=4:
                 yaw=sign*(.15+.08*(sample//2))
+    day={}
+    if os.environ.get('HERO_DAY_PLAN'):
+        plan=json.loads(Path(os.environ['HERO_DAY_PLAN']).read_text())
+        day=next(r for r in plan['cases'] if r['name']==key)
+        dx,dy,yaw=day['sponge']
     api["reset_before_dock"](g, dict(dx=dx,dy=dy,yaw=yaw))
     anchor = g["pre_action_states/rigid_object/Chamber002/root_pose"][100,:3]
     for action in actions[5769:6441]:
@@ -92,7 +98,7 @@ def floor_case(g, actions, key, depth, direction):
     best=max([span for n,span in runs if n>=125],default=0.)
     last_error=held_error(obs)
     np.savez_compressed(folder/(key+".npz"),actions=applied,sponge_xyz=xyz,floor_contact=mask)
-    return dict(name=key,valid_start=True,inserted=inserted,source_range=[6441,6973],
+    return dict(name=key,split=day.get('split','train'),valid_start=True,inserted=inserted,source_range=[6441,6973],
                 synthetic_range=[insert_start,insert_start+210] if inserted else None,
                 sponge_dx_m=dx,sponge_dy_m=dy,sponge_yaw_deg=yaw,depth_mm=depth*1000,stroke_direction=direction,
                 max_contact_s=max([n for n,_ in runs],default=0)*.02,span_at_2_5s_mm=best,

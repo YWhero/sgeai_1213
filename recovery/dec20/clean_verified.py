@@ -82,7 +82,11 @@ def clean_case(uid, receipt, entries, revision, busy, apply):
             checks[case/name] = meta
         elif name in ('raw.h5','wall_faces_and_trace.h5'):
             if report['skill']=='wipe_floor':
-                if re.fullmatch(r'floor_[ab][0-2]_[0-3]',uid):
+                if re.fullmatch(r'floor_day\d+_\d+',uid):
+                    folder=C/uid.rsplit('_',1)[0]
+                    finished=C/'day21'/'runs'/(folder.name+'.json')
+                    phase=folder.name
+                elif re.fullmatch(r'floor_[ab][0-2]_[0-3]',uid):
                     folder=C/uid.rsplit('_',1)[0]
                     finished=(C/('floor-'+uid[6]+'.json'))
                     phase=folder.name

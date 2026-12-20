@@ -57,12 +57,19 @@ def bundle(uid, skill, control, report, path, accepted):
             scope=dict(__file__=str(src))
             exec(compile(code,str(src),'exec'),scope)
             scope.update(BASE=root,TASK=tasks[skill])
-            unit=dict(split='train',sha256=sha,layout=report.get('layout','nominal'),
+            split='validation' if report.get('split')=='validation' else 'train'
+            unit=dict(split=split,sha256=sha,layout=report.get('layout','nominal'),
                       condition=report.get('condition',{k:report.get(k,0) for k in ('sponge_dx_m','sponge_dy_m','sponge_yaw_deg')}))
             records=[]
             for g in groups:
                 records.append(scope['export'](path,unit,records,g))
-            scope['metadata'](directory/'lerobot/train',records)
+            target=directory/'lerobot'/split
+            scope['metadata'](target,records)
+            if split=='validation':
+                info=target/'meta/info.json'
+                data=json.loads(info.read_text())
+                data['splits']={split:data['splits']['train']}
+                info.write_text(json.dumps(data,indent=2))
             row['episodes']=records
             files.update({f.relative_to(directory).as_posix():f for f in (directory/'lerobot').rglob('*') if f.is_file() and f.suffix!='.lock'})
     row['files']={k:dict(bytes=v.stat().st_size,sha256=digest(v)) for k,v in files.items()}
@@ -84,7 +91,7 @@ for report in sorted((raw/'raw').glob('*_c1220*/case_*.json')):
     row=json.loads(report.read_text())
     uid=report.parent.name+'_'+report.stem
     bundle(uid,row['skill'],'control' in uid,row,report.with_suffix('.h5'),row['accepted'])
-for floor in [c/'floor',*sorted(c.glob('floor_[ab][0-2]'))]:
+for floor in [c/'floor',*sorted(c.glob('floor_[ab][0-2]')),*sorted(c.glob('floor_day[0-9]*'))]:
     if not (floor/'reopened_clips.json').exists():
         continue
     reopened={v['file'] for v in json.loads((floor/'reopened_clips.json').read_text())}

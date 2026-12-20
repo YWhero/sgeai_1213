@@ -13,6 +13,7 @@ campaign = root / "campaign1220"
 pilot = root / "augmentation/seed006_pilot"
 script = Path(__file__).resolve().parent
 phase = os.environ["HERO_PHASE"]
+day_plan = json.loads(Path(os.environ['HERO_DAY_PLAN']).read_text()) if os.environ.get('HERO_DAY_PLAN') else None
 
 
 def execute(path, replacements, bindings):
@@ -33,6 +34,9 @@ if phase.startswith("floor"):
     if phase[-2:] in [side+str(n) for side in 'ab' for n in range(3)]:
         work=campaign/phase
         cases=[(phase+'_'+str(i),.003,-1) for i in range(4)]
+    if day_plan:
+        work=campaign/day_plan['batch']
+        cases=[(r['name'],r['depth_m'],-1) for r in day_plan['cases']]
     work.mkdir(exist_ok=True)
     execute(script / 'wave_floor.py', [
         ('work=pilot/"wave2"/"floor"', 'work=Path(' + repr(str(work)) + ')'),
@@ -85,10 +89,11 @@ else:
             cmd[7:14]=recorded[7:14]
 """
             original=original.replace(marker,insert+marker)
-            if phase=='wall_bank_feedback_control':
+            if phase in ('wall_bank_feedback_control','wall_bank_day'):
                 # Compare bounded translational correction to the failed direct
                 # replay of donor 31013. Keep orientation, docking and grip unchanged.
-                original=original.replace('root,held_now)','root,held_now,case=31013)')
+                donor=day_plan['donor'] if day_plan else 31013
+                original=original.replace('root,held_now)',f'root,held_now,case={donor})')
                 original=original.replace('assert bank_first==first', """assert bank_first==first
             with np.load('/workspace/hero/campaign1220/reference/walls/case_31013.npz') as archive:
                 donor_roots=archive['base_before']
@@ -100,12 +105,17 @@ else:
             target=current[:3,:3].T@(reference_world-current[:3,3])
             correction=target-recorded[7:10]
             cmd[7:10]+=correction*min(1.,cap_mm*.001/max(np.linalg.norm(correction),1e-9))""")
+            if day_plan:
+                original=original.replace('walls/case_31013.npz',f'walls/case_{donor}.npz')
+                original=original.replace('cap_mm=[3.,6.][j-1221000]',f"cap_mm={day_plan['cap_mm']!r}")
+                original=original.replace('target=current[:3,:3].T@(reference_world-current[:3,3])',
+                    "target=current[:3,:3].T@(reference_world-current[:3,3])\n            layout_step=np.r_[np.asarray(layout['chamber'])-[-.002,-.004],0.]\n            cmd[7:10]+=min(1.,(t-first)/50.)*(current[:3,:3].T@layout_step)")
             marker="    if wall_trace is not None:\n        trace = dest.create_group"
             assert original.count(marker)==1
             original=original.replace(marker,"    report.update(wall_bank=bank_info,generator='recorded successful right-arm actions')\n"+marker)
-            variant=probe.with_name('campaign1220_bank.py')
+            variant=probe.with_name('campaign1220_bank_'+(day_plan['batch'] if day_plan else phase)+'.py')
             variant.write_text(original)
-            changes.extend([("L/'campaign_probe.py'","L/'campaign1220_bank.py'"),
+            changes.extend([("L/'campaign_probe.py'",f"L/{variant.name!r}"),
                             ("cap.attrs['joint_names']=", "row.update(generator=report['generator'],source='seed_006 / case_'+str(report['wall_bank']['donor']))\n    cap.attrs['joint_names']=")])
     else:
         # The wipe and set-down use one scene. Replay the prefix through physics
@@ -125,7 +135,7 @@ else:
             prefix_grip=np.linalg.solve(prefix_hand,pose(body(asset)))
         else:
             reset(g,dict(dx=pad[0],dy=pad[1],yaw=layout["yaw"] if free_sponge else 0.,offsets=offsets))"""
-        if phase in ('setdown_linked','setdown_yaw'):
+        if phase in ('setdown_linked','setdown_yaw','setdown_day'):
             prefix=prefix.replace("for prefix_cmd in g['actions'][wipe_start:begin]:",
                 """from runpy import run_path
             make_actions=run_path('/workspace/hero/campaign1220/dec20/front_prefix.py')['actions']
@@ -137,6 +147,12 @@ else:
                         prefix_span=max(prefix_span,float(np.linalg.norm(np.asarray(face_streak)-face_streak[-1],axis=1).max()*1000))
                 else:
                     face_streak=[]""")
+        if day_plan:
+            prefix=prefix.replace("for prefix_cmd in make_actions(g,wipe_start,begin):","""for ii,prefix_cmd in enumerate(make_actions(g,wipe_start,begin)):
+                if ii>=11062-wipe_start:
+                    delta=np.r_[np.asarray(layout['chamber'])-[-.002,-.004],0.]
+                    prefix_cmd=prefix_cmd.copy()
+                    prefix_cmd[7:10]+=min(1.,(ii-(11062-wipe_start))/50.)*R.from_quat(body('robot')[3:]).inv().apply(delta)""")
         source = probe.read_text()
         for before, after in [
             ('reset(g,dict(dx=pad[0],dy=pad[1],yaw=layout["yaw"] if free_sponge else 0.,offsets=offsets))', prefix),
@@ -150,11 +166,13 @@ else:
         if name=="install_new_part":checks["orientation"]''')]:
             assert source.count(before)==1
             source=source.replace(before,after)
-        if phase in ('setdown_linked','setdown_yaw'):
+        if phase in ('setdown_linked','setdown_yaw','setdown_day'):
             source=source.replace('previous_wipe=longest>=125','previous_wipe=longest>=125 and prefix_span>=20')
             source=source.replace("report.update(inherited_grasp='continuous final wipe'","report.update(front_donor=400,front_span_mm=prefix_span,inherited_grasp='continuous final wipe'")
         # campaign_probe resolves wave5 through its parent's parent.
-        linked = probe.with_name('campaign1220_setdown.py')
+        linked = probe.with_name('campaign1220_setdown_'+(day_plan['batch'] if day_plan else phase)+'.py')
         linked.write_text(source)
-        changes.append(("L/'campaign_probe.py'", "L/'campaign1220_setdown.py'"))
+        changes.append(("L/'campaign_probe.py'", f"L/{linked.name!r}"))
+    if day_plan:
+        changes.append(("with h5py.File(tmp,'w') as cap:", "row['split']="+repr(day_plan['split'])+"\n   row['condition']['dock_variant']=api['generate'].__globals__['CASES'][case]\n   with h5py.File(tmp,'w') as cap:"))
     execute(collector, changes, bindings)
