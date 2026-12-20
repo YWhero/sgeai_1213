@@ -30,6 +30,9 @@ if phase.startswith("floor"):
         ('floor_1220_%02d' % i, d / 1000, -1)
         for i, d in enumerate([3., 3., 3., 3.])]
     work = campaign / "floor"
+    if phase[-2:] in [side+str(n) for side in 'ab' for n in range(3)]:
+        work=campaign/phase
+        cases=[(phase+'_'+str(i),.003,-1) for i in range(4)]
     work.mkdir(exist_ok=True)
     execute(script / 'wave_floor.py', [
         ('work=pilot/"wave2"/"floor"', 'work=Path(' + repr(str(work)) + ')'),
@@ -62,6 +65,33 @@ else:
             return all(x['accepted'] for x in info['faces'].values()) and all(x['passed'] for x in links.values())
         bindings['verify_links'] = verify_links
         changes.append(("row['face_archive']=str", "report['checks']['faces_and_links']=verify_links(cap,row['face_clips'])\n     report['passed']=all(report['checks'].values())\n     row['face_archive']=str"))
+        if phase.startswith('wall_bank'):
+            original = probe.read_text()
+            marker = '        if mode=="MANIP" and np.any(cmd[16:])'
+            assert original.count(marker)==1
+            # Switch only the active right-hand target in MANIP. All base and
+            # settle commands and the live physical state are carried by the official worker.
+            insert = """        if t==first:
+            from runpy import run_path
+            choose=run_path('/workspace/hero/campaign1220/dec20/wall_bank.py')['choose']
+            held_now=np.linalg.solve(hand,pose(body(asset)))[:3,3]
+            bank_first,bank_actions,bank_info=choose(Path('/workspace/hero/campaign1220/reference'),root,held_now)
+            assert bank_first==first
+        if first<=t<end and mode=='MANIP' and active in ('right','both'):
+            recorded=bank_actions[t-bank_first]
+            assert recorded[15]<0 and not recorded[16:].any()
+            # Body-frame commands reproduce the donor's response to contact;
+            # a second world-to-body compensation would undo that response.
+            cmd[7:14]=recorded[7:14]
+"""
+            original=original.replace(marker,insert+marker)
+            marker="    if wall_trace is not None:\n        trace = dest.create_group"
+            assert original.count(marker)==1
+            original=original.replace(marker,"    report.update(wall_bank=bank_info,generator='recorded successful right-arm actions')\n"+marker)
+            variant=probe.with_name('campaign1220_bank.py')
+            variant.write_text(original)
+            changes.extend([("L/'campaign_probe.py'","L/'campaign1220_bank.py'"),
+                            ("cap.attrs['joint_names']=", "row.update(generator=report['generator'],source='seed_006 / case_'+str(report['wall_bank']['donor']))\n    cap.attrs['joint_names']=")])
     else:
         # The wipe and set-down use one scene. Replay the prefix through physics
         # before the first docking action, without restoring the hand or sponge at the boundary.
@@ -80,6 +110,18 @@ else:
             prefix_grip=np.linalg.solve(prefix_hand,pose(body(asset)))
         else:
             reset(g,dict(dx=pad[0],dy=pad[1],yaw=layout["yaw"] if free_sponge else 0.,offsets=offsets))"""
+        if phase=='setdown_linked':
+            prefix=prefix.replace("for prefix_cmd in g['actions'][wipe_start:begin]:",
+                """from runpy import run_path
+            make_actions=run_path('/workspace/hero/campaign1220/dec20/front_prefix.py')['actions']
+            face_streak=[];prefix_span=0.
+            for prefix_cmd in make_actions(g,wipe_start,begin):""").replace('longest=max(longest,streak)',"""longest=max(longest,streak)
+                if observed==2:
+                    face_streak.append(body(asset)[[0,2]].copy())
+                    if len(face_streak)>=125:
+                        prefix_span=max(prefix_span,float(np.linalg.norm(np.asarray(face_streak)-face_streak[-1],axis=1).max()*1000))
+                else:
+                    face_streak=[]""")
         source = probe.read_text()
         for before, after in [
             ('reset(g,dict(dx=pad[0],dy=pad[1],yaw=layout["yaw"] if free_sponge else 0.,offsets=offsets))', prefix),
@@ -89,10 +131,13 @@ else:
             separation=np.linalg.norm(held[:,:3,3],axis=1)
             checks.update(previous_wipe=longest>=125,table_height=abs(pts[-1,2]-expected[2])<.01,
                           hand_retracted=bool(len(opened) and separation[-1]>separation[opened[0]]+.02))
-            report.update(prefix_contact_steps=longest,actual_prefix_grip=prefix_grip.tolist(),prefix_start=wipe_start)
+            report.update(inherited_grasp='continuous final wipe',prefix_contact_steps=longest,actual_prefix_grip=prefix_grip.tolist(),prefix_start=wipe_start)
         if name=="install_new_part":checks["orientation"]''')]:
             assert source.count(before)==1
             source=source.replace(before,after)
+        if phase=='setdown_linked':
+            source=source.replace('previous_wipe=longest>=125','previous_wipe=longest>=125 and prefix_span>=20')
+            source=source.replace("report.update(inherited_grasp='continuous final wipe'","report.update(front_donor=400,front_span_mm=prefix_span,inherited_grasp='continuous final wipe'")
         # campaign_probe resolves wave5 through its parent's parent.
         linked = probe.with_name('campaign1220_setdown.py')
         linked.write_text(source)

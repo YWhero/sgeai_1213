@@ -23,7 +23,8 @@ api=HfApi(token=token)
 with subprocess.Popen(['ssh','-T','-a','-o','ClearAllForwardings=yes','-o','BatchMode=yes','-p',str(opt.port),opt.host,
                        'python3 -u /workspace/hero/campaign1220/dec20/transfer.py'],text=True,stdin=subprocess.PIPE,stdout=subprocess.PIPE) as ssh:
     try:
-        for uid,row in json.loads(ssh.stdout.readline()).items():
+        snapshot=json.loads(ssh.stdout.readline())
+        for uid,row in snapshot['rows'].items():
             assert re.fullmatch('[A-Za-z0-9_]+',uid)
             sha=row['sha256']
             size=row['bytes']
@@ -31,6 +32,12 @@ with subprocess.Popen(['ssh','-T','-a','-o','ClearAllForwardings=yes','-o','Batc
             old=api.get_paths_info(repo,[path],repo_type='dataset',revision=branch)
             if old:
                 assert old[0].lfs.sha256==sha
+            manifest_path=f'{prefix}/reports/{uid}.json'
+            manifest=snapshot['manifests'][uid]
+            encoded=json.dumps(dict(archive=row,manifest=manifest),indent=2).encode()
+            if old:
+                if not api.get_paths_info(repo,[manifest_path],repo_type='dataset',revision=branch):
+                    api.upload_file(path_or_fileobj=encoded,path_in_repo=manifest_path,repo_id=repo,repo_type='dataset',revision=branch)
                 continue
             acts,errors,_=post_lfs_batch_info([UploadInfo(size=size,sha256=bytes.fromhex(sha),sample=b'')],token,'dataset',repo,revision=branch,transfers=['multipart','basic'])
             assert not errors and acts[0]['oid']==sha
@@ -53,6 +60,8 @@ with subprocess.Popen(['ssh','-T','-a','-o','ClearAllForwardings=yes','-o','Batc
             rev=response.json()['commitOid']
             uploaded=api.get_paths_info(repo,[path],repo_type='dataset',revision=rev,token=False)[0]
             assert uploaded.size==size and uploaded.lfs.sha256==sha
+            api.upload_file(path_or_fileobj=encoded,path_in_repo=manifest_path,repo_id=repo,repo_type='dataset',revision=branch)
             print(uid,rev,flush=True)
     finally:
         ssh.stdin.close()
+print('CAMPAIGN_ACTIVE' if snapshot['active'] else 'CAMPAIGN_IDLE',flush=True)

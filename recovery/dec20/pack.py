@@ -1,4 +1,5 @@
 """Create immutable, per-rollout handoffs after the originating QA journal closes."""
+import fcntl
 import hashlib
 import json
 import os
@@ -12,6 +13,8 @@ c = root/'campaign1220'
 raw = root/'augmentation/seed006_pilot/diverse_campaign'
 deliver = c/'delivery'
 deliver.mkdir(exist_ok=True)
+pack_lock=(deliver/'pack.lock').open('a')
+fcntl.flock(pack_lock,fcntl.LOCK_EX)
 tasks = {'wipe_left_back_right':'Wipe the left, back, and right walls with the sponge.',
          'wipe_floor':'Wipe the bottom of the chamber with the sponge.',
          'set_down_sponge':'Place the sponge on the table.'}
@@ -33,7 +36,7 @@ def bundle(uid, skill, control, report, path, accepted):
         diagnostic = (raw/report['face_archive']).resolve()
         assert diagnostic.is_relative_to(raw/'wall_faces') and diagnostic.is_file()
         files['wall_faces_and_trace.h5'] = diagnostic
-    row = dict(rollout_id=uid,skill=skill,source='seed_006',control=control,
+    row = dict(rollout_id=uid,skill=skill,source=report.get('source','seed_006'),control=control,
                unique_candidate=bool(accepted and not control),instruction=tasks[skill],
                physical_and_file_pass=accepted,horizon=24,report=report)
     if accepted:
@@ -55,7 +58,7 @@ def bundle(uid, skill, control, report, path, accepted):
             exec(compile(code,str(src),'exec'),scope)
             scope.update(BASE=root,TASK=tasks[skill])
             unit=dict(split='train',sha256=sha,layout=report.get('layout','nominal'),
-                      condition=report.get('condition',{'sponge_dx_m':report.get('sponge_dx_m')}))
+                      condition=report.get('condition',{k:report.get(k,0) for k in ('sponge_dx_m','sponge_dy_m','sponge_yaw_deg')}))
             records=[]
             for g in groups:
                 records.append(scope['export'](path,unit,records,g))
@@ -81,8 +84,9 @@ for report in sorted((raw/'raw').glob('*_c1220*/case_*.json')):
     row=json.loads(report.read_text())
     uid=report.parent.name+'_'+report.stem
     bundle(uid,row['skill'],'control' in uid,row,report.with_suffix('.h5'),row['accepted'])
-floor=c/'floor'
-if (floor/'reopened_clips.json').exists():
+for floor in [c/'floor',*sorted(c.glob('floor_[ab][0-2]'))]:
+    if not (floor/'reopened_clips.json').exists():
+        continue
     reopened={v['file'] for v in json.loads((floor/'reopened_clips.json').read_text())}
     for line in (floor/'results.jsonl').read_text().splitlines():
         row=json.loads(line)

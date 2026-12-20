@@ -1,0 +1,23 @@
+{
+  "steps": 8,
+  "dt": 0.02,
+  "fields": [
+    "actions",
+    "eef_pos",
+    "eef_quat",
+    "first_person_camera_rgb",
+    "gripper_pos",
+    "joint_pos",
+    "joint_vel",
+    "left_hand_camera_rgb",
+    "right_hand_camera_rgb"
+  ],
+  "actions": 19,
+  "rgb_std": {
+    "first_person_camera_rgb": 33.45581013386235,
+    "left_hand_camera_rgb": 76.28379355148815,
+    "right_hand_camera_rgb": 77.50698580864821
+  },
+  "alignment_max": 0.0,
+  "reopened": true
+}

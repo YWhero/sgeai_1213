@@ -1,5 +1,6 @@
 """Server side. Only transfer finished campaign archives with file-scoped upload URLs."""
 import json
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -7,7 +8,9 @@ from urllib.parse import urlsplit
 
 folder=Path('/workspace/hero/campaign1220/delivery')
 rows={p.stem:json.loads(p.read_text()) for p in folder.glob('*.json')}
-print(json.dumps(rows),flush=True)
+manifests={uid:json.loads((folder/uid/'manifest.json').read_text()) for uid in rows}
+active=subprocess.run(['pgrep','-f','^(python3 -u campaign1220/dec20/run.py|bash campaign1220/(follow|pack-loop).sh)'],stdout=subprocess.DEVNULL).returncode==0
+print(json.dumps(dict(rows=rows,manifests=manifests,active=active)),flush=True)
 for line in sys.stdin:
     request=json.loads(line)
     row=rows[request['uid']]

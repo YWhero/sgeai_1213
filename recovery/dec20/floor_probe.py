@@ -28,7 +28,19 @@ def floor_case(g, actions, key, depth, direction):
     offsets = {"floor_1220_00": .00025, "floor_1220_01": -.00025,
                "floor_1220_02": .00050, "floor_1220_03": -.00050}
     dx = offsets.get(key, 0.)
-    api["reset_before_dock"](g, dict(dx=dx,dy=0.,yaw=0.))
+    dy=yaw=0.
+    if key.startswith(('floor_a','floor_b')):
+        lane, k = key.split('_')[1:]
+        sample=int(lane[1])*4+int(k)
+        sign=1 if sample%2==0 else -1
+        delta=sign*(.00075+.00035*(sample//2))
+        if lane[0]=='a':
+            dx=delta
+        else:
+            dy=delta
+            if sample>=4:
+                yaw=sign*(.15+.08*(sample//2))
+    api["reset_before_dock"](g, dict(dx=dx,dy=dy,yaw=yaw))
     anchor = g["pre_action_states/rigid_object/Chamber002/root_pose"][100,:3]
     for action in actions[5769:6441]:
         obs = advance_floor(action)
@@ -37,7 +49,7 @@ def floor_case(g, actions, key, depth, direction):
         off = Rotation.from_quat(as_numpy(observation["eef_quat"])[0,1]).inv().apply(part-as_numpy(observation["eef_pos"])[0,1])
         return float(np.linalg.norm(off-original_offset))
     if held_error(obs)>.04:
-        return dict(name=key, valid_start=False, sponge_dx_m=dx, reason="grasp lost or different on arrival")
+        return dict(name=key, valid_start=False, sponge_dx_m=dx,sponge_dy_m=dy,sponge_yaw_deg=yaw, reason="grasp lost or different on arrival")
     data, flags, applied = [], [], []
     start = get_pose("robot")
     worst_drift = 0.
@@ -49,10 +61,12 @@ def floor_case(g, actions, key, depth, direction):
         data.append(xyz);flags.append(floor_contact(xyz,anchor));applied.append(cmd.copy())
         worst_drift=max(worst_drift,float(np.linalg.norm(get_pose("robot")[:2]-start[:2])))
     inserted = False
+    insert_start = None
     for action in actions[6441:6973]:
         step_floor(action)
         if direction and flags[-1] and not inserted:
             inserted=True
+            insert_start=len(applied)
             seed_base=get_pose("robot")
             orientation=Rotation.from_quat(seed_base[3:])
             initial_target=seed_base[:3]+orientation.apply(action[7:10])
@@ -78,7 +92,9 @@ def floor_case(g, actions, key, depth, direction):
     best=max([span for n,span in runs if n>=125],default=0.)
     last_error=held_error(obs)
     np.savez_compressed(folder/(key+".npz"),actions=applied,sponge_xyz=xyz,floor_contact=mask)
-    return dict(name=key,valid_start=True,inserted=inserted,sponge_dx_m=dx,depth_mm=depth*1000,stroke_direction=direction,
+    return dict(name=key,valid_start=True,inserted=inserted,source_range=[6441,6973],
+                synthetic_range=[insert_start,insert_start+210] if inserted else None,
+                sponge_dx_m=dx,sponge_dy_m=dy,sponge_yaw_deg=yaw,depth_mm=depth*1000,stroke_direction=direction,
                 max_contact_s=max([n for n,_ in runs],default=0)*.02,span_at_2_5s_mm=best,
                 final_grasp_error_mm=last_error*1000,drift_mm=worst_drift*1000,
                 qualifies_for_camera_collection=bool(best>=20. and last_error<.025 and worst_drift<.025))
