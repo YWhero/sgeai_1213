@@ -144,6 +144,14 @@ def train(self,*args,**kwargs):
     self.add_callback(Validate(self,processor))
     return original_train(self,*args,**kwargs)
 Gr00tTrainer.train=train
+original_save=Gr00tTrainer.save_model
+def save_numbered(self,output_dir=None,*args,**kwargs):
+    # The run loop saves an additional root copy on every 4k group switch.
+    # The final numbered checkpoint already includes model and optimizer state.
+    if output_dir is None and (OUT/f"checkpoint-{self.state.global_step}"/"optimizer.pt").exists():
+        return
+    return original_save(self,output_dir,*args,**kwargs)
+Gr00tTrainer.save_model=save_numbered
 if __name__=="__main__":
     sys.argv=[str(ROOT/"launch24.py"),"--base-model-path",str(ORIGIN),"--dataset-path",
               os.pathsep.join(str(ROOT/"snapshots"/s/"train") for s in SKILLS),"--embodiment-tag","new_embodiment",

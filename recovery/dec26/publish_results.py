@@ -25,6 +25,10 @@ else:
             out[name]={'steps':json.loads((run/'done.json').read_text())['steps']}
             if (run/'heldout.json').is_file():
                 out[name]['heldout']=json.loads((run/'heldout.json').read_text())
+        history=root/'training/long'/name/'retained.json'
+        if history.is_file():
+            h=json.loads(history.read_text())
+            out.setdefault(name,{})['validation']=h
 print(json.dumps(out,allow_nan=False))
 """
 api = HfApi()
@@ -43,9 +47,9 @@ while True:
                            else "GR00T N1.7 grouped training and held-out action errors",results=data)
             raw = json.dumps(payload,indent=2,sort_keys=True,allow_nan=False).encode()
             path = f"augmentation/seed006/dec26/{role}-results.json"
-            import requests
+            import httpx
             url = f"https://huggingface.co/datasets/{repo}/resolve/{branch}/{path}"
-            prior = requests.get(url,timeout=30)
+            prior = httpx.get(url,timeout=30,follow_redirects=True)
             if prior.status_code==200 and prior.content==raw:
                 continue
             if prior.status_code!=404:
@@ -53,7 +57,7 @@ while True:
             op = CommitOperationAdd(path_in_repo=path,path_or_fileobj=io.BytesIO(raw))
             commit = api.create_commit(repo_id=repo,repo_type="dataset",revision=branch,
                 operations=[op],commit_message="Update December 26 "+role+" results")
-            check = requests.get(url.replace("/"+branch+"/","/"+commit.oid+"/"),timeout=30)
+            check = httpx.get(url.replace("/"+branch+"/","/"+commit.oid+"/"),timeout=30,follow_redirects=True)
             check.raise_for_status()
             if check.content!=raw:
                 raise ValueError("public readback mismatch")
