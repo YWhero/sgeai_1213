@@ -15,6 +15,9 @@ def dock(cli, pb, transition, target, yaw, hold, label):
     trace = deque(maxlen=25)
     dwell = 0
     braking = False
+    yaw_integral = 0.
+    # The first approach is a staging waypoint. A separate precise handle dock follows it.
+    coarse = label == 'settle_approach_front_handle'
     for n in range(500):
         if any(transition.terminated) or any(transition.truncated):
             raise RuntimeError("episode ended during dock "+label)
@@ -30,15 +33,17 @@ def dock(cli, pb, transition, target, yaw, hold, label):
         cmd = np.array(hold,copy=True)
         cmd[16:]=0
         if braking:
-            braking = distance<=.010 and abs(angle)<=np.deg2rad(2)
+            braking = distance<=.010 and abs(angle)<=np.deg2rad(3 if coarse else 2)
         else:
-            braking = distance<=.007 and abs(angle)<=np.deg2rad(1.25)
+            braking = distance<=.007 and abs(angle)<=np.deg2rad(2 if coarse else 1.25)
         if not braking:
             dwell=0
             body = Rotation.from_euler("z", -(yaw-angle)).apply([*diff,0])[:2]
             cmd[16:18] = body * min(1.15,.10/max(distance,1e-6))
-            cmd[18]=np.clip(1.2*angle,-.18,.18)
+            yaw_integral=float(np.clip(yaw_integral+.02*angle,-.12,.12))
+            cmd[18]=np.clip(2.8*angle+.7*yaw_integral,-.18,.18)
         else:
+            yaw_integral=0.
             dwell = 0 if moving else dwell+1
         if dwell>=75:
             print(json.dumps(dict(dock=label,steps=n,settled=True,wrist_center_error_mm=1000*distance,yaw_error_deg=np.rad2deg(angle))),flush=True)
