@@ -48,7 +48,7 @@ def pred(obs,skill):
         state[k]=np.asarray(obs['gripper_pos'],np.float32).reshape(-1)[i:i+1][None,None]
     with torch.inference_mode():
         a,_=model.get_action({'video':{k:np.ascontiguousarray(obs[v]).reshape((1,1)+np.asarray(obs[v]).shape[-3:]) for k,v in cam.items()},
-          'state':state,'language':{'annotation.human.task_description':[[inputs[skill]['task']]]}})
+          'state':state,'language':{'annotation.human.task_description':[[inputs[skill].get('task') or inputs[skill]['instruction']]]}})
     arms=[]
     for side in ('left','right'):
         x=a[side+'_arm'][0];arms.extend((x[:,:3],Rotation.from_rotvec(x[:,3:]).as_quat()))

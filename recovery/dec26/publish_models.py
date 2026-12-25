@@ -18,6 +18,11 @@ def publish(tag):
             if not line:raise RuntimeError('no SSH response')
             packet=json.loads(line)
             if not packet:return False
+            if 'archive' in packet:
+                receipt=packet['archive']
+                assert receipt['repository']==repo and receipt['sha256']
+                remote={f.path:f for f in api.get_paths_info(repo,list(receipt['sha256']),revision=receipt['revision'],token=False)}
+                return all(remote[n].lfs.sha256==sha for n,sha in receipt['sha256'].items())
             api.create_repo(repo,repo_type='model',private=False,exist_ok=True)
             if branch!='main':api.create_branch(repo,branch=branch,exist_ok=True)
             files=packet['files'];large=packet['large']

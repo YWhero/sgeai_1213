@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 root=Path('/workspace/hero/training');tag=sys.argv[1]
 if not re.fullmatch('(sponge|wipe)-(pilot|full)',tag):raise ValueError(tag)
 run=root/'runs'/tag
+if (run/'archive.json').is_file():
+    print(json.dumps({'archive':json.loads((run/'archive.json').read_text())}),flush=True);raise SystemExit
 if not (run/'done.json').exists():print('{}',flush=True);raise SystemExit
 info=json.loads((run/'done.json').read_text());step=info['steps'];checkpoint=run/f'checkpoint-{step}'
 files={};large={}
