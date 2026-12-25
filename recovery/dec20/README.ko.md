@@ -1,5 +1,15 @@
 # RTX 5090 수집 서버 인계
 
+## 12월 26일 평가 서버와 학습 서버
+
+수집 최종 상태는 세 벽·바닥·내려놓기 각각 학습 100개와 검증 5개다. 이어지는 두 5090은 서로 독립된 `/workspace/hero`를 사용한다. 아래 경로는 모두 그 디렉터리를 기준으로 한다. 실행 코드는 [12월 26일 서버 코드](../dec26/)에 있다.
+
+* 평가 서버의 공식 버전은 `9759226`, 정책 런타임은 Isaac-GR00T `83485ee`다. `training/seed`에 고정 seed_006에서 demo.h5·scene.json·skills.json·segments.csv를 받는다. Lid 146k는 모델 리비전 `193ee240`의 best_validation, Parts 99k는 `fb717524`의 latest, Parts 20k는 `67c26203`의 latest를 사용한다. 공개된 가중치의 원본을 유지하고 로컬 추론용 설정에서 Cosmos 경로만 바꾼다.
+* `training/run_paired.sh`는 기준 동작 재생부터 시작한다. `training/run_linked.sh`는 두 번째 로컬 포트에서 동일 시드로 Lid·Parts를 연결한다. 구간 내에서는 매 8스텝마다 실제 카메라·관절로 24스텝을 예측한다. 기준 시연에서 구간과 비활성 팔을 지정하고 이동·팔 회수·청소는 기준 명령을 재생하므로 진단 결과로 해석한다. `compare20k.sh`는 두 번째 포트가 비면 Parts 20k 단독 진단을 실행한다. `results/*/client.log`의 source가 reference이면 기준 명령이다. 공식 판정·녹화는 각각의 `episodes` 아래에 쌓인다.
+* 학습 서버는 고정 데이터 `936e9f09`와 5090 캠페인 `90346202`를 사용한다. `training/snapshots/<skill>/sources.json`에서 원본 SHA·분할을, train.json·validation.json에서 실제 변환한 클립을 확인한다. 새 묶음은 tar에서 학습용 멤버만 범위 요청으로 가져와 파일 해시를 대조한다. 일찍 수집해 관절명이 저장되지 않은 77관절 원본에는 고정 seed의 Galbot 관절 순서를 사용한다. 앞벽은 독립 검증 원본 부족으로 train_c 배치 전체를 학습 후보에서 제외하고 검증에 보충했다.
+* 두 그룹 모두 카메라 3대·16차원 상태·14차원 행동·24스텝·스킬별 단일 지시문을 사용한다. `train_groups.py`는 스킬당 8개 원본의 100스텝 파일럿을 먼저 저장한다. 모든 해당 스킬의 100+5개 스냅샷이 닫히면 원본 N1.7에서 2,000스텝 첫 본학습을 별도로 시작한다. 그룹별 검증 5개씩을 보존하며 `validate_groups.py`가 두 본학습 이후 검증 원본별 위치·회전과 그리퍼 불일치를 평가한다. 공식 폐루프 성공률은 별도의 시뮬레이터 결과가 필요하다.
+* 평가 진행은 `logs/paired.log`와 `results/linked-lid-parts/client.log`, 학습 진행은 `logs/train-queue.log`, `logs/*-pilot.log`, `logs/*-full.log`, `training/runs/*/done.json`을 본다. `compact.py`는 끝난 실행의 같은 가중치 두 벌을 SHA-256 대조 후 하드 링크로 합친다. 서명된 노트북에서 `publish_models.py 사용자@호스트 포트`를 실행하면 완료된 체크포인트를 서버에서 HF로 직접 전송한다. 공개 브랜치는 파일럿 pilot-100과 첫 본학습 main이다.
+
 역할 B의 고정 소스는 팀 저장소 `613a335`, 공식 환경 `9759226`, Isaac Lab `28a37ce`, Isaac Sim 6.0.1이다. 원본 seed는 HF `d359870`, 기준 사례는 `936e9f0`이다. [기준 자료 SHA-256](verified.json) · [캠페인 공개 경로](https://huggingface.co/datasets/HYHero/ecm2027-seed13/tree/augmentation-seed-006/augmentation/seed006/campaign1220)
 
 | 스킬 | 인계 당시 적격 원본 | 추가 목표 | 첫 시험 |
