@@ -2,6 +2,8 @@
 
 ## 12월 27일 · 연속 실행에서 도킹·추출 실패 분리
 
+시드 45의 `dock-evidence6-45`는 기존 첫 도킹 실패(0/13)에서 트레이 배치 완료(4/13)까지 진행했다. 관측 기반 베이스 제어·파지 확인과 기준 시연 조작을 함께 사용했다. 부품은 34.62 cm 상승했고, 들어 올린 상태에서 1.189 m 이동했다. 손을 뗀 뒤 마지막 1초간 부품의 최대 속도는 0 m/s, 손과의 최소 거리는 31.66 cm였다. 개발 시드 42·45에서 이 구간의 4점을 확인했다. 학습 정책이 추출을 담당한 시드 42는 별도 실행이며 해당 결과는 아래에 기록했다. 새 서버에서는 `carry-report.json`에서 `collection_controller`, `tray_credit`, `post_release_stable`을 함께 확인한다. [실행별 검증 결과](https://huggingface.co/datasets/HYHero/ecm2027-seed13/blob/augmentation-seed-006/augmentation/seed006/dec27/results.json)
+
 시드 42의 수정 전 기준은 `dock-carry-reconnect42`다. 공식 초기화부터 트레이 배치까지 다시 실행해 4/13, 35.2 cm 상승, 1.20 m 수평 운반과 배치 이후 1초 정지를 재현했다. 이 실험의 팔 명령은 seed_006에서 온다.
 
 | 공식 시뮬레이터의 추출 시험 | 확인한 차이 |
