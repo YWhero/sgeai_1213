@@ -135,7 +135,10 @@ for t,row in enumerate(replay):
     key=(skill,seg['id'])
     if key!=last:
         queue=[]
-        print(json.dumps(dict(step=t,phase=seg['name'],source=skill or 'reference')),flush=True)
+        controller=skill or 'reference'
+        if MODE=='dock-control' and seg['name']=='old_part_extract' and os.environ.get('ECM_EXTRACT_ADAPTER')=='1':
+            controller='phase_visual'
+        print(json.dumps(dict(step=t,phase=seg['name'],source=controller)),flush=True)
     if skill:
         if not queue:queue=list(pred(decode(trans.observations[0]),skill)[:8])
         cmd=queue.pop(0).copy()
@@ -174,7 +177,7 @@ for t,row in enumerate(replay):
                 trans=placement.release(cli,pb,trans,cmd,hand_reference[t,1],yaw_reference[t])
             cmd=placement.correct(trans,cmd,yaw_reference[t],hand_reference[t-1,1])
     proposal=cmd.copy();teacher=0
-    if skill and seg['name']=='old_part_extract':
+    if MODE=='dock-control' and skill and seg['name']=='old_part_extract':
         experiment=os.environ.get('ECM_EXTRACT_TEST','policy')
         if t%12==0:
             wrist=np.frombuffer(trans.observations[0].eef_pos,'<f4').reshape(2,3)[1]
@@ -207,10 +210,30 @@ for t,row in enumerate(replay):
         cmd[16:]=0
     if MODE=='dock-control' and os.environ.get('ECM_CAPTURE_EXTRACT')=='1' and seg['name']=='old_part_extract':
         from capture_extract import Capture
+        event_capture=os.environ.get('ECM_EVENT_CAPTURE')=='1'
+        frame=t-int(seg['start'])
         if t==int(seg['start']):
             method='phase_visual' if os.environ.get('ECM_EXTRACT_ADAPTER')=='1' else (skill or 'reference')
-            cap=Capture(ROOT/'results'/os.environ['ECM_RUN_TAG'],int(seg['stop'])-t,method)
-        cap.add(decode(trans.observations[0]),cmd,row,proposal,teacher)
+            cap=Capture(ROOT/'results'/os.environ['ECM_RUN_TAG'],int(seg['stop'])-t,method,extra=150 if event_capture else 0)
+        if event_capture and row[15]<0<=replay[t-1,15]:
+            from carry import send,obs,hands
+            # Delay the first close until the wrist really arrives and stays still.
+            # These additional actions are also recorded at the original 50 Hz.
+            travel=[]
+            preclose=replay[t-1].copy();preclose[16:]=0
+            if aligned:preclose=align_arm_targets(preclose,align_loc.read(trans.observations[0]),base_ref[t-1],'right')
+            preclose[:7]=prev[:7];preclose[14]=prev[14]
+            for wait in range(150):
+                measured=hands(obs(trans))[1]
+                travel.append(measured.copy());travel=travel[-8:]
+                if len(travel)==8 and np.linalg.norm(measured-hand_reference[t,1])<.015 and np.ptp(np.stack(travel),axis=0).max()<.003:break
+                cap.add(decode(trans.observations[0]),preclose,replay[t-1],proposal,2,frame-1)
+                trans=send(cli,pb,trans,preclose)
+            else:raise RuntimeError('did not reach the grasp with an open and stationary hand')
+            intervened=True
+            cmd=preclose.copy();cmd[15]=row[15];teacher=2
+            print(json.dumps(dict(closure_wait=wait,reference_frame=frame)),flush=True)
+        cap.add(decode(trans.observations[0]),cmd,row,proposal,teacher,frame)
     last=key;prev=cmd
     trans=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
     if MODE=='dock-control' and t in targets:

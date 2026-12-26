@@ -20,6 +20,8 @@
 
 경량 정책의 시드 42 첫 물리 실행에서 상승 34.49 cm, 높은 위치에서 수평 운반 1.138 m, 손–부품 거리 변화 폭 2.10 mm를 확인했다. 이 실행은 기존 트레이 도킹에서 중단됐다. 추출 클립 1,377프레임을 다시 수집해 검증했다. GR00T 450회 재학습도 완료했다. 같은 holdout_g 시연의 오른팔 위치 오차는 99k 원본 → 파일럿 순서로 접근 15.61 → 29.53 mm, 파지 15.32 → 22.37 mm, 상승 15.93 → 17.79 mm였다. 새 후보의 공개 및 물리 재실행과 기존 모델의 교체 결정을 별도로 관리한다.
 
+확인한 학습 15개·검증 3개 모두 그리퍼가 추출 상대 프레임 1,035에서 한 번 닫혔다. 이 표본에서는 도착이 늦은 상태에서 정렬을 회복해 닫는 동작을 학습할 수 없다. `ECM_EVENT_CAPTURE=1`로 새 수집 초기값 61·62·63에서 팔이 목표 15 mm 이내에 도착하고 최근 8스텝 동안 축별 이동 폭이 3 mm 이내일 때까지 실제 정렬 과정을 기록한다. 제한 시간 150스텝 안에 도착하지 못하면 실패로 기록한다. 가변 길이 클립에는 원본 시점인 `reference_frame`을 함께 남긴다. 시드 42~45는 개발 진단용으로 보관한다. [별도 공개한 GR00T 450스텝 파일럿과 비교 지표](https://huggingface.co/HYHero/sgeai-1213-gr00t-n17-extract-phase450/tree/main)
+
 **복원 순서.** 이 폴더의 실행 파일을 각 인스턴스의 `/workspace/hero/training`에 둔다. 학습 서버에서 환경을 활성화하고 GR00T 가상환경 파이썬으로 `extract_adapter.py`, `phase_finetune.py`, `phase_validation.py`를 순서대로 실행한다. 평가 서버에는 `training/extract-adapter` 아래에 공개된 `phase_visual.npz`·`handoff_templates.npz`를 놓는다. 평가 서버는 `eval_phase_pilot.py`로 공개 파일럿을 받아 비교한다. 노트북에서는 `publish_models.py <학습 SSH 호스트> <포트> --phase`와 `publish_intervention.py <평가 SSH 호스트> <포트>`가 인증을 담당한다. [실험 결과·복원용 경량 모델](https://huggingface.co/datasets/HYHero/ecm2027-seed13/tree/augmentation-seed-006/augmentation/seed006/dec27)
 
 ## 기존 부품을 트레이에 놓는 전환 · 12월 26일 갱신

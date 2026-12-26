@@ -29,7 +29,9 @@ def summarize(folder):
         with h5py.File(clip) as h:
             a=h['actions'][:]
             state=h['joint_pos'][:]
-            quality=(len(a)==1377 and h.attrs.get('written')==len(a) and np.isfinite(a).all() and np.isfinite(state).all()
+            timeline=h['reference_frame'][:] if 'reference_frame' in h else np.arange(len(a))
+            quality=(1377<=len(a)<=1527 and np.array_equal(np.unique(timeline),np.arange(1377)) and np.all(np.diff(timeline)>=0)
+                 and h.attrs.get('written')==len(a) and np.isfinite(a).all() and np.isfinite(state).all()
                  and np.all(a[:,16:]==0) and a[-1,15]<0 and all(np.allclose(np.linalg.norm(a[:,off:off+4],axis=1),1,atol=.005) for off in (3,10)))
             for cam in ('first_person_camera_rgb','left_hand_camera_rgb','right_hand_camera_rgb'):
                 quality=quality and len(h[cam])==len(a) and all(bytes(h[cam][i][:2])==b'\xff\xd8' for i in (0,len(a)//2,len(a)-1))

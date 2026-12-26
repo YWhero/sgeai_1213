@@ -1,6 +1,10 @@
 """Publish experiment evidence and physically qualified captures using laptop credentials."""
 import hashlib,io,json,re,subprocess,sys,time
 from huggingface_hub import HfApi,CommitOperationAdd
+from huggingface_hub import get_token
+from huggingface_hub.lfs import UploadInfo,post_lfs_batch_info,LFS_HEADERS
+import httpx
+from urllib.parse import urlsplit
 
 host,port=sys.argv[1:3]
 assert re.fullmatch('[a-zA-Z0-9@.-]+',host) and port.isdecimal()
@@ -12,7 +16,7 @@ import json,pathlib
 p=pathlib.Path('/workspace/hero/results')
 data={}
 for d in sorted(p.glob('dock-*')):
-    if not any(d.name.startswith(t) for t in ('dock-repair4','dock-retarget5','dock-evidence6','dock-ablation','dock-phase-extract','dock-carry-reconnect','dock-load-brake','dock-vla450','dock-correction')):continue
+    if not any(d.name.startswith(t) for t in ('dock-repair4','dock-retarget5','dock-evidence','dock-ablation','dock-phase-extract','dock-carry-reconnect','dock-load-brake','dock-vla450','dock-correction','dock-through-')):continue
     scores=list(d.glob('episodes/**/score.json'))
     if not scores:continue
     s=json.loads(scores[-1].read_text())
@@ -33,15 +37,53 @@ def publish(name,raw):
     if seen.get(name)==sha:return
     path=prefix+name
     prior=api.get_paths_info(repo,[path],repo_type='dataset',revision=branch,token=False)
-    if prior and prior[0].lfs and prior[0].lfs.sha256==sha:
+    git_blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+    if prior and ((prior[0].lfs and prior[0].lfs.sha256==sha) or prior[0].blob_id==git_blob):
         seen[name]=sha;return
     commit=api.create_commit(repo,repo_type='dataset',revision=branch,operations=[
         CommitOperationAdd(path_in_repo=path,path_or_fileobj=io.BytesIO(raw))],commit_message='Record extraction intervention '+name)
     check=api.get_paths_info(repo,[path],repo_type='dataset',revision=commit.oid,token=False)[0]
     assert check.size==len(raw)
     if check.lfs:assert check.lfs.sha256==sha
-    else:assert check.blob_id==hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+    else:assert check.blob_id==git_blob
     seen[name]=sha;print(name,commit.oid,flush=True)
+
+def publish_capture(name,run,size):
+    assert re.fullmatch(r'dock-[A-Za-z0-9_-]+',run)
+    source='/workspace/hero/results/'+run+'/extraction.h5'
+    sha=subprocess.check_output(ssh+['sha256sum '+source],text=True,timeout=60).split()[0]
+    path=prefix+name
+    present=api.get_paths_info(repo,[path],repo_type='dataset',revision=branch,token=False)
+    if present and present[0].lfs and present[0].lfs.sha256==sha:seen[name]=sha;return
+    token=get_token()
+    items,errors,_=post_lfs_batch_info([UploadInfo(size=size,sha256=bytes.fromhex(sha),sample=b'')],token,'dataset',repo,revision=branch,transfers=['multipart','basic'])
+    if errors or items[0]['oid']!=sha:raise RuntimeError('LFS registration failed')
+    upload=items[0].get('actions',{}).get('upload')
+    if upload:
+        header=upload.get('header',{})
+        urls={n:u for n,u in header.items() if n.isdigit()} or {'1':upload['href']}
+        body={'urls':urls,'chunk':int(header.get('chunk_size',size)),'size':size}
+        script="""import json,sys,urllib.request
+from urllib.parse import urlsplit
+p=json.loads(sys.stdin.readline());parts=[]
+with open(sys.argv[1],'rb') as f:
+ for n,url in sorted(p['urls'].items(),key=lambda it:int(it[0])):
+  h=urlsplit(url);assert h.scheme=='https' and h.hostname.endswith(('.amazonaws.com','.hf.co','.huggingface.co'))
+  with urllib.request.urlopen(urllib.request.Request(url,data=f.read(p['chunk']),method='PUT'),timeout=240) as resp:parts.append(dict(partNumber=int(n),etag=resp.headers['ETag']))
+ assert f.tell()==p['size']
+print(json.dumps(parts))"""
+        import shlex
+        cmd='python3 -c '+shlex.quote(script)+' '+source
+        parts=json.loads(subprocess.check_output(ssh+[cmd],input=json.dumps(body)+'\n',text=True,timeout=1200))
+        if 'chunk_size' in header:
+            assert urlsplit(upload['href']).hostname=='huggingface.co'
+            httpx.post(upload['href'],headers=LFS_HEADERS,json={'oid':sha,'parts':parts},timeout=240).raise_for_status()
+    entries=[dict(key='header',value={'summary':'Record verified extraction '+run}),dict(key='lfsFile',value=dict(path=path,algo='sha256',oid=sha,size=size))]
+    reply=httpx.post(f'https://huggingface.co/api/datasets/{repo}/commit/{branch}',content='\n'.join(map(json.dumps,entries)).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/x-ndjson'},timeout=120)
+    reply.raise_for_status();oid=reply.json()['commitOid']
+    verified=api.get_paths_info(repo,[path],repo_type='dataset',revision=oid,token=False)[0]
+    assert verified.size==size and verified.lfs.sha256==sha
+    seen[name]=sha;print(name,oid,flush=True)
 
 while True:
     try:
@@ -55,7 +97,6 @@ while True:
             level='tray_stable' if m.get('tray_credit') and m.get('post_release_stable') else 'extract_and_carry'
             file='captures/'+level+'/'+name+'.h5'
             if file in seen:continue
-            raw=read('/workspace/hero/results/'+name+'/extraction.h5');assert len(raw)==size
-            publish(file,raw)
+            publish_capture(file,name,size)
     except Exception as exc:print(type(exc).__name__,str(exc)[:200],flush=True)
     time.sleep(180)
