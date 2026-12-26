@@ -85,6 +85,31 @@ print(json.dumps(parts))"""
     assert verified.size==size and verified.lfs.sha256==sha
     seen[name]=sha;print(name,oid,flush=True)
 
+if '--downstream' in sys.argv:
+    scan="""
+import json,pathlib
+root=pathlib.Path('/workspace/hero')
+data={}
+for folder,pattern in [('results','dock-through-*'),('tmp/debug-results','dock-debug-post-*')]:
+    for d in sorted((root/folder).glob(pattern)):
+        score=next(d.glob('episodes/**/score.json'),None)
+        report=d/'downstream-report.json'
+        if not score:continue
+        row=json.loads(report.read_text()) if report.is_file() else {}
+        row['isolated_suffix']=folder.startswith('tmp')
+        if not row['isolated_suffix']:
+            s=json.loads(score.read_text());row.update(score=s['process_score'],points=s['points'])
+        if (d/'experiment.json').exists():row['settings']=json.loads((d/'experiment.json').read_text())
+        data[d.name]=row
+print(json.dumps(data,sort_keys=True,indent=2))
+"""
+    while True:
+        try:
+            raw=subprocess.check_output(ssh+['python3 -'],input=scan.encode(),timeout=90)
+            if json.loads(raw):publish('downstream.json',raw)
+        except Exception as exc:print(type(exc).__name__,str(exc)[:160],flush=True)
+        time.sleep(180)
+
 while True:
     try:
         for name in ('audit.json','phase_visual.npz','handoff_templates.npz'):

@@ -14,7 +14,7 @@ def wrap(a):
 class DockTimeout(RuntimeError):
     pass
 
-def dock(cli, pb, transition, target, yaw, hold, label):
+def dock(cli, pb, transition, target, yaw, hold, label, repark=None):
     from collections import deque
     trace = deque(maxlen=25)
     dwell = 0
@@ -68,16 +68,30 @@ def dock(cli, pb, transition, target, yaw, hold, label):
         return correct_park(cli,pb,transition,target,yaw,hold,label)
     if loaded and os.environ.get('ECM_LOAD_BRAKE')=='1':
         from recovery_control import brake_loaded
-        return brake_loaded(cli,pb,transition,target,hold)
+        return brake_loaded(cli,pb,transition,target,hold,repark)
     raise DockTimeout("dock failed to settle: "+label)
 
-def finish_arm_transition(cli,pb,transition,hold,indices,target,label,hand_goal=None):
+def arm_height_over_table(o, loc, xyz):
+    from base_pose import fk
+    q=np.frombuffer(o.joint_pos,'<f4')+loc.default
+    lowest=np.inf
+    for side,chain in enumerate(loc.frames):
+        wrist=fk(chain,q)@loc.offsets[side]
+        for joint in (3,4,5,6,7):
+            link=fk(chain[:len(chain)-7+joint],q)
+            z=xyz[side,2]+link[2,3]-wrist[2,3]
+            lowest=min(lowest,z)
+    return float(lowest)
+
+
+def finish_arm_transition(cli,pb,transition,hold,indices,target,label,hand_goal=None,post_tray=False,expected_jaw=None,loc=None):
     from collections import deque
     samples=deque(maxlen=12)
     wrist_history=deque(maxlen=25)
     cmd=hold.copy()
     cmd[16:]=0
-    for n in range(150):
+    tray_bias=np.zeros(2)
+    for n in range(600 if post_tray else 150):
         if any(transition.terminated) or any(transition.truncated):
             raise RuntimeError("episode ended during arm transition "+label)
         joints=np.frombuffer(transition.observations[0].joint_pos,dtype="<f4")[indices]
@@ -91,16 +105,41 @@ def finish_arm_transition(cli,pb,transition,hold,indices,target,label,hand_goal=
             position_error=np.linalg.norm(xyz-hand_goal[0],axis=1)
             cosine=np.abs(np.sum(quat*hand_goal[1],axis=1))/(np.linalg.norm(quat,axis=1)*np.linalg.norm(hand_goal[1],axis=1))
             angle_error=np.rad2deg(2*np.arccos(np.clip(cosine,0,1)))
+            pos_limit, angle_limit = (.065, 22.) if post_tray else (.025, 12.)
+            jaw = float(np.frombuffer(o.gripper_pos, '<f4')[1])
+            jaw_ok = expected_jaw is None or abs(jaw-expected_jaw)<.38
+            # Over the open tray, a redundant elbow configuration can differ by
+            # radians while both hands remain high and clear for lateral travel.
+            high = False
+            if post_tray and label in ('old_part_place_in_tray','sponge_pick') and loc is not None and n>=24:
+                low=arm_height_over_table(o,loc,xyz)
+                high=low>1.035 and min(xyz[:,2])>1.14
+                if n in (24,100):
+                    print(json.dumps(dict(clearance=label,lowest_arm_link_m=low,wrist_height_m=xyz[:,2].tolist(),
+                          joint_error_rad=err,wrist_error_mm=(1000*position_error).tolist(),angle_deg=angle_error.tolist(),jaw=jaw)),flush=True)
             if (len(wrist_history)==25 and np.max(np.ptp(np.stack(wrist_history),axis=0))<.004
-                    and max(position_error)<.025 and max(angle_error)<12):
+                    and ((max(position_error)<pos_limit and max(angle_error)<angle_limit)
+                        or (high and label=='old_part_place_in_tray' and max(position_error)<.24 and max(angle_error)<40))
+                    and jaw_ok
+                    and (not post_tray or ((err<.55 or high) and np.max(np.ptp(np.stack(samples),axis=0))<.025))):
                 print(json.dumps(dict(arm_transition=label,wrist_error_mm=(1000*position_error).tolist(),
-                         wrist_angle_deg=angle_error.tolist(),joint_error_rad=err)),flush=True)
+                         wrist_angle_deg=angle_error.tolist(),joint_error_rad=err,jaw=jaw)),flush=True)
+                hold[:16]=cmd[:16]
                 return transition
+            if (post_tray and label=='old_part_place_in_tray' and loc is not None and n>=110
+                    and xyz[1,2]>1.11 and position_error[1]>.055 and cmd[15]>0):
+                _,yaw=loc.read(o)
+                diff=Rotation.from_euler('z',-yaw).apply(hand_goal[0][1]-xyz[1])[:2]
+                tray_bias+=np.clip(.012*diff,-.0012,.0012)
+                tray_bias*=min(1.,.085/max(1e-9,np.linalg.norm(tray_bias)))
+                cmd[7:9]=hold[7:9]+tray_bias
         elif len(samples)==samples.maxlen and err<.15 and np.max(np.ptp(np.stack(samples),axis=0))<.015:
             print(json.dumps(dict(arm_transition=label,steps=n,max_joint_error_rad=err)),flush=True)
             return transition
         transition=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
     details=f", wrist errors {position_error.tolist()} m, {angle_error.tolist()} deg" if hand_goal is not None else ""
+    if expected_jaw is not None:
+        details+=f", measured jaw {jaw:.3f}, reference {expected_jaw:.3f}"
     if hand_goal is not None and os.environ.get('ECM_SUPPORT_RECOVERY')=='1':
         from recovery_control import recover_lid_support
         return recover_lid_support(cli,pb,transition,hold,hand_goal)

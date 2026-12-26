@@ -82,7 +82,21 @@ with h5py.File(SEED/'demo.h5') as h:
         staging_localizer=None
         aligned=os.environ.get('ECM_ALIGNED_DOCK')=='1'
         loaded_brake=os.environ.get('ECM_LOAD_BRAKE')=='1'
-        if aligned or loaded_brake:
+        downstream=os.environ.get('ECM_POST_TRAY')=='1'
+        sponge_start=next(int(s['start']) for s in segments if s['name']=='sponge_pick')
+        tray_end=next(int(s['stop'])-1 for s in segments if s['name']=='old_part_place_in_tray')
+        pick_end=next(int(s['stop'])-1 for s in segments if s['name']=='sponge_pick')
+        reference_jaw=float(d['obs/gripper_pos'][pick_end,1])
+        wipe_anchors={}
+        if downstream and os.environ.get('ECM_WIPE_STROKE')=='1':
+            from wipe_control import anchors,stroke
+            wipe_anchors=anchors(segments,d['diagnostics/face_contact_time_s'])
+        if downstream and os.environ.get('ECM_SPONGE_RGB')=='1':
+            from sponge_target import SpongeViews,wrist_center,wrist_align
+            sponge_views=SpongeViews(json.loads((SEED/'sponge-camera.json').read_text()))
+            wrist_goal=wrist_center(d['obs/right_hand_camera_rgb'][sponge_start+80])
+            wrist_shift=np.zeros(2)
+        if aligned or loaded_brake or downstream:
             from recovery_control import physical_dock, align_arm_targets
             from base_pose import load_localization
             align_loc=load_localization(ROOT)
@@ -120,6 +134,11 @@ last=None; queue=[]; prev=None
 drift_count=0
 intervened=False
 for t,row in enumerate(replay):
+    if os.environ.get('ECM_DEBUG_POST')=='1':
+        if not os.environ['ECM_RUN_TAG'].startswith('dock-debug-post-'):raise ValueError('isolated debug run required')
+        if t<=tray_end:continue
+        if t==tray_end+1:prev=replay[tray_end].copy()
+        if t==int(os.environ.get('ECM_DEBUG_END','6973')):break
     if any(trans.terminated) or any(trans.truncated):break
     skill=which(t) if MODE not in ('control','dock-control') else None
     seg=next(s for s in segments if int(s['start'])<=t<int(s['stop']))
@@ -139,6 +158,9 @@ for t,row in enumerate(replay):
         if MODE=='dock-control' and seg['name']=='old_part_extract' and os.environ.get('ECM_EXTRACT_ADAPTER')=='1':
             controller='phase_visual'
         print(json.dumps(dict(step=t,phase=seg['name'],source=controller)),flush=True)
+        if MODE=='dock-control' and downstream:
+            with (Path(os.environ['ECM_EXPERIMENT_DIR'])/'phase-events.jsonl').open('a') as marks:
+                marks.write(json.dumps(dict(frame=t,phase=seg['name'],clock=time.monotonic()))+'\n')
     if skill:
         if not queue:queue=list(pred(decode(trans.observations[0]),skill)[:8])
         cmd=queue.pop(0).copy()
@@ -177,6 +199,25 @@ for t,row in enumerate(replay):
                 trans=placement.release(cli,pb,trans,cmd,hand_reference[t,1],yaw_reference[t])
             cmd=placement.correct(trans,cmd,yaw_reference[t],hand_reference[t-1,1])
     proposal=cmd.copy();teacher=0
+    if MODE=='dock-control' and downstream and os.environ.get('ECM_SPONGE_RGB')=='1' and tray_end-170<t<sponge_start and t%6==0:
+        sponge_views.add(decode(trans.observations[0])[cam['head']],align_loc.read(trans.observations[0]))
+    if MODE=='dock-control' and downstream and t>tray_end:
+        if seg['mode']!='MANIP':
+            cmd[:16]=prev[:16]
+        elif seg['name']=='sponge_pick' and os.environ.get('ECM_SPONGE_RGB')=='1':
+            if t==sponge_start:
+                sponge_target=sponge_views.target(decode(trans.observations[0])[cam['head']],align_loc.read(trans.observations[0]))
+            cmd=sponge_target.action(cmd,t-sponge_start,pick_end-sponge_start+1)
+            if os.environ.get('ECM_SPONGE_WRIST')=='1':
+                if t==sponge_start+80 and wrist_goal is not None:
+                    trans,wrist_shift=wrist_align(cli,pb,trans,cmd,wrist_goal)
+                cmd[7:9]+=wrist_shift*np.clip((pick_end-t)/48.,0.,1.)
+        elif seg['mode']=='MANIP':
+            cmd=align_arm_targets(cmd,align_loc.read(trans.observations[0]),base_ref[t],active)
+        if seg['mode']=='MANIP':
+            for side,i,g in [('left',0,14),('right',7,15)]:
+                if active not in (side,'both'):
+                    cmd[i:i+7]=prev[i:i+7];cmd[g]=prev[g]
     if MODE=='dock-control' and skill and seg['name']=='old_part_extract':
         experiment=os.environ.get('ECM_EXTRACT_TEST','policy')
         if t%12==0:
@@ -236,13 +277,20 @@ for t,row in enumerate(replay):
         cap.add(decode(trans.observations[0]),cmd,row,proposal,teacher,frame)
     last=key;prev=cmd
     trans=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
+    if MODE=='dock-control' and t in wipe_anchors:
+        trans=stroke(cli,pb,trans,cmd,align_loc,wipe_anchors[t])
     if MODE=='dock-control' and t in targets:
-        if aligned and t<old_lift:
+        if downstream and t>tray_end:
+            trans=physical_dock(cli,pb,trans,align_loc,base_ref[t],cmd,seg['name'])
+        elif aligned and t<old_lift:
             trans=physical_dock(cli,pb,trans,align_loc,base_ref[t],cmd,seg['name'])
         elif staging_localizer is not None and seg['name']=='settle_approach_front_handle':
             trans=stage_approach(cli,pb,trans,staging_localizer,staging_goals[t],cmd)
         elif localization is None:
-            trans=dock(cli,pb,trans,*targets[t],cmd,seg['name'])
+            if downstream and loaded_brake and seg['name']=='settle_carry_old_part_to_tray':
+                trans=dock(cli,pb,trans,*targets[t],cmd,seg['name'],repark=(align_loc,base_ref[t]))
+            else:
+                trans=dock(cli,pb,trans,*targets[t],cmd,seg['name'])
         else:
             trans=park(cli,pb,trans,localization,waypoints[t],cmd,seg['name'])
     if MODE=='dock-control' and t==old_lift:
@@ -253,5 +301,7 @@ for t,row in enumerate(replay):
         break
     elif MODE=='dock-control' and t in arm_gates:
         support=(hand_reference[t],quat_reference[t]) if seg['name']=='both_hold_for_advance' and os.environ.get('ECM_WRIST_SUPPORT')=='1' else None
-        trans=finish_arm_transition(cli,pb,trans,cmd,*arm_gates[t],seg['name'],support)
+        post=downstream and t>=tray_end
+        if post:support=(hand_reference[t],quat_reference[t])
+        trans=finish_arm_transition(cli,pb,trans,cmd,*arm_gates[t],seg['name'],support,post,reference_jaw if post and t==pick_end else None,align_loc if post else None)
 print(json.dumps(dict(steps=t+1,terminal=list(trans.terminated),truncated=list(trans.truncated),diagnostic=True)),flush=True)

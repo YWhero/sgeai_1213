@@ -2,6 +2,14 @@
 
 ## 12월 27일 · 연속 실행에서 도킹·추출 실패 분리
 
+### 트레이 이후 연결 시험
+
+트레이 배치 직후 손을 빼는 동안 시드 42와 45의 팔 관절 오차가 각각 2.084rad, 2.079rad까지 커졌다. 기준 시연만 사용한 별도 시드 42 실행은 스펀지 집기에서 0.359rad로 중단됐고 공식 스펀지 점수도 0이었다. 트레이 이후에는 양팔 관절 0.55rad와 양손의 위치·각도·정지 여부를 함께 검사한다. 트레이 위의 회수 동작에서는 관측 관절의 순기구학으로 팔꿈치·손목 높이까지 계산해 높은 대기 자세를 허용한다. 적재 정지 중 1cm가 넘게 밀리면 실제 베이스 자세로 재도킹한다.
+
+스펀지는 도킹 중 헤드 영상의 색과 윤곽을 모아 책상 좌표에서 중심·장축을 추정한다. 집기 직전 손목 영상의 오차를 그리퍼가 열린 상태에서 한 번 더 보정한다. 독립 검증 시연 5개의 닫힘 시점 오른손 목표 위치 오차 중앙값은 고정 목표 7.18mm, 영상 보정 3.84mm였다. 이 수치는 오프라인 행동 비교다. 트레이 직후 물리를 복원한 짧은 시험에서 시드 42·45 모두 스펀지를 60cm 이상 들어 86cm 이상 운반했다. 시드 42 시험 한 건에서는 바닥으로 내리는 도중 스펀지가 빠졌다. 파지, 운반, 각 면 닦기, 이후 설치·닫힘의 결과를 따로 확인한다.
+
+새 서버에서 `training/Isaac-GR00T/.venv/bin/python training/sponge_target.py`로 카메라 보정 계수를 다시 만든다. 실제 연속 실행은 `ECM_POST_TRAY=1 ECM_SPONGE_RGB=1 ECM_SPONGE_WRIST=1 ECM_CASE_SEED=42 ECM_RUN_TAG=dock-through-nominal-wrist42 bash training/run_linked.sh dock-control`로 실행한다. 이 조합은 앞부분에 기준 시연을 사용한다. 실험용 추가 닦기 동작은 `ECM_WIPE_STROKE=1`로 별도 비교한다. `downstream_trials.sh`는 50002 포트에서 물리를 복원한 두 번의 구간 진단을 수행하며, 실제 운반이 확인된 시드에는 처음부터 공식 환경에서 연결 평가를 예약한다. 진단 출력은 `tmp/debug-results`, 초기화부터 실행한 점수는 `results`에 기록한다. `downstream_report.py <실행 디렉터리>`로 상승량, 운반 거리, 최저 운반 높이를 다시 계산할 수 있다. [실행별 연결 점수·진단 기록](https://huggingface.co/datasets/HYHero/ecm2027-seed13/blob/augmentation-seed-006/augmentation/seed006/dec27/downstream.json)
+
 시드 45의 `dock-evidence6-45`는 기존 첫 도킹 실패(0/13)에서 트레이 배치 완료(4/13)까지 진행했다. 관측 기반 베이스 제어·파지 확인과 기준 시연 조작을 함께 사용했다. 부품은 34.62 cm 상승했고, 들어 올린 상태에서 1.189 m 이동했다. 손을 뗀 뒤 마지막 1초간 부품의 최대 속도는 0 m/s, 손과의 최소 거리는 31.66 cm였다. 개발 시드 42·45에서 이 구간의 4점을 확인했다. 학습 정책이 추출을 담당한 시드 42는 별도 실행이며 해당 결과는 아래에 기록했다. 새 서버에서는 `carry-report.json`에서 `collection_controller`, `tray_credit`, `post_release_stable`을 함께 확인한다. [실행별 검증 결과](https://huggingface.co/datasets/HYHero/ecm2027-seed13/blob/augmentation-seed-006/augmentation/seed006/dec27/results.json)
 
 시드 42의 수정 전 기준은 `dock-carry-reconnect42`다. 공식 초기화부터 트레이 배치까지 다시 실행해 4/13, 35.2 cm 상승, 1.20 m 수평 운반과 배치 이후 1초 정지를 재현했다. 이 실험의 팔 명령은 seed_006에서 온다.

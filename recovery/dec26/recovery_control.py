@@ -59,7 +59,7 @@ def align_arm_targets(command,base_now,base_ref,active):
         command[i+3:i+7]=(Rotation.from_euler('z',np.clip(angle,-.09,.09))*Rotation.from_quat(command[i+3:i+7])).as_quat()
     return command
 
-def brake_loaded(cli,pb,tr,target,hold):
+def brake_loaded(cli,pb,tr,target,hold,repark=None):
     from docking import heading,wrap
     loc=load_localization(Path('/workspace/hero'))
     first,_=loc.read(tr.observations[0])
@@ -69,7 +69,9 @@ def brake_loaded(cli,pb,tr,target,hold):
         tr=send(cli,pb,tr,cmd)
         o=tr.observations[0];xy,yaw=loc.read(o)
         peak=max(peak,np.linalg.norm(xy-first))
-        if peak>.010:raise RuntimeError(f'loaded brake drifted {1000*peak:.1f} mm')
+        if peak>.010:
+            if repark is None:raise RuntimeError(f'loaded brake drifted {1000*peak:.1f} mm')
+            break
         wrists=np.frombuffer(o.eef_pos,'<f4').reshape(2,3)
         history.append((xy.copy(),yaw,wrists[1].copy()))
         if len(history)<76:continue
@@ -79,6 +81,9 @@ def brake_loaded(cli,pb,tr,target,hold):
         if stable and wrist_motion<.005 and error<=.020 and abs(wrap(heading(target)-heading(wrists)))<=np.deg2rad(2):
             print(json.dumps(dict(loaded_brake=True,steps=t+1,actual_base_drift_mm=1000*peak,right_wrist_error_mm=1000*error)),flush=True)
             return tr
+    if repark is not None:
+        print(json.dumps(dict(loaded_repark=True,first_brake_drift_mm=1000*peak)),flush=True)
+        return physical_dock(cli,pb,tr,repark[0],repark[1],hold,'settle_carry_old_part_to_tray')
     raise RuntimeError('loaded brake failed verified stability or reach bounds')
 
 def recover_lid_support(cli,pb,tr,hold,target):
