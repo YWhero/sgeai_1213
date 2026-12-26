@@ -17,7 +17,7 @@ while ss -lnt | grep -q ":$port "; do sleep 10; done
 d="$HERO/results/$name";mkdir -p "$d"
 if test -s "$d/metrics.json"; then echo "$name already completed"; exit 0; fi
 if test "$mode" = dock-control; then
-    printf '{"seed":%d,"port":%d,"fk":%d,"place_servo":%d,"prefix_only":%d,"learned_parts":%d,"wrist_support":%d}\n' "${ECM_CASE_SEED:-42}" "$port" "${ECM_BASE_FK:-0}" "${ECM_PLACE_SERVO:-0}" "${ECM_CARRY_ONLY:-0}" "${ECM_LEARNED_PARTS:-0}" "${ECM_WRIST_SUPPORT:-0}" >"$d/controller.json"
+    printf '{"seed":%d,"port":%d,"fk":%d,"place_servo":%d,"prefix_only":%d,"learned_parts":%d,"wrist_support":%d,"physical_stage":%d}\n' "${ECM_CASE_SEED:-42}" "$port" "${ECM_BASE_FK:-0}" "${ECM_PLACE_SERVO:-0}" "${ECM_CARRY_ONLY:-0}" "${ECM_LEARNED_PARTS:-0}" "${ECM_WRIST_SUPPORT:-0}" "${ECM_STAGE_PHYSICAL:-0}" >"$d/controller.json"
 fi
 evalcfg="$HERO/chamber.json"
 if test "$mode" = dock-control && test -n "${ECM_CASE_SEED:-}"; then

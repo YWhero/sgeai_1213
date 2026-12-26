@@ -77,6 +77,11 @@ with h5py.File(SEED/'demo.h5') as h:
         quat_reference=d['obs/eef_quat'][:]
         yaw_reference=Rotation.from_quat(d['diagnostics/base_pose'][:,3:]).as_euler('xyz')[:,2]
         localization=None
+        staging_localizer=None
+        if os.environ.get('ECM_STAGE_PHYSICAL')=='1':
+            from base_pose import load_localization,stage_approach
+            staging_localizer=load_localization(ROOT)
+            staging_goals=np.column_stack((d['diagnostics/base_pose'][:,:2],yaw_reference))
         if os.environ.get('ECM_BASE_FK')=='1':
             from base_pose import load_localization,drive_step,park
             localization=load_localization(ROOT)
@@ -141,7 +146,9 @@ for t,row in enumerate(replay):
     last=key;prev=cmd
     trans=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
     if MODE=='dock-control' and t in targets:
-        if localization is None:
+        if staging_localizer is not None and seg['name']=='settle_approach_front_handle':
+            trans=stage_approach(cli,pb,trans,staging_localizer,staging_goals[t],cmd)
+        elif localization is None:
             trans=dock(cli,pb,trans,*targets[t],cmd,seg['name'])
         else:
             trans=park(cli,pb,trans,localization,waypoints[t],cmd,seg['name'])

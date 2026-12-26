@@ -108,6 +108,41 @@ def drive_step(o,loc,target,donor_velocity,last):
     vel=donor_velocity+np.clip(error*[1.2,1.2,2.0],[-.10,-.10,-.15],[.10,.10,.15])
     return last+np.clip(vel-last,[-.09,-.09,-.06],[.09,.09,.06])
 
+def stage_approach(cli,pb,tr,loc,target,hold):
+    """Brake at the staging waypoint; the precise handle dock follows separately."""
+    from collections import deque
+    from carry import obs,send
+    parked=deque(maxlen=76)
+    brake_xy=None
+    zero_steps=0
+    for n in range(650):
+        xy,yaw=loc.read(obs(tr))
+        error=velocity_error(xy,yaw,target)
+        dist=float(np.linalg.norm(error[:2]))
+        cmd=hold.copy();cmd[16:]=0
+        if brake_xy is None and dist<=.020 and abs(error[2])<=np.deg2rad(3):
+            brake_xy=xy.copy();zero_steps=0;parked.clear();peak_excursion=0.
+        if brake_xy is not None:
+            excursion=float(np.linalg.norm(xy-brake_xy))
+            peak_excursion=max(peak_excursion,excursion)
+            if excursion>.010 or dist>.025 or abs(error[2])>np.deg2rad(4) or zero_steps>=250:
+                brake_xy=None;parked.clear()
+            else:
+                parked.append((xy,yaw))
+                if len(parked)==76:
+                    travel=max(np.linalg.norm(p-xy) for p,_ in parked)
+                    turn=max(abs(np.angle(np.exp(1j*(a-yaw)))) for _,a in parked)
+                    if travel<=.003 and turn<=np.deg2rad(.5):
+                        print(json.dumps(dict(dock='settle_approach_front_handle',steps=n,settled=True,
+                            physical_xy_error_mm=1000*dist,brake_drift_mm=1000*peak_excursion,
+                            zero_steps=zero_steps,physical_yaw_error_deg=float(np.rad2deg(error[2])))),flush=True)
+                        return tr
+                zero_steps+=1
+        if brake_xy is None:
+            cmd[16:]=np.clip(error*[2.5,2.5,3],[-.1,-.1,-.18],[.1,.1,.18])
+        tr=send(cli,pb,tr,cmd)
+    raise RuntimeError(f"coarse approach did not physically settle: {dist:.4f} m, {np.rad2deg(error[2]):.2f} deg")
+
 def park(cli,pb,tr,loc,target,hold,label):
     from collections import deque
     from carry import obs,send
