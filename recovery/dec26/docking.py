@@ -1,5 +1,6 @@
 """Observation feedback during the end of a base move, followed by a stopped dwell."""
 import json
+import os
 import numpy as np
 from scipy.spatial.transform import Rotation
 
@@ -19,6 +20,9 @@ def dock(cli, pb, transition, target, yaw, hold, label):
     # The first approach is a staging waypoint. A separate precise handle dock follows it.
     coarse = label == 'settle_approach_front_handle'
     loaded = label == 'settle_carry_old_part_to_tray'
+    staging = coarse and os.environ.get('ECM_WRIST_SUPPORT')=='1'
+    enter = .012 if staging else (.0095 if loaded else .007)
+    leave = .015 if staging else .010
     integral = np.zeros(2)
     for n in range(500):
         if any(transition.terminated) or any(transition.truncated):
@@ -35,9 +39,9 @@ def dock(cli, pb, transition, target, yaw, hold, label):
         cmd = np.array(hold,copy=True)
         cmd[16:]=0
         if braking:
-            braking = distance<=.010 and abs(angle)<=np.deg2rad(3 if coarse else 2)
+            braking = distance<=leave and abs(angle)<=np.deg2rad(3 if coarse else 2)
         else:
-            braking = distance<=(.0095 if loaded else .007) and abs(angle)<=np.deg2rad(2 if coarse else 1.25)
+            braking = distance<=enter and abs(angle)<=np.deg2rad(2 if coarse else 1.25)
         if not braking:
             dwell=0
             body = Rotation.from_euler("z", -(yaw-angle)).apply([*diff,0])[:2]
