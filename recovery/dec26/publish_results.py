@@ -14,10 +14,16 @@ out={}
 if sys.argv[1]=='eval':
     for p in sorted((root/'results').glob('*/episodes/**/score.json')):
         score=json.loads(p.read_text())
-        values={k:score[k] for k in ('process_score','end_reason') if k in score}
+        values={k:score[k] for k in ('process_score','end_reason','points') if k in score}
+        trial=root/'results'/p.relative_to(root/'results').parts[0]
+        for filename in ('carry-report','controller'):
+            if (trial/(filename+'.json')).is_file():
+                values[filename]=json.loads((trial/(filename+'.json')).read_text())
         if 'process_score' in values:
             key=str(p.relative_to(root/'results'))
             out[key]=values
+    comparison=root/'training/idle/sponge-15500/comparison.json'
+    if comparison.exists():out['idle_sponge_validation']=json.loads(comparison.read_text())
 else:
     for name in ('sponge','wipe'):
         run=root/'training/runs'/(name+'-full')

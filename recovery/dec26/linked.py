@@ -70,6 +70,19 @@ with h5py.File(SEED/'demo.h5') as h:
         sys.exit(0)
     replay=d['actions'][:]
     if MODE=='dock-control':
+        from carry import Transport, handoff, blend_place, Placement
+        placement=Placement() if os.environ.get('ECM_PLACE_SERVO')=='1' else None
+        old_lift=next(int(s['stop'])-1 for s in segments if s['name']=='old_part_extract')
+        hand_reference=d['obs/eef_pos'][:]
+        quat_reference=d['obs/eef_quat'][:]
+        yaw_reference=Rotation.from_quat(d['diagnostics/base_pose'][:,3:]).as_euler('xyz')[:,2]
+        localization=None
+        if os.environ.get('ECM_BASE_FK')=='1':
+            from base_pose import load_localization,drive_step,park
+            localization=load_localization(ROOT)
+            waypoints=np.column_stack((d['diagnostics/base_pose'][:,:2],yaw_reference))
+            last_drive=np.zeros(3)
+        closed_reference=float(d['obs/gripper_pos'][old_lift,1])
         from docking import dock, finish_arm_transition
         targets={}
         arm_gates={}
@@ -94,6 +107,9 @@ for t,row in enumerate(replay):
     if any(trans.terminated) or any(trans.truncated):break
     skill=which(t) if MODE not in ('control','dock-control') else None
     seg=next(s for s in segments if int(s['start'])<=t<int(s['stop']))
+    if MODE=='dock-control' and os.environ.get('ECM_LEARNED_PARTS')=='1' and seg['name'] in ('old_part_extract','old_part_place_in_tray'):
+        skill=which(t)
+        if skill is None:raise ValueError('missing learned manipulation skill for '+seg['name'])
     active=seg['active_arm']
     key=(skill,seg['id'])
     if key!=last:
@@ -105,10 +121,37 @@ for t,row in enumerate(replay):
         for side,p,g in [('left',0,14),('right',7,15)]:
             if active not in (side,'both') and prev is not None:cmd[p:p+7]=prev[p:p+7];cmd[g]=prev[g]
     else:cmd=row.copy()
+    if MODE=='dock-control' and seg['name']=='carry_old_part_to_tray':
+        trans=transport.move(cli,pb,trans,cmd,hand_reference[t],yaw_reference[t],t,localization,waypoints[t] if localization is not None else None)
+        last=key;prev=transport.hold.copy()
+        continue
+    if MODE=='dock-control' and localization is not None and seg['mode']=='BASE':
+        if key!=last:last_drive=np.zeros(3)
+        last_drive=drive_step(trans.observations[0],localization,waypoints[t],cmd[16:],last_drive)
+        if prev is not None:cmd[:16]=prev[:16]
+        cmd[16:]=last_drive
+    if MODE=='dock-control' and seg['name']=='old_part_place_in_tray':
+        cmd=blend_place(transport.hold,cmd,t-int(seg['start']))
+        if placement is not None:
+            if cmd[15]>0 and not placement.released:
+                trans=placement.release(cli,pb,trans,cmd,hand_reference[t,1],yaw_reference[t])
+            cmd=placement.correct(trans,cmd,yaw_reference[t],hand_reference[t-1,1])
+    if MODE=='dock-control' and seg['mode']=='MANIP':
+        cmd[16:]=0
     last=key;prev=cmd
     trans=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
     if MODE=='dock-control' and t in targets:
-        trans=dock(cli,pb,trans,*targets[t],cmd,seg['name'])
-    if MODE=='dock-control' and t in arm_gates:
-        trans=finish_arm_transition(cli,pb,trans,cmd,*arm_gates[t],seg['name'])
+        if localization is None:
+            trans=dock(cli,pb,trans,*targets[t],cmd,seg['name'])
+        else:
+            trans=park(cli,pb,trans,localization,waypoints[t],cmd,seg['name'])
+    if MODE=='dock-control' and t==old_lift:
+        trans,measured,rim=handoff(cli,pb,trans,cmd,hand_reference[t],closed_reference)
+        transport=Transport(cmd,measured,hand_reference[t],rim,closed_reference)
+    elif MODE=='dock-control' and os.environ.get('ECM_CARRY_ONLY')=='1' and seg['name']=='old_part_place_in_tray' and t+1==int(seg['stop']):
+        print(json.dumps(dict(diagnostic="through old disk release",last_reference_frame=t)),flush=True)
+        break
+    elif MODE=='dock-control' and t in arm_gates:
+        support=(hand_reference[t],quat_reference[t]) if seg['name']=='both_hold_for_advance' and os.environ.get('ECM_WRIST_SUPPORT')=='1' else None
+        trans=finish_arm_transition(cli,pb,trans,cmd,*arm_gates[t],seg['name'],support)
 print(json.dumps(dict(steps=t+1,terminal=list(trans.terminated),truncated=list(trans.truncated),diagnostic=True)),flush=True)

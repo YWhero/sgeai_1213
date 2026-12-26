@@ -1,14 +1,40 @@
 set -euo pipefail
 cd /workspace/hero;source env.sh
+exec 8>>training/evaluation.lock
+if ! flock -sn 8; then touch training/eval-requested; flock -s 8; fi
 export OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ECM_ENDPOINT=127.0.0.1:50001 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=2
 port=50001; mode=mixed; model=linked; name=linked-lid-parts
 if test "${1:-}" = dock-control; then
-    port=50000; mode=dock-control; model=lid146k; name="dock-feedback-$(date -u +%Y%m%dT%H%M%SZ)"
+    port=${ECM_DOCK_PORT:-50000}; mode=dock-control; model=lid146k; name="dock-feedback-$(date -u +%Y%m%dT%H%M%SZ)-$port"
+    case "$port" in 50000|50001) ;; *) exit 2 ;; esac
+    if test -n "${ECM_RUN_TAG:-}"; then [[ "$ECM_RUN_TAG" =~ ^dock-[A-Za-z0-9_-]+$ ]] || exit 2; name="$ECM_RUN_TAG"; fi
+    if test "${ECM_LEARNED_PARTS:-0}" = 1; then model=parts99k; fi
 fi
 export ECM_ENDPOINT="127.0.0.1:$port"
-if ss -lnt | grep -q ":$port "; then echo "port $port is already active"; exit 1; fi
+exec 9>>"training/eval-lane-$port.lock"
+flock -x 9
+while ss -lnt | grep -q ":$port "; do sleep 10; done
 d="$HERO/results/$name";mkdir -p "$d"
-bash repo/scripts/run_eval_env.sh --ipc_port="$port" --eval_env_config "$HERO/chamber.json" --eval_record_dir "$d/episodes" --eval_metrics_path "$d/metrics.json" --viz=none --kit_args="--no-window --/plugins/carb.tasking.plugin/threadCount=8 --/plugins/omni.tbb.globalcontrol/maxThreadCount=8 --/telemetry/enableAnonymousData=false --/telemetry/enableSentry=false" >"$d/sim.log" 2>&1 &
+if test -s "$d/metrics.json"; then echo "$name already completed"; exit 0; fi
+if test "$mode" = dock-control; then
+    printf '{"seed":%d,"port":%d,"fk":%d,"place_servo":%d,"prefix_only":%d,"learned_parts":%d,"wrist_support":%d}\n' "${ECM_CASE_SEED:-42}" "$port" "${ECM_BASE_FK:-0}" "${ECM_PLACE_SERVO:-0}" "${ECM_CARRY_ONLY:-0}" "${ECM_LEARNED_PARTS:-0}" "${ECM_WRIST_SUPPORT:-0}" >"$d/controller.json"
+fi
+evalcfg="$HERO/chamber.json"
+if test "$mode" = dock-control && test -n "${ECM_CASE_SEED:-}"; then
+    python3 - "$evalcfg" "$d/chamber.json" "$ECM_CASE_SEED" <<'PY'
+import json,sys
+config=json.load(open(sys.argv[1]))
+config['seed']=int(sys.argv[3])
+with open(sys.argv[2],'w') as target:json.dump(config,target)
+PY
+    evalcfg="$d/chamber.json"
+fi
+server=(bash repo/scripts/run_eval_env.sh)
+if test "$mode" = dock-control; then
+    export ECM_PART_TRACE="$d/parts-trace.jsonl" PYTHONPATH="$HERO/repo:$HERO/repo/vendor/isaaclab_arena:${PYTHONPATH:-}"
+    server=("$HERO/repo/.venv/bin/python" "$HERO/training/trace_parts.py" --remote_protocol=grpc --ipc_host=127.0.0.1 --enable_cameras)
+fi
+"${server[@]}" --ipc_port="$port" --eval_env_config "$evalcfg" --eval_record_dir "$d/episodes" --eval_metrics_path "$d/metrics.json" --viz=none --kit_args="--no-window --/plugins/carb.tasking.plugin/threadCount=8 --/plugins/omni.tbb.globalcontrol/maxThreadCount=8 --/telemetry/enableAnonymousData=false --/telemetry/enableSentry=false" >"$d/sim.log" 2>&1 &
 sim=$!;trap 'kill -TERM "$sim" 2>/dev/null || true' EXIT
 for i in {1..600}; do kill -0 "$sim" || exit 1;if ss -lnt | grep -q ":$port ";then break;fi;sleep 2;done
 training/Isaac-GR00T/.venv/bin/python -u training/linked.py "$mode" "$model" >"$d/client.log" 2>&1
