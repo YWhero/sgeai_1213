@@ -126,6 +126,7 @@ class SpongeTarget:
         self.origin = np.array(cfg['center'])
         actual, angle, aspect = pose(rgb, np.array(cfg['h']))
         self.delta = actual-self.origin
+        self.center_local=actual
         if np.linalg.norm(self.delta)>.145:
             raise ValueError(f'sponge localization out of reach {self.delta}')
         # A rectangular sponge can be grasped from either side of its long axis.
@@ -181,6 +182,7 @@ class SpongeViews:
         target=object.__new__(SpongeTarget)
         target.origin=np.asarray(self.cfg['center'])
         target.delta=local-target.origin
+        target.center_local=local
         target.turn=turn if abs(axis)>.9 else 0.
         if np.linalg.norm(target.delta)>.15:raise ValueError('fused sponge target outside reachable correction range')
         print(json.dumps(dict(sponge_views=int(sum(keep)),sponge_world_estimate_m=(pos+xy).tolist(),

@@ -94,11 +94,19 @@ for folder,pattern in [('results','dock-through-*'),('tmp/debug-results','dock-d
     for d in sorted((root/folder).glob(pattern)):
         score=next(d.glob('episodes/**/score.json'),None)
         report=d/'downstream-report.json'
-        if not score:continue
+        live=next(d.glob('episodes/**/events.jsonl'),None)
+        if not score and (folder.startswith('tmp') or not live):continue
         row=json.loads(report.read_text()) if report.is_file() else {}
         row['isolated_suffix']=folder.startswith('tmp')
+        row['finished']=bool(score)
         if not row['isolated_suffix']:
-            s=json.loads(score.read_text());row.update(score=s['process_score'],points=s['points'])
+            if score:
+                s=json.loads(score.read_text());row.update(score=s['process_score'],points=s['points'])
+            else:
+                with live.open() as f:
+                    lines=[line for line in f if '"type": "score_point"' in line and line.endswith(chr(10))]
+                row['awarded_points']=list(dict.fromkeys(json.loads(line)['point'] for line in lines))
+                row['score_so_far']=len(row['awarded_points'])
         if (d/'experiment.json').exists():row['settings']=json.loads((d/'experiment.json').read_text())
         data[d.name]=row
 print(json.dumps(data,sort_keys=True,indent=2))

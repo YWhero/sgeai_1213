@@ -84,6 +84,22 @@ def arm_height_over_table(o, loc, xyz):
     return float(lowest)
 
 
+def commanded_wrist_goal(reference,reference_cmd,cmd,reference_base,base_now,scalar_first):
+    """Map the measured seed wrist through the change in executed root-frame target."""
+    base_xy,yaw=base_now
+    source_rot=Rotation.from_euler('z',reference_base[2])
+    current_rot=Rotation.from_euler('z',yaw)
+    xyz,quats=(a.copy() for a in reference)
+    for side,idx in enumerate((0,7)):
+        local=source_rot.inv().apply(xyz[side]-np.r_[reference_base[:2],0.])
+        xyz[side]=np.r_[base_xy,0.]+current_rot.apply(local+cmd[idx:idx+3]-reference_cmd[idx:idx+3])
+        moved=Rotation.from_quat(cmd[idx+3:idx+7])*Rotation.from_quat(reference_cmd[idx+3:idx+7]).inv()
+        old=Rotation.from_quat(np.roll(quats[side],-1) if scalar_first else quats[side])
+        new=(current_rot*moved*source_rot.inv()*old).as_quat()
+        quats[side]=np.roll(new,1) if scalar_first else new
+    return xyz,quats
+
+
 def finish_arm_transition(cli,pb,transition,hold,indices,target,label,hand_goal=None,post_tray=False,expected_jaw=None,loc=None):
     from collections import deque
     samples=deque(maxlen=12)
@@ -106,24 +122,35 @@ def finish_arm_transition(cli,pb,transition,hold,indices,target,label,hand_goal=
             cosine=np.abs(np.sum(quat*hand_goal[1],axis=1))/(np.linalg.norm(quat,axis=1)*np.linalg.norm(hand_goal[1],axis=1))
             angle_error=np.rad2deg(2*np.arccos(np.clip(cosine,0,1)))
             pos_limit, angle_limit = (.065, 22.) if post_tray else (.025, 12.)
+            if post_tray and label in ('raise_for_right_dock','raise_sponge_for_front_dock','withdraw_sponge'):
+                pos_limit,angle_limit=.110,25.
             jaw = float(np.frombuffer(o.gripper_pos, '<f4')[1])
-            jaw_ok = expected_jaw is None or abs(jaw-expected_jaw)<.38
+            jaw_tol=.055 if label=='replacement_pick' else .38
+            jaw_ok = expected_jaw is None or abs(jaw-expected_jaw)<jaw_tol
             # Over the open tray, a redundant elbow configuration can differ by
             # radians while both hands remain high and clear for lateral travel.
             high = False
-            if post_tray and label in ('old_part_place_in_tray','sponge_pick') and loc is not None and n>=24:
+            raised_transfer=label in ('raise_sponge_for_front_dock','raise_for_right_dock','withdraw_sponge')
+            if post_tray and (label in ('old_part_place_in_tray','sponge_pick') or raised_transfer) and loc is not None and n>=24:
                 low=arm_height_over_table(o,loc,xyz)
                 high=low>1.035 and min(xyz[:,2])>1.14
                 if n in (24,100):
                     print(json.dumps(dict(clearance=label,lowest_arm_link_m=low,wrist_height_m=xyz[:,2].tolist(),
                           joint_error_rad=err,wrist_error_mm=(1000*position_error).tolist(),angle_deg=angle_error.tolist(),jaw=jaw)),flush=True)
+            short_dock_clear=(high and label in ('raise_sponge_for_front_dock','raise_for_right_dock')
+                              and xyz[1,2]>1.42 and xyz[0,2]>1.32 and low>1.15
+                              and max(position_error)<.21 and max(angle_error)<42)
             if (len(wrist_history)==25 and np.max(np.ptp(np.stack(wrist_history),axis=0))<.004
                     and ((max(position_error)<pos_limit and max(angle_error)<angle_limit)
-                        or (high and label=='old_part_place_in_tray' and max(position_error)<.24 and max(angle_error)<40))
+                        or (high and label=='old_part_place_in_tray' and max(position_error)<.24 and max(angle_error)<40)
+                        or (high and raised_transfer and xyz[1,2]>1.27 and max(position_error)<.12 and max(angle_error)<32)
+                        or short_dock_clear
+                        or (high and label=='sponge_pick' and min(xyz[:,2])>1.32 and max(position_error)<.18 and max(angle_error)<25))
                     and jaw_ok
                     and (not post_tray or ((err<.55 or high) and np.max(np.ptp(np.stack(samples),axis=0))<.025))):
                 print(json.dumps(dict(arm_transition=label,wrist_error_mm=(1000*position_error).tolist(),
-                         wrist_angle_deg=angle_error.tolist(),joint_error_rad=err,jaw=jaw)),flush=True)
+                         wrist_angle_deg=angle_error.tolist(),joint_error_rad=err,jaw=jaw,
+                         short_dock_clearance=bool(short_dock_clear))),flush=True)
                 hold[:16]=cmd[:16]
                 return transition
             if (post_tray and label=='old_part_place_in_tray' and loc is not None and n>=110

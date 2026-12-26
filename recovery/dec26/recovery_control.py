@@ -10,8 +10,9 @@ from carry import send
 def physical_dock(cli,pb,tr,loc,target,hold,label):
     from base_pose import velocity_error
     coarse=label=='settle_approach_front_handle'
-    tolerance=.030 if coarse else .010
-    angle_tol=np.deg2rad(3 if coarse else 1.8)
+    side=label in ('settle_dock_left_for_lid_close','settle_dock_left_for_front_wall')
+    tolerance=.030 if coarse else (.024 if side else .010)
+    angle_tol=np.deg2rad(3 if coarse or side else 1.8)
     aim=target.copy()
     for attempt in range(5):
         bias=np.zeros(3)

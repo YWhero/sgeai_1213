@@ -86,7 +86,22 @@ with h5py.File(SEED/'demo.h5') as h:
         sponge_start=next(int(s['start']) for s in segments if s['name']=='sponge_pick')
         tray_end=next(int(s['stop'])-1 for s in segments if s['name']=='old_part_place_in_tray')
         pick_end=next(int(s['stop'])-1 for s in segments if s['name']=='sponge_pick')
+        floor_start=next(int(s['start']) for s in segments if s['name']=='wipe_floor')
+        floor_stop=next(int(s['stop']) for s in segments if s['name']=='wipe_floor')
+        setdown=next(int(s['start']) for s in segments if s['name']=='set_sponge_down')
+        grasp_retarget=downstream and os.environ.get('ECM_GRASP_RETARGET')=='1'
+        if grasp_retarget:
+            if os.environ.get('ECM_SPONGE_RGB')!='1':raise ValueError('grasp retarget requires the camera pickup')
+            from wipe_control import HeldSponge,wrist_pose
+            sponge_reference=d['pre_action_states/rigid_object/spongebody/root_pose'][:]
+        compliant_walls=downstream and os.environ.get('ECM_WALL_APPROACH')=='1'
+        if compliant_walls:
+            from wipe_control import WallApproach,FACES
+            wall_center=d['pre_action_states/rigid_object/Chamber002/root_pose'][50,:3]
+            sponge_reference=d['pre_action_states/rigid_object/spongebody/root_pose'][:]
         reference_jaw=float(d['obs/gripper_pos'][pick_end,1])
+        replacement_end=next(int(s['stop'])-1 for s in segments if s['name']=='replacement_pick')
+        replacement_jaw=float(d['obs/gripper_pos'][replacement_end,1])
         wipe_anchors={}
         if downstream and os.environ.get('ECM_WIPE_STROKE')=='1':
             from wipe_control import anchors,stroke
@@ -136,8 +151,9 @@ intervened=False
 for t,row in enumerate(replay):
     if os.environ.get('ECM_DEBUG_POST')=='1':
         if not os.environ['ECM_RUN_TAG'].startswith('dock-debug-post-'):raise ValueError('isolated debug run required')
-        if t<=tray_end:continue
-        if t==tray_end+1:prev=replay[tray_end].copy()
+        first=int(os.environ.get('ECM_DEBUG_START',str(tray_end+1)))
+        if t<first:continue
+        if t==first:prev=replay[first-1].copy()
         if t==int(os.environ.get('ECM_DEBUG_END','6973')):break
     if any(trans.terminated) or any(trans.truncated):break
     skill=which(t) if MODE not in ('control','dock-control') else None
@@ -202,11 +218,19 @@ for t,row in enumerate(replay):
     if MODE=='dock-control' and downstream and os.environ.get('ECM_SPONGE_RGB')=='1' and tray_end-170<t<sponge_start and t%6==0:
         sponge_views.add(decode(trans.observations[0])[cam['head']],align_loc.read(trans.observations[0]))
     if MODE=='dock-control' and downstream and t>tray_end:
+        if seg['name']=='carry_replacement_to_chamber':
+            actual_jaw=float(np.frombuffer(trans.observations[0].gripper_pos,'<f4')[1])
+            if abs(actual_jaw-replacement_jaw)>.065:
+                raise RuntimeError(f'replacement grasp lost during transport: jaw={actual_jaw:.3f}')
         if seg['mode']!='MANIP':
             cmd[:16]=prev[:16]
         elif seg['name']=='sponge_pick' and os.environ.get('ECM_SPONGE_RGB')=='1':
             if t==sponge_start:
                 sponge_target=sponge_views.target(decode(trans.observations[0])[cam['head']],align_loc.read(trans.observations[0]))
+                if grasp_retarget:
+                    held=HeldSponge(sponge_target,align_loc.read(trans.observations[0]),base_ref[t,2],sponge_reference[t])
+            if grasp_retarget and t==sponge_start+190:
+                held.close(trans.observations[0],align_loc,sponge_reference[t],wrist_pose(hand_reference[t,1],quat_reference[t,1],align_loc))
             cmd=sponge_target.action(cmd,t-sponge_start,pick_end-sponge_start+1)
             if os.environ.get('ECM_SPONGE_WRIST')=='1':
                 if t==sponge_start+80 and wrist_goal is not None:
@@ -214,6 +238,17 @@ for t,row in enumerate(replay):
                 cmd[7:9]+=wrist_shift*np.clip((pick_end-t)/48.,0.,1.)
         elif seg['mode']=='MANIP':
             cmd=align_arm_targets(cmd,align_loc.read(trans.observations[0]),base_ref[t],active)
+            if grasp_retarget and floor_start<=t<setdown+75 and active=='right':
+                donor_hand=wrist_pose(hand_reference[t,1],quat_reference[t,1],align_loc)
+                weight=np.clip(min((t-floor_start)/75.,(setdown+75-t)/75.),0.,1.)
+                if compliant_walls and t>=floor_stop:
+                    weight*=max(0.,1.-(t-floor_stop)/75.)
+                cmd=held.apply(cmd,sponge_reference[t],donor_hand,align_loc.read(trans.observations[0])[1],weight)
+            if compliant_walls and seg['name'].startswith('wipe_wall_'):
+                if key!=last:wall_control=WallApproach()
+                normal=np.array(FACES[seg['name']][1])
+                near=np.dot(sponge_reference[t,:3]-wall_center,normal)>.225
+                cmd=wall_control.correct(cmd,row,(hand_reference[t],quat_reference[t]),base_ref[t],align_loc,trans.observations[0],seg['name'],t,near)
         if seg['mode']=='MANIP':
             for side,i,g in [('left',0,14),('right',7,15)]:
                 if active not in (side,'both'):
@@ -302,6 +337,12 @@ for t,row in enumerate(replay):
     elif MODE=='dock-control' and t in arm_gates:
         support=(hand_reference[t],quat_reference[t]) if seg['name']=='both_hold_for_advance' and os.environ.get('ECM_WRIST_SUPPORT')=='1' else None
         post=downstream and t>=tray_end
-        if post:support=(hand_reference[t],quat_reference[t])
-        trans=finish_arm_transition(cli,pb,trans,cmd,*arm_gates[t],seg['name'],support,post,reference_jaw if post and t==pick_end else None,align_loc if post else None)
+        if post:
+            support=(hand_reference[t],quat_reference[t])
+            if t>tray_end:
+                from docking import commanded_wrist_goal
+                support=commanded_wrist_goal(support,row,cmd,base_ref[t],align_loc.read(trans.observations[0]),align_loc.scalar_first)
+        expect=reference_jaw if post and pick_end<=t<setdown else None
+        if post and t==replacement_end:expect=replacement_jaw
+        trans=finish_arm_transition(cli,pb,trans,cmd,*arm_gates[t],seg['name'],support,post,expect,align_loc if post else None)
 print(json.dumps(dict(steps=t+1,terminal=list(trans.terminated),truncated=list(trans.truncated),diagnostic=True)),flush=True)
