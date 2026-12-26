@@ -5,18 +5,22 @@ from urllib.parse import urlsplit
 import httpx
 from huggingface_hub import HfApi,get_token
 from huggingface_hub.lfs import LFS_HEADERS,UploadInfo,post_lfs_batch_info
-parser=argparse.ArgumentParser();parser.add_argument('host');parser.add_argument('port',type=int);parser.add_argument('--long',action='store_true')
+parser=argparse.ArgumentParser();parser.add_argument('host');parser.add_argument('port',type=int);parser.add_argument('--long',action='store_true');parser.add_argument('--phase',action='store_true')
 args=parser.parse_args();assert re.fullmatch('[0-9A-Za-z@.-]+',args.host) and not args.host.startswith('-')
 api=HfApi();token=get_token();assert token
 pending=['sponge-pilot','wipe-pilot','sponge-full','wipe-full']
+if args.phase:pending=['parts-phase450']
 finished_slots=set()
 def publish(tag):
     repo='HYHero/sgeai-1213-gr00t-n17-'+tag.split('-')[0]+'-v4'
     branch='pilot-100' if tag.endswith('pilot') else 'main'
     slot=tag.split('-')[1]
     prefix=slot+'/' if slot in ('best_validation','latest') else ''
+    exporter='export_checkpoint.py'
+    if tag=='parts-phase450':
+        repo='HYHero/sgeai-1213-gr00t-n17-extract-phase450';exporter='phase_exporter.py'
     path=lambda name:prefix+name
-    with subprocess.Popen(['ssh','-T','-a','-o','ClearAllForwardings=yes','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=25','-p',str(args.port),args.host,'python3 -u /workspace/hero/training/export_checkpoint.py '+tag],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf-8') as proc:
+    with subprocess.Popen(['ssh','-T','-a','-o','ClearAllForwardings=yes','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','ServerAliveInterval=25','-p',str(args.port),args.host,'python3 -u /workspace/hero/training/'+exporter+' '+tag],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,encoding='utf-8') as proc:
         try:
             line=proc.stdout.readline()
             if not line:raise RuntimeError('no SSH response')

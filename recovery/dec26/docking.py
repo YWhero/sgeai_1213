@@ -11,6 +11,9 @@ def heading(points):
 def wrap(a):
     return np.arctan2(np.sin(a), np.cos(a))
 
+class DockTimeout(RuntimeError):
+    pass
+
 def dock(cli, pb, transition, target, yaw, hold, label):
     from collections import deque
     trace = deque(maxlen=25)
@@ -60,7 +63,13 @@ def dock(cli, pb, transition, target, yaw, hold, label):
             return transition
         transition=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
     print(json.dumps(dict(dock=label,settled=False,wrist_center_error_mm=1000*distance,yaw_error_deg=np.rad2deg(angle))),flush=True)
-    raise RuntimeError("dock failed to settle: "+label)
+    if os.environ.get('ECM_DOCK_REPAIR')=='1':
+        from recovery_control import correct_park
+        return correct_park(cli,pb,transition,target,yaw,hold,label)
+    if loaded and os.environ.get('ECM_LOAD_BRAKE')=='1':
+        from recovery_control import brake_loaded
+        return brake_loaded(cli,pb,transition,target,hold)
+    raise DockTimeout("dock failed to settle: "+label)
 
 def finish_arm_transition(cli,pb,transition,hold,indices,target,label,hand_goal=None):
     from collections import deque
@@ -92,4 +101,7 @@ def finish_arm_transition(cli,pb,transition,hold,indices,target,label,hand_goal=
             return transition
         transition=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
     details=f", wrist errors {position_error.tolist()} m, {angle_error.tolist()} deg" if hand_goal is not None else ""
+    if hand_goal is not None and os.environ.get('ECM_SUPPORT_RECOVERY')=='1':
+        from recovery_control import recover_lid_support
+        return recover_lid_support(cli,pb,transition,hold,hand_goal)
     raise RuntimeError(f"arm clearance pose not reached before driving: {label}, joint error {err:.3f} rad"+details)

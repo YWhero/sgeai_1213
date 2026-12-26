@@ -2,6 +2,9 @@
 from collections import deque
 import json
 import cv2
+import os
+from functools import lru_cache
+from pathlib import Path
 import numpy as np
 from scipy.spatial.transform import Rotation
 
@@ -15,6 +18,16 @@ def hands(o):
 
 def jaw(o):
     return float(np.frombuffer(o.gripper_pos,"<f4")[1])
+
+@lru_cache(maxsize=1)
+def templates():
+    path=Path('/workspace/hero/training/extract-adapter/handoff_templates.npz')
+    with np.load(path) as d:return d['rgb']
+
+def image_distance(o):
+    rgb=np.frombuffer(o.right_hand_camera_rgb,np.uint8).reshape(8,28,8,28,3)
+    coarse=rgb.mean(axis=(1,3)).ravel()/255.
+    return float(np.sqrt(np.square(templates()-coarse).mean(axis=1)).min())
 
 def rim(o):
     rgb=np.frombuffer(o.right_hand_camera_rgb,np.uint8).reshape(224,224,3)
@@ -35,16 +48,22 @@ def handoff(cli,pb,tr,hold,ref_pos,ref_grip):
     command[16:]=0
     if command[15]>=0:raise ValueError("old disk needs a closed right gripper")
     samples=deque(maxlen=8)
+    visual=deque(maxlen=8)
+    calibrated=os.environ.get('ECM_GRASP_EVIDENCE')=='1'
     for tick in range(120):
         o=obs(tr)
         if tick%3==0:
             samples.append((hands(o).copy(),jaw(o),rim(o)))
+            if calibrated:visual.append(image_distance(o))
             residual=np.linalg.norm(hands(o)-ref_pos,axis=1)
             seen=[r for _,_,r in samples if r is not None]
-            if len(samples)==8 and len(seen)>=6:
+            if len(samples)==8 and len(seen)>=(4 if calibrated else 6):
                 steady=np.max(np.ptp(np.stack([x for x,_,_ in samples]),axis=0))<.008
                 closed=max(abs(v-ref_grip) for _,v,_ in samples)<.22
                 stable_rim=np.max(np.ptp(np.stack(seen)[:,:2],axis=0))<12
+                if calibrated:
+                    closed=all(1.57<=v<=1.64 for _,v,_ in samples)
+                    stable_rim=sum(d<.16 for d in visual)>=7
                 if steady and closed and stable_rim and max(residual)<.095:
                     print(json.dumps(dict(handoff="old_disk",frame=tick,hand_errors_mm=(residual*1000).tolist(),jaw=jaw(o),rim=np.median(seen,axis=0).tolist())),flush=True)
                     return tr,hands(o).copy(),np.median(seen,axis=0)
@@ -68,6 +87,8 @@ class Transport:
             if tick%8==0 and substep==0:
                 seen=rim(o)
                 plausible=seen is not None and np.linalg.norm(seen[:2]-self.rim[:2])<36
+                if os.environ.get('ECM_GRASP_EVIDENCE')=='1':
+                    plausible=1.56<=jaw(o)<=1.65 and (plausible or image_distance(o)<.19)
                 self.misses=0 if plausible else self.misses+1
                 if self.misses>=5 or abs(jaw(o)-self.grip)>.30:
                     brake=self.hold.copy();brake[16:]=0

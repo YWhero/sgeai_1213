@@ -23,6 +23,22 @@ def summarize(folder):
         result=json.loads(scores[0].read_text())
         report.update(score=result.get("process_score"),tray_credit=result["points"].get("3_part_in_box_stable"))
     report["last_part_xyz"]=pos[-1].tolist()
+    clip=folder/'extraction.h5'
+    if clip.is_file():
+        import h5py
+        with h5py.File(clip) as h:
+            a=h['actions'][:]
+            state=h['joint_pos'][:]
+            quality=(len(a)==1377 and h.attrs.get('written')==len(a) and np.isfinite(a).all() and np.isfinite(state).all()
+                 and np.all(a[:,16:]==0) and a[-1,15]<0 and all(np.allclose(np.linalg.norm(a[:,off:off+4],axis=1),1,atol=.005) for off in (3,10)))
+            for cam in ('first_person_camera_rgb','left_hand_camera_rgb','right_hand_camera_rgb'):
+                quality=quality and len(h[cam])==len(a) and all(bytes(h[cam][i][:2])==b'\xff\xd8' for i in (0,len(a)//2,len(a)-1))
+            report['extract_clip_valid']=bool(quality)
+            report['collection_controller']=str(h.attrs.get('method','unknown'))
+            report['corrective_teacher_frames']=int(np.sum(h['teacher_mask'][:]==2)) if 'teacher_mask' in h else 0
+        report['extract_and_carry_verified']=bool(quality and report.get('peak_lift_m',0)>.2
+            and report.get('elevated_part_xy_m',0)>.25 and report.get('elevated_base_xy_m',0)>.25
+            and report.get('wrist_part_distance_range_mm',np.inf)<10)
     log=folder/"client.log"
     if report.get("tray_credit") or (log.exists() and '"through old disk release"' in log.read_text()):
         ticks=np.array([r["tick"] for r in rows])

@@ -7,6 +7,8 @@ from gr00t.policy.gr00t_policy import Gr00tPolicy
 ROOT=Path('/workspace/hero')
 SEED=ROOT/'training/seed'
 MODE=sys.argv[1]
+if 'ECM_POLICY_SEED' in os.environ:
+    torch.manual_seed(int(os.environ['ECM_POLICY_SEED']))
 MODEL=sys.argv[2] if len(sys.argv)>2 else 'lid146k'
 slot='best_validation' if MODEL in ('lid146k','linked') else 'latest'
 source=ROOT/'training/models'/('lid146k' if MODEL=='linked' else MODEL)/slot
@@ -78,6 +80,13 @@ with h5py.File(SEED/'demo.h5') as h:
         yaw_reference=Rotation.from_quat(d['diagnostics/base_pose'][:,3:]).as_euler('xyz')[:,2]
         localization=None
         staging_localizer=None
+        aligned=os.environ.get('ECM_ALIGNED_DOCK')=='1'
+        loaded_brake=os.environ.get('ECM_LOAD_BRAKE')=='1'
+        if aligned or loaded_brake:
+            from recovery_control import physical_dock, align_arm_targets
+            from base_pose import load_localization
+            align_loc=load_localization(ROOT)
+            base_ref=np.column_stack((d['diagnostics/base_pose'][:,:2],yaw_reference))
         if os.environ.get('ECM_STAGE_PHYSICAL')=='1':
             from base_pose import load_localization,stage_approach
             staging_localizer=load_localization(ROOT)
@@ -108,11 +117,18 @@ ch=grpc.insecure_channel(os.environ.get('ECM_ENDPOINT','127.0.0.1:50000'),option
 grpc.channel_ready_future(ch).result(timeout=300)
 cli=PolicyClient(ch);trans=cli.get_observation(pb.Empty(),timeout=600)
 last=None; queue=[]; prev=None
+drift_count=0
+intervened=False
 for t,row in enumerate(replay):
     if any(trans.terminated) or any(trans.truncated):break
     skill=which(t) if MODE not in ('control','dock-control') else None
     seg=next(s for s in segments if int(s['start'])<=t<int(s['stop']))
-    if MODE=='dock-control' and os.environ.get('ECM_LEARNED_PARTS')=='1' and seg['name'] in ('old_part_extract','old_part_place_in_tray'):
+    if MODE=='dock-control' and os.environ.get('ECM_PARTS_PHASE')=='1' and seg['name']=='old_part_extract':
+        step=t-int(seg['start'])
+        phase='approach' if step<895 else ('capture' if step<1095 else 'lift')
+        skill='extract_'+phase
+    parts_phases=('old_part_extract',) if os.environ.get('ECM_ISOLATE_EXTRACT')=='1' else ('old_part_extract','old_part_place_in_tray')
+    if MODE=='dock-control' and os.environ.get('ECM_LEARNED_PARTS')=='1' and seg['name'] in parts_phases:
         skill=which(t)
         if skill is None:raise ValueError('missing learned manipulation skill for '+seg['name'])
     active=seg['active_arm']
@@ -126,6 +142,20 @@ for t,row in enumerate(replay):
         for side,p,g in [('left',0,14),('right',7,15)]:
             if active not in (side,'both') and prev is not None:cmd[p:p+7]=prev[p:p+7];cmd[g]=prev[g]
     else:cmd=row.copy()
+    if MODE=='dock-control' and aligned and t<old_lift+1:
+        if seg['mode']=='MANIP' and skill is None and seg['name']!='preposition_arms':
+            cmd=align_arm_targets(cmd,align_loc.read(trans.observations[0]),base_ref[t],active)
+        if prev is not None:
+            for side,i,g in [('left',0,14),('right',7,15)]:
+                if seg['mode']!='MANIP' or active not in (side,'both'):
+                    cmd[i:i+7]=prev[i:i+7];cmd[g]=prev[g]
+    if MODE=='dock-control' and os.environ.get('ECM_EXTRACT_ADAPTER')=='1' and seg['name']=='old_part_extract':
+        from extract_adapter import ExtractionAdapter,features
+        if key!=last:adapter=ExtractionAdapter(ROOT/'training/extract-adapter/phase_visual.npz')
+        observed=decode(trans.observations[0])
+        x=features(observed[cam['right_wrist']],np.asarray(observed['joint_pos']).ravel()[joint_ids['right']],np.asarray(observed['gripper_pos']).ravel()[1])
+        learned=adapter.action(t-int(seg['start']),x)
+        cmd[7:14]=learned[:7];cmd[15]=learned[7]
     if MODE=='dock-control' and seg['name']=='carry_old_part_to_tray':
         trans=transport.move(cli,pb,trans,cmd,hand_reference[t],yaw_reference[t],t,localization,waypoints[t] if localization is not None else None)
         last=key;prev=transport.hold.copy()
@@ -136,17 +166,57 @@ for t,row in enumerate(replay):
         if prev is not None:cmd[:16]=prev[:16]
         cmd[16:]=last_drive
     if MODE=='dock-control' and seg['name']=='old_part_place_in_tray':
+        if loaded_brake:
+            cmd=align_arm_targets(cmd,align_loc.read(trans.observations[0]),base_ref[t],active)
         cmd=blend_place(transport.hold,cmd,t-int(seg['start']))
         if placement is not None:
             if cmd[15]>0 and not placement.released:
                 trans=placement.release(cli,pb,trans,cmd,hand_reference[t,1],yaw_reference[t])
             cmd=placement.correct(trans,cmd,yaw_reference[t],hand_reference[t-1,1])
+    proposal=cmd.copy();teacher=0
+    if skill and seg['name']=='old_part_extract':
+        experiment=os.environ.get('ECM_EXTRACT_TEST','policy')
+        if t%12==0:
+            wrist=np.frombuffer(trans.observations[0].eef_pos,'<f4').reshape(2,3)[1]
+            print(json.dumps(dict(extract_frame=t,variant=experiment,policy_grip=float(cmd[15]),expert_grip=float(row[15]),
+                cmd_error_mm=float(1000*np.linalg.norm(cmd[7:10]-row[7:10])),wrist_error_mm=float(1000*np.linalg.norm(wrist-hand_reference[t,1])))),flush=True)
+        if experiment=='expert_arm':
+            cmd[7:14]=row[7:14]
+        elif experiment=='expert_grip':
+            cmd[15]=row[15]
+        elif experiment!='policy':
+            raise ValueError('unknown extraction experiment '+experiment)
+        if os.environ.get('ECM_INTERVENE')=='1':
+            actual=np.frombuffer(trans.observations[0].eef_pos,'<f4').reshape(2,3)[1]
+            wrong=np.linalg.norm(cmd[7:10]-row[7:10])>.040 and np.linalg.norm(actual-hand_reference[t,1])>.025
+            drift_count=drift_count+1 if wrong else 0
+            if drift_count>=8 and not intervened:
+                print(json.dumps(dict(intervention_frame=t,reason='persistent predicted and actual wrist deviation')),flush=True)
+                intervened=True
+            if intervened:
+                delta=row[7:10]-prev[7:10]
+                a=Rotation.from_quat(prev[10:14])
+                turn=(a.inv()*Rotation.from_quat(row[10:14])).as_rotvec()
+                pos_step=min(1.,.004/max(1e-9,np.linalg.norm(delta)))
+                rot_step=min(1.,np.deg2rad(3)/max(1e-9,np.linalg.norm(turn)))
+                cmd[7:10]=prev[7:10]+delta*pos_step
+                cmd[10:14]=(a*Rotation.from_rotvec(turn*rot_step)).as_quat()
+                cmd[15]=row[15]
+                teacher=2 if min(pos_step,rot_step)==1. else 1
     if MODE=='dock-control' and seg['mode']=='MANIP':
         cmd[16:]=0
+    if MODE=='dock-control' and os.environ.get('ECM_CAPTURE_EXTRACT')=='1' and seg['name']=='old_part_extract':
+        from capture_extract import Capture
+        if t==int(seg['start']):
+            method='phase_visual' if os.environ.get('ECM_EXTRACT_ADAPTER')=='1' else (skill or 'reference')
+            cap=Capture(ROOT/'results'/os.environ['ECM_RUN_TAG'],int(seg['stop'])-t,method)
+        cap.add(decode(trans.observations[0]),cmd,row,proposal,teacher)
     last=key;prev=cmd
     trans=cli.step(pb.ActionBatch(actions=[pb.Action(values=cmd.tolist())]),timeout=300)
     if MODE=='dock-control' and t in targets:
-        if staging_localizer is not None and seg['name']=='settle_approach_front_handle':
+        if aligned and t<old_lift:
+            trans=physical_dock(cli,pb,trans,align_loc,base_ref[t],cmd,seg['name'])
+        elif staging_localizer is not None and seg['name']=='settle_approach_front_handle':
             trans=stage_approach(cli,pb,trans,staging_localizer,staging_goals[t],cmd)
         elif localization is None:
             trans=dock(cli,pb,trans,*targets[t],cmd,seg['name'])

@@ -9,6 +9,7 @@ if test "${1:-}" = dock-control; then
     case "$port" in 50000|50001) ;; *) exit 2 ;; esac
     if test -n "${ECM_RUN_TAG:-}"; then [[ "$ECM_RUN_TAG" =~ ^dock-[A-Za-z0-9_-]+$ ]] || exit 2; name="$ECM_RUN_TAG"; fi
     if test "${ECM_LEARNED_PARTS:-0}" = 1; then model=parts99k; fi
+    if test "${ECM_PARTS_PHASE:-0}" = 1; then model=parts-phase450; fi
 fi
 export ECM_ENDPOINT="127.0.0.1:$port"
 exec 9>>"training/eval-lane-$port.lock"
@@ -17,6 +18,13 @@ while ss -lnt | grep -q ":$port "; do sleep 10; done
 d="$HERO/results/$name";mkdir -p "$d"
 if test -s "$d/metrics.json"; then echo "$name already completed"; exit 0; fi
 if test "$mode" = dock-control; then
+    export ECM_EXPERIMENT_DIR="$d"
+    python3 - <<'PY'
+import json,os
+from pathlib import Path
+keys=('ECM_RUN_TAG','ECM_CASE_SEED','ECM_DOCK_REPAIR','ECM_ALIGNED_DOCK','ECM_ISOLATE_EXTRACT','ECM_EXTRACT_TEST','ECM_EXTRACT_ADAPTER','ECM_POLICY_SEED','ECM_CAPTURE_EXTRACT','ECM_LOAD_BRAKE','ECM_PARTS_PHASE','ECM_WRIST_SUPPORT','ECM_GRASP_EVIDENCE','ECM_INTERVENE','ECM_LEARNED_PARTS')
+(Path(os.environ['ECM_EXPERIMENT_DIR'])/'experiment.json').write_text(json.dumps({k:os.environ[k] for k in keys if k in os.environ},indent=2))
+PY
     printf '{"seed":%d,"port":%d,"fk":%d,"place_servo":%d,"prefix_only":%d,"learned_parts":%d,"wrist_support":%d,"physical_stage":%d}\n' "${ECM_CASE_SEED:-42}" "$port" "${ECM_BASE_FK:-0}" "${ECM_PLACE_SERVO:-0}" "${ECM_CARRY_ONLY:-0}" "${ECM_LEARNED_PARTS:-0}" "${ECM_WRIST_SUPPORT:-0}" "${ECM_STAGE_PHYSICAL:-0}" >"$d/controller.json"
 fi
 evalcfg="$HERO/chamber.json"
