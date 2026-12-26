@@ -7,7 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from huggingface_hub import HfApi, snapshot_download
+from huggingface_hub import HfApi, hf_hub_download, snapshot_download
 
 ROOT = Path("/workspace/hero")
 os.chdir(ROOT)
@@ -22,21 +22,29 @@ def fetch(group):
     api = HfApi(token=False)
     info = api.model_info(repo, revision="main", files_metadata=True)
     files = {f.rfilename: f for f in info.siblings}
-    if "inputs.json" not in files or "model.safetensors.index.json" not in files:
-        return False
-    dest = ROOT / "training/models" / (group + "2000") / "latest"
+    prefix = "best_validation/"
+    if prefix+"validation.json" not in files:
+        return None
+    cache = ROOT / "training/models/public" / group
+    record = hf_hub_download(repo, prefix+"validation.json", revision=info.sha, token=False, local_dir=cache)
+    step = int(json.loads(Path(record).read_text())["step"])
+    name = f"{group}-best-{step}"
+    dest = ROOT / "training/models" / name / "latest"
     if not dest.exists() and shutil.disk_usage(ROOT).free < 18 * 2**30:
         raise RuntimeError("insufficient space for checkpoint")
-    snapshot_download(repo, revision=info.sha, token=False, local_dir=dest, max_workers=3,
-                      allow_patterns=["*.safetensors", "*.json", "README.md"])
-    if "2000 optimizer updates" not in (dest / "README.md").read_text():
-        raise ValueError("unexpected checkpoint step")
+    snapshot_download(repo, revision=info.sha, token=False, local_dir=cache, max_workers=3,
+                      allow_patterns=[prefix+"*.safetensors", prefix+"*.json", prefix+"README.md"])
+    dest.mkdir(parents=True,exist_ok=True)
+    for src in (cache/"best_validation").iterdir():
+        target=dest/src.name
+        if src.is_file() and not target.exists():os.link(src,target)
     index = json.loads((dest / "model.safetensors.index.json").read_text())
-    for name in set(index["weight_map"].values()):
-        if (dest / name).stat().st_size != files[name].size:
-            raise ValueError(name)
+    for shard in set(index["weight_map"].values()):
+        if (dest / shard).stat().st_size != files[prefix+shard].size:
+            raise ValueError(shard)
     (dest / "revision.txt").write_text(info.sha)
-    return True
+    print("Ready",name,info.sha,flush=True)
+    return name
 
 awaited = ROOT / "results/matched-parts20k/finished"
 while not awaited.exists():
@@ -53,15 +61,19 @@ while pending:
         if (ROOT / f"results/matched-{model}/finished").exists():
             pending.remove(group)
             continue
-        if lane_busy() or time.monotonic() < attempts.get(model, 0):
+        if lane_busy() or time.monotonic() < attempts.get(group, 0):
             continue
         try:
-            if group != "parts99k" and not fetch(group):
-                continue
+            if group != "parts99k":
+                model=fetch(group)
+                if not model:continue
+                if (ROOT / f"results/matched-{model}/finished").exists():
+                    pending.remove(group)
+                    continue
             subprocess.run(["bash", "training/run_20k_sim.sh", model], check=True)
             pending.remove(group)
         except Exception as exc:
             print(model, type(exc).__name__, str(exc)[:200], flush=True)
-            attempts[model] = time.monotonic() + 300
+            attempts[group] = time.monotonic() + 300
     if pending:
         time.sleep(45)
